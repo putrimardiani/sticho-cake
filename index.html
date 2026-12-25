@@ -453,7 +453,7 @@ async function write(fn){
   if(!S.db){toast('Data belum tersambung. Buka halaman ini dari claude.ai dan pastikan sudah masuk.');return false;}
   if(busy)return false;
   busy=true;
-  try{await fn();return true;}
+  try{await fn();schedSheet();return true;}
   catch(e){toast(dbErr(e));return false;}
   finally{busy=false;}
 }
@@ -943,6 +943,8 @@ function buildSettings(v){
    +'<div class="fld"><label for="sRound">Pembulatan jumlah resep</label><select id="sRound">'+[['exact','Proporsional (misalnya 1,857 resep)'],['half','Naik ke kelipatan 0,5'],['up','Naik ke bilangan bulat']].map(o=>'<option value="'+o[0]+'"'+(s.roundMode===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'
    +'<div class="fld"><label for="sPin">PIN menu Akunting, 4 sampai 8 angka'+(s.pinHash?' (PIN aktif)':'')+'</label><input id="sPin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="'+(s.pinHash?'Kosongkan jika PIN tidak diubah':'Kosongkan jika tidak memakai PIN')+'"><p class="hint">PIN menyembunyikan menu Akunting di layar ini. Data tetap hanya bisa dibuka oleh akun yang sudah masuk.</p></div>'
    +(s.pinHash?'<div><button class="btn small" data-act="pin-clear">Hapus PIN</button></div>':'')
+   +'<div class="fld" style="border-top:1px solid var(--line);padding-top:14px"><label for="sSheet">Alamat skrip Google Sheets (cadangan otomatis)</label><input id="sSheet" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" value="'+esc(s.sheetUrl||'')+'"><p class="hint">Setiap ada pesanan baru atau perubahan, data pesanan, bahan baku, dan pengeluaran dikirim ke Google Sheet Anda. Jangan bagikan alamat ini ke orang lain. <span id="sheetLast"></span></p></div>'
+   +(s.sheetUrl?'<div><button class="btn small" data-act="sh-test">Kirim ke Google Sheets sekarang</button></div>':'')
    +'<div><button class="btn primary" data-act="s-save">Simpan pengaturan</button></div>'
    +'<div style="border-top:1px solid var(--line);padding-top:14px"><p class="hint">Masuk sebagai '+esc(S.user?S.user.email:'')+'</p><button class="btn" data-act="logout" style="margin-top:8px">Keluar</button></div></div>';
 }
@@ -1283,6 +1285,47 @@ async function saveHamper(){
   toast('Paket tersimpan.');closeSheet();refreshDyn();
 }
 
+/* ---------- sinkron ke Google Sheets ---------- */
+let SHEET_T=null;
+function sheetPayload(){
+  const r1=n=>Math.round(n*10)/10;
+  const os=S.orders.slice().sort((a,b)=>String(a.od).localeCompare(String(b.od))||String(a.no).localeCompare(String(b.no)));
+  const pes=[['No','Tgl order','Tgl ambil','Jenis','Nama','No. WA','Cara bayar','Total','Dibayar','Sisa','Status bayar','Status pesanan','Tgl selesai','Catatan']];
+  const rin=[['No','Nama','Tgl order','Tgl ambil','Item','Ukuran','Jumlah','Harga satuan','Subtotal','Isi pilihan']];
+  os.forEach(o=>{
+    const st=orderStatus(o);
+    pes.push([o.no||'',o.od||'',o.pd||'',o.type==='reseller'?'Reseller':'Customer',o.name||'',o.wa?"'"+o.wa:'',o.pay||'',o.total||0,o.paid||0,st.sisa,st.lunas?'Lunas':'Belum lunas',st.picked?'Selesai':'Belum selesai',o.pickedAt||'',o.note||'']);
+    (o.items||[]).forEach(it=>rin.push([o.no||'',o.name||'',o.od||'',o.pd||'',it.n||'',it.k==='h'?'Hampers':sizeLabel(it.s),it.q||0,it.p||0,(it.q||0)*(it.p||0),(it.pn||[]).join(', ')]));
+  });
+  const bah=[['Tgl order','Bahan','Jumlah','Satuan']];
+  const byDate={};os.forEach(o=>{(byDate[o.od||'']=byDate[o.od||'']||[]).push(o);});
+  Object.keys(byDate).sort().forEach(d=>{
+    let e=[];byDate[d].forEach(o=>{e=e.concat(orderEntries(o));});
+    computeBahan(e,S.settings.roundMode).items.forEach(i=>bah.push([d,i.n,r1(i.q),i.u]));
+  });
+  const pen=[['Tanggal','Jenis','Keterangan','Jumlah']];
+  S.expenses.slice().sort((a,b)=>String(a.d).localeCompare(String(b.d))).forEach(x=>pen.push([x.d||'',x.c||'',x.n||'',x.amt||0]));
+  const now=new Date();
+  const info=[['Terakhir diperbarui',now.toLocaleString('id-ID')],['Jumlah pesanan',os.length],['Catatan','Lembar ini ditulis ulang otomatis oleh aplikasi. Jangan mengetik di sini, salin ke lembar lain kalau mau diolah.']];
+  return {sheets:[{name:'Pesanan',rows:pes},{name:'Rincian item',rows:rin},{name:'Bahan baku',rows:bah},{name:'Pengeluaran',rows:pen},{name:'Info',rows:info}]};
+}
+async function sendSheet(manual){
+  const url=S.settings.sheetUrl;
+  if(!url){if(manual)toast('Isi alamat skrip Google Sheets di Pengaturan dulu.');return;}
+  if(!S.loaded.orders)return;
+  try{
+    await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(sheetPayload())});
+    S.sheetLast=new Date();
+    const el=$('#sheetLast');if(el)el.textContent='Terakhir dikirim: '+S.sheetLast.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    if(manual)toast('Terkirim. Buka Google Sheet Anda lalu muat ulang untuk melihatnya.');
+  }catch(e){if(manual)toast('Gagal mengirim ke Google Sheets. Periksa koneksi dan alamat skripnya.');}
+}
+function schedSheet(){
+  if(!S.settings.sheetUrl)return;
+  clearTimeout(SHEET_T);
+  SHEET_T=setTimeout(()=>sendSheet(false),4000);
+}
+
 /* ---------- click handling ---------- */
 function armed(btn,text){
   if(btn.dataset.armed==='1')return true;
@@ -1342,6 +1385,7 @@ const H={
   },
   logout:()=>{if(AUTH)AUTH.signOut().then(()=>location.reload());},
   fs:()=>{const cur=getFs();const i=FS_STEPS.findIndex(x=>x[0]===cur);const n=FS_STEPS[(i+1)%FS_STEPS.length];try{localStorage.setItem('sticho_fs',n[0]);}catch(e){}applyFs(n[0]);toast('Ukuran huruf: '+n[1]);},
+  'sh-test':()=>sendSheet(true),
   'ak-p':b=>{S.ak.preset=b.dataset.v;if(S.ak.preset==='custom'){const r=akRange();S.ak.from=$('#akFrom').value;S.ak.to=$('#akTo').value;}paintAkChips();renderAkun();},
   'ak-lock':()=>{S.akOk=false;buildAkun($('#view'));},
   'ak-paid':async b=>{const o=orderById(b.dataset.id);if(!o)return;const ok=await write(()=>S.db.doc('orders/'+o.id).update({paid:o.total,updated:new Date().toISOString()}));if(ok){o.paid=o.total;toast('Ditandai lunas.');refreshDyn();}},
@@ -1388,8 +1432,11 @@ const H={
     const d={bizName:$('#sBiz').value.trim()||DEF.bizName,address:$('#sAddr').value.trim(),phone:$('#sPhone').value.trim(),extra:$('#sExtra').value.trim(),footer:$('#sFoot').value.trim(),
       dpPct:Math.max(0,Math.min(100,parseInt($('#sDp').value,10)||0)),notaSize:$('#sNota').value,roundMode:$('#sRound').value};
     if(pin)d.pinHash=await sha(pin);else if(S.settings.pinHash)d.pinHash=S.settings.pinHash;
+    const su=($('#sSheet')?$('#sSheet').value.trim():'');
+    if(su&&su.indexOf('https://script.google.com/')!==0){toast('Alamat skrip harus diawali https://script.google.com/');return;}
+    d.sheetUrl=su;
     const ok=await write(()=>S.db.doc('settings/main').set(d));
-    if(ok){S.settings=Object.assign({},DEF,d);setBrand();toast('Pengaturan tersimpan.');buildSettings($('#view'));}
+    if(ok){S.settings=Object.assign({},DEF,d);setBrand();toast('Pengaturan tersimpan.');buildSettings($('#view'));if(S.settings.sheetUrl)sendSheet(false);}
   },
   'o-p':b=>{S.pf.preset=b.dataset.v;if(S.pf.preset==='custom'){S.pf.from=$('#pFrom').value;S.pf.to=$('#pTo').value;}renderOrders();},
   'o-by':b=>{S.pf.by=b.dataset.v;renderOrders();},
