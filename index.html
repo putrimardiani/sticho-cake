@@ -59,7 +59,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;backgroun
 .mark{width:calc(40px*var(--fs));height:calc(40px*var(--fs));flex:none;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:var(--gold);font:700 calc(20px*var(--fs)) var(--font-head)}
 .brand h1{font-size:calc(18px*var(--fs));line-height:1.15;overflow-wrap:anywhere}
 .brand small{display:block;color:var(--muted);font-size:max(14px,calc(12px*var(--fs)))}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(14,43,36,.08);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(14,43,36,.08);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
 nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:max(14px,calc(11px*var(--fs)));min-height:calc(52px*var(--fs));padding:6px 4px;border-radius:12px;cursor:pointer}
 nav.tabs svg{width:calc(22px*var(--fs));height:calc(22px*var(--fs));fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
@@ -199,6 +199,17 @@ header.top{display:flex;align-items:center;gap:12px}
 .pagehead{margin-bottom:16px}
 .pagehead h2{font-size:calc(26px*var(--fs))}
 .pagehead p{color:var(--muted);font-size:calc(14px*var(--fs));margin-top:2px}
+.akbar{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:14px}
+.akbar .fld{flex:1 1 calc(140px*var(--fs));min-width:0}
+.akcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(330px*var(--fs))),1fr));gap:16px;margin-bottom:18px;align-items:start}
+.akbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;min-width:0}
+.akbox h3{font-size:calc(16px*var(--fs))}
+.stat.neg .v{color:var(--bad)}
+.stats.wide{grid-template-columns:repeat(auto-fit,minmax(calc(210px*var(--fs)),1fr))}
+@media (max-width:899px){
+  nav.tabs button{padding-inline:2px;line-height:1.1;text-align:center}
+  nav.tabs button span{overflow-wrap:anywhere}
+}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(135px*var(--fs)),1fr));gap:10px;margin-bottom:18px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;min-width:0}
 .stat .k{font-size:max(14px,calc(11px*var(--fs)));font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
@@ -273,7 +284,8 @@ th{background:var(--surface);font-size:max(14px,calc(11px*var(--fs)));padding:12
       <button data-act="tab" data-t="pesanan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="M9 12h6M9 16h4"/></svg><span>Pesanan</span></button>
       <button data-act="tab" data-t="bahan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-1.6 9.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg><span>Bahan baku</span></button>
       <button data-act="tab" data-t="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c2-1 5-1 9 1 4-2 7-2 9-1V19c-2-1-5-1-9 1-4-2-7-2-9-1V5.5z"/><path d="M12 6.5V20"/></svg><span>Menu dan resep</span></button>
-      <button data-act="tab" data-t="pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Pengaturan</span></button>
+      <button data-act="tab" data-t="akuntansi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Akunting</span></button>
+      <button data-act="tab" data-t="pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Setelan</span></button>
     </nav>
   </header>
   <div id="banner" role="status"></div>
@@ -370,10 +382,10 @@ function computeBahan(entries,mode){
 //#CALC-END
 
 /* ---------- state ---------- */
-const SEED={"menus": [{"name": "Bawang Regal", "pc400": 0, "pc600": 55000, "pc1000": 80000, "pr400": 0, "pr600": 55000, "pr1000": 80000, "y400": 4, "y600": 2, "y1000": 1, "ing": [{"n": "Bawang", "q": 30, "u": "gr", "t": ""}, {"n": "Abon", "q": 50, "u": "gr", "t": ""}, {"n": "Terigu Segitiga", "q": 250, "u": "gr", "t": ""}, {"n": "Minyak Goreng", "q": 150, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 50, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 25, "u": "gr", "t": ""}, {"n": "Marie Regal", "q": 1, "u": "pack", "t": ""}], "notes": "", "sort": 14, "id": "bawang-regal"}, {"name": "Cheese Bomb", "pc400": 0, "pc600": 70000, "pc1000": 110000, "pr400": 0, "pr600": 70000, "pr1000": 110000, "y400": 6, "y600": 4, "y1000": 2, "ing": [{"n": "Royal Krone", "q": 100, "u": "gr", "t": ""}, {"n": "Blueband", "q": 100, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 80, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Keju Edam Parut", "q": 50, "u": "gr", "t": ""}, {"n": "Maizena", "q": 30, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 20, "u": "gr", "t": ""}, {"n": "Terigu Segitiga", "q": 260, "u": "gr", "t": ""}, {"n": "Elmer White", "q": 300, "u": "gr", "t": ""}, {"n": "Keju Cheddar Kering", "q": 500, "u": "gr", "t": ""}], "notes": "", "sort": 10, "id": "cheese-bomb"}, {"name": "Cheesy Nutella", "pc400": 0, "pc600": 85000, "pc1000": 135000, "pr400": 0, "pr600": 85000, "pr1000": 135000, "y400": 4, "y600": 2.5, "y1000": 1.5, "ing": [{"n": "Blueband", "q": 100, "u": "gr", "t": ""}, {"n": "Mother's Choice", "q": 50, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 50, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 50, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Maizena", "q": 25, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 25, "u": "gr", "t": ""}, {"n": "Terigu Segitiga", "q": 300, "u": "gr", "t": "sisakan, jangan dimasukkan semua"}, {"n": "Nutella Spready", "q": 270, "u": "gr", "t": "topping"}], "notes": "Olesan: putih telur (jumlah belum dicatat, tidak dihitung).\nOven 150 derajat api atas bawah: 15 menit setengah matang, lalu 15 menit lagi sampai matang.", "sort": 1, "id": "cheesy-nutella"}, {"name": "Chessy Almond Cookie", "pc400": 0, "pc600": 80000, "pc1000": 130000, "pr400": 0, "pr600": 80000, "pr1000": 130000, "y400": 6, "y600": 4, "y1000": 2, "ing": [{"n": "Anchor Butter", "q": 150, "u": "gr", "t": ""}, {"n": "Blueband", "q": 150, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Keju Parmesan", "q": 50, "u": "gr", "t": ""}, {"n": "Keju Cheddar Premium", "q": 100, "u": "gr", "t": ""}, {"n": "Terigu", "q": 420, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 50, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": ""}, {"n": "Corn Flakes", "q": 150, "u": "gr", "t": ""}, {"n": "Coklat Putih", "q": 200, "u": "gr", "t": ""}, {"n": "Almond Slice", "q": 100, "u": "gr", "t": "di catatan asli tertulis \"100 1.000 ml\", diasumsikan 100 gr"}], "notes": "", "sort": 7, "id": "chessy-almond"}, {"name": "Choco Almond", "pc400": 0, "pc600": 80000, "pc1000": 130000, "pr400": 0, "pr600": 80000, "pr1000": 130000, "y400": 4, "y600": 2, "y1000": 1, "ing": [{"n": "Margarin Marmilla", "q": 87.5, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 87.5, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 70, "u": "gr", "t": ""}, {"n": "Gula Palm Suiker", "q": 20, "u": "gr", "t": ""}, {"n": "Terigu Segitiga", "q": 165, "u": "gr", "t": ""}, {"n": "Maizena", "q": 15, "u": "gr", "t": ""}, {"n": "Coklat Bubuk Van Houten", "q": 20, "u": "gr", "t": ""}, {"n": "Baking Powder", "q": 0.5, "u": "sdt", "t": ""}, {"n": "Corn Flakes", "q": 65, "u": "gr", "t": ""}, {"n": "Garam", "q": 1, "u": "gr", "t": ""}, {"n": "Kacang Almond Utuh", "q": 110, "u": "gr", "t": ""}, {"n": "Chollata Milk", "q": 300, "u": "gr", "t": ""}], "notes": "", "sort": 3, "id": "choco-almond"}, {"name": "Coklat Stick", "pc400": 0, "pc600": 65000, "pc1000": 100000, "pr400": 0, "pr600": 65000, "pr1000": 100000, "y400": 5, "y600": 3, "y1000": 1.5, "ing": [{"n": "Blueband", "q": 175, "u": "gr", "t": ""}, {"n": "Wyshman", "q": 10, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 15, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 100, "u": "gr", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": "di catatan asli tertulis 2 kali, dihitung 1"}, {"n": "Garam", "q": 0.25, "u": "sdt", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Terigu Segitiga", "q": 350, "u": "gr", "t": "disangrai"}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": ""}, {"n": "Coklat Stick Chollata", "q": 250, "u": "gr", "t": "di catatan asli tertulis \"1/4 gr\", diasumsikan 1/4 kg"}], "notes": "Olesan: putih telur (jumlah belum dicatat, tidak dihitung).", "sort": 11, "id": "coklat-stick"}, {"name": "Forero Rocher", "pc400": 0, "pc600": 60000, "pc1000": 95000, "pr400": 0, "pr600": 60000, "pr1000": 95000, "y400": 6, "y600": 4, "y1000": 2, "ing": [{"n": "Royal Krone", "q": 100, "u": "gr", "t": "di catatan asli tanpa satuan"}, {"n": "Blueband", "q": 100, "u": "gr", "t": "di catatan asli tanpa satuan"}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Choco Chips", "q": 20, "u": "gr", "t": ""}, {"n": "Kacang Mede", "q": 40, "u": "gr", "t": ""}, {"n": "Terigu", "q": 220, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 40, "u": "gr", "t": ""}, {"n": "Maizena", "q": 30, "u": "gr", "t": ""}, {"n": "Chollata Milk", "q": 200, "u": "gr", "t": ""}, {"n": "Kacang Morin", "q": 200, "u": "gr", "t": ""}], "notes": "", "sort": 13, "id": "forero-rocher"}, {"name": "Green Tea Almond", "pc400": 0, "pc600": 75000, "pc1000": 125000, "pr400": 0, "pr600": 75000, "pr1000": 125000, "y400": 3.5, "y600": 2, "y1000": 1, "ing": [{"n": "Blueband", "q": 100, "u": "gr", "t": ""}, {"n": "Wyshman", "q": 30, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 70, "u": "gr", "t": ""}, {"n": "Garam", "q": 2, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Gula Halus", "q": 120, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 20, "u": "gr", "t": ""}, {"n": "Maizena", "q": 20, "u": "gr", "t": "di catatan asli tanpa satuan, diasumsikan gr"}, {"n": "Terigu Segitiga", "q": 350, "u": "gr", "t": "sisakan, jangan dimasukkan semua"}, {"n": "Almond Slice", "q": 150, "u": "gr", "t": "balutan pinggiran, asli 140-150 gr"}, {"n": "Green Tea Spread", "q": 150, "u": "gr", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}], "notes": "", "sort": 4, "id": "green-tea-almond"}, {"name": "Kaastengel", "pc400": 0, "pc600": 70000, "pc1000": 110000, "pr400": 0, "pr600": 70000, "pr1000": 110000, "y400": 5, "y600": 3.5, "y1000": 2, "ing": [{"n": "Blueband", "q": 325, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 15, "u": "gr", "t": ""}, {"n": "Wyshman", "q": 10, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Terigu Segitiga", "q": 400, "u": "gr", "t": "disangrai, masuk semua"}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": ""}, {"n": "Keju Edam Parut", "q": 80, "u": "gr", "t": ""}, {"n": "Garam", "q": 1, "u": "sejumput", "t": ""}, {"n": "Baking Powder", "q": 0.5, "u": "sdt", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Keju Cheddar", "q": 80, "u": "gr", "t": "topping"}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": "olesan"}, {"n": "Minyak Goreng", "q": 1, "u": "sdm", "t": "olesan"}], "notes": "", "sort": 9, "id": "kaastengel"}, {"name": "Nastar Klasik", "pc400": 0, "pc600": 70000, "pc1000": 120000, "pr400": 0, "pr600": 70000, "pr1000": 120000, "y400": 5, "y600": 3, "y1000": 1.5, "ing": [{"n": "Blueband", "q": 275, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 15, "u": "gr", "t": ""}, {"n": "Wyshman", "q": 10, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 40, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Terigu Segitiga", "q": 325, "u": "gr", "t": "disangrai, sisakan sedikit"}, {"n": "Maizena", "q": 25, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": "olesan"}, {"n": "SKM", "q": 0.5, "u": "sdm", "t": "olesan"}, {"n": "Minyak Goreng", "q": 2, "u": "sdm", "t": "olesan"}], "notes": "Berat adonan per 1 resep: 450 gr. Selai nanas belum dimasukkan ke resep.", "sort": 6, "id": "nastar-klasik"}, {"name": "Nutella Flakes", "pc400": 0, "pc600": 85000, "pc1000": 135000, "pr400": 0, "pr600": 85000, "pr1000": 135000, "y400": 5, "y600": 2.5, "y1000": 1.5, "ing": [{"n": "Royal Krone", "q": 100, "u": "gr", "t": ""}, {"n": "Mother's Choice", "q": 50, "u": "gr", "t": ""}, {"n": "Blueband", "q": 50, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 50, "u": "gr", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Coklat Bubuk Van Houten", "q": 10, "u": "gr", "t": ""}, {"n": "Coklat Bubuk Hitam Elmer", "q": 5, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 25, "u": "gr", "t": ""}, {"n": "Maizena", "q": 15, "u": "gr", "t": ""}, {"n": "Terigu Kunci Biru", "q": 235, "u": "gr", "t": ""}, {"n": "Corn Flakes", "q": 100, "u": "gr", "t": "dicacah kasar"}, {"n": "Nutella Spready", "q": 300, "u": "gr", "t": ""}], "notes": "", "sort": 2, "id": "nutella-flakes"}, {"name": "Palm Cheese", "pc400": 0, "pc600": 70000, "pc1000": 110000, "pr400": 0, "pr600": 70000, "pr1000": 110000, "y400": 3.5, "y600": 2, "y1000": 1, "ing": [{"n": "Blueband", "q": 150, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 50, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Keju Parmesan", "q": 50, "u": "gr", "t": ""}, {"n": "Keju Edam Parut", "q": 20, "u": "gr", "t": ""}, {"n": "Terigu Segitiga", "q": 225, "u": "gr", "t": "disangrai, sisakan sedikit"}, {"n": "Susu Bubuk", "q": 30, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 1, "u": "sdm", "t": ""}, {"n": "Gula Palem", "q": 250, "u": "gr", "t": "balutan, 1/4 kg"}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}], "notes": "", "sort": 8, "id": "palm-cheese"}, {"name": "Sagu Keju Lumer", "pc400": 0, "pc600": 80000, "pc1000": 130000, "pr400": 0, "pr600": 80000, "pr1000": 130000, "y400": 3, "y600": 1.5, "y1000": 1, "ing": [{"n": "Sagu Tani", "q": 200, "u": "gr", "t": "disangrai"}, {"n": "Anchor Butter", "q": 70, "u": "gr", "t": ""}, {"n": "Mother's Choice", "q": 30, "u": "gr", "t": ""}, {"n": "Santan Kara", "q": 30, "u": "ml", "t": ""}, {"n": "Keju Kraft", "q": 75, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 70, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Keju Kraft", "q": 100, "u": "gr", "t": "topping, 1 ons"}], "notes": "Berat adonan per 1 resep: 295 gr.", "sort": 5, "id": "sagu-keju-lumer"}, {"name": "Salju Mede", "pc400": 0, "pc600": 65000, "pc1000": 100000, "pr400": 0, "pr600": 65000, "pr1000": 100000, "y400": 5, "y600": 3.5, "y1000": 2, "ing": [{"n": "Blueband", "q": 325, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 15, "u": "gr", "t": ""}, {"n": "Wyshman", "q": 10, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 100, "u": "gr", "t": "1 ons"}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Kacang Mede", "q": 100, "u": "gr", "t": "disangrai di oven suhu 120-100 derajat"}, {"n": "Baking Powder", "q": 1, "u": "sdt", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": "balutan salju"}, {"n": "Gula Donat", "q": 50, "u": "gr", "t": "balutan salju"}, {"n": "Gula Halus", "q": 25, "u": "gr", "t": "balutan salju"}], "notes": "Balutan salju perbandingan 2:2:1 (susu bubuk, gula donat, gula halus).", "sort": 12, "id": "salju-mede"}], "hampers": [{"name": "Paket Adiba (parcel)", "mode": "tetap", "price": 175000, "slots": 0, "desc": "1 toples 600 ml mini choux chocolate\n1 toples 600 ml crunchy cheese stick\n2 toples 400 ml cookies Sticho", "sort": 4, "id": "adiba"}, {"name": "Paket Sabiya", "mode": "tetap", "price": 105000, "slots": 0, "desc": "2 toples kuker 400 ml\nTas hampers + pita + hangtag", "sort": 2, "id": "sabiya"}, {"name": "Paket Yasmine", "mode": "tetap", "price": 275000, "slots": 0, "desc": "3 toples 350 gr\nBox hampers eksklusif + hangtag + card", "sort": 3, "id": "yasmine"}, {"name": "Paket Zahra", "mode": "pilih", "price": 15000, "slots": 2, "desc": "2 toples 600 ml kue favorit\nBox hampers window + hangtag Idul Fitri", "sort": 1, "id": "zahra"}]};
+const SEED={"menus": [{"name": "Bawang Regal", "pc400": 0, "pc600": 55000, "pc1000": 80000, "pr400": 0, "pr600": 55000, "pr1000": 80000, "y400": 4, "y600": 2, "y1000": 1, "ing": [{"n": "Bawang", "q": 30, "u": "gr", "t": ""}, {"n": "Abon", "q": 50, "u": "gr", "t": ""}, {"n": "Terigu Segitiga", "q": 250, "u": "gr", "t": ""}, {"n": "Minyak Goreng", "q": 150, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 50, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 25, "u": "gr", "t": ""}, {"n": "Marie Regal", "q": 1, "u": "pack", "t": ""}], "notes": "", "sort": 14, "id": "bawang-regal"}, {"name": "Cheese Bomb", "pc400": 0, "pc600": 70000, "pc1000": 110000, "pr400": 0, "pr600": 70000, "pr1000": 110000, "y400": 6, "y600": 4, "y1000": 2, "ing": [{"n": "Royal Krone", "q": 100, "u": "gr", "t": ""}, {"n": "Blueband", "q": 100, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 80, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Keju Edam Parut", "q": 50, "u": "gr", "t": ""}, {"n": "Maizena", "q": 30, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 20, "u": "gr", "t": ""}, {"n": "Terigu Segitiga", "q": 260, "u": "gr", "t": ""}, {"n": "Elmer White", "q": 300, "u": "gr", "t": ""}, {"n": "Keju Cheddar Kering", "q": 500, "u": "gr", "t": ""}], "notes": "", "sort": 10, "id": "cheese-bomb"}, {"name": "Cheesy Nutella", "pc400": 0, "pc600": 85000, "pc1000": 135000, "pr400": 0, "pr600": 85000, "pr1000": 135000, "y400": 4, "y600": 2.5, "y1000": 1.5, "ing": [{"n": "Blueband", "q": 100, "u": "gr", "t": ""}, {"n": "Mother's Choice", "q": 50, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 50, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 50, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Maizena", "q": 25, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 25, "u": "gr", "t": ""}, {"n": "Terigu Segitiga", "q": 300, "u": "gr", "t": "sisakan, jangan dimasukkan semua"}, {"n": "Nutella Spready", "q": 270, "u": "gr", "t": "topping"}], "notes": "Olesan: putih telur (jumlah belum dicatat, tidak dihitung).\nOven 150 derajat api atas bawah: 15 menit setengah matang, lalu 15 menit lagi sampai matang.", "sort": 1, "id": "cheesy-nutella"}, {"name": "Chessy Almond Cookie", "pc400": 0, "pc600": 80000, "pc1000": 130000, "pr400": 0, "pr600": 80000, "pr1000": 130000, "y400": 6, "y600": 4, "y1000": 2, "ing": [{"n": "Anchor Butter", "q": 150, "u": "gr", "t": ""}, {"n": "Blueband", "q": 150, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Keju Parmesan", "q": 50, "u": "gr", "t": ""}, {"n": "Keju Cheddar Premium", "q": 100, "u": "gr", "t": ""}, {"n": "Terigu", "q": 420, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 50, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": ""}, {"n": "Corn Flakes", "q": 150, "u": "gr", "t": ""}, {"n": "Coklat Putih", "q": 200, "u": "gr", "t": ""}, {"n": "Almond Slice", "q": 100, "u": "gr", "t": "di catatan asli tertulis \"100 1.000 ml\", diasumsikan 100 gr"}], "notes": "", "sort": 7, "id": "chessy-almond"}, {"name": "Choco Almond", "pc400": 0, "pc600": 80000, "pc1000": 130000, "pr400": 0, "pr600": 80000, "pr1000": 130000, "y400": 4, "y600": 2, "y1000": 1, "ing": [{"n": "Margarin Marmilla", "q": 87.5, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 87.5, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 70, "u": "gr", "t": ""}, {"n": "Gula Palm Suiker", "q": 20, "u": "gr", "t": ""}, {"n": "Terigu Segitiga", "q": 165, "u": "gr", "t": ""}, {"n": "Maizena", "q": 15, "u": "gr", "t": ""}, {"n": "Coklat Bubuk Van Houten", "q": 20, "u": "gr", "t": ""}, {"n": "Baking Powder", "q": 0.5, "u": "sdt", "t": ""}, {"n": "Corn Flakes", "q": 65, "u": "gr", "t": ""}, {"n": "Garam", "q": 1, "u": "gr", "t": ""}, {"n": "Kacang Almond Utuh", "q": 110, "u": "gr", "t": ""}, {"n": "Chollata Milk", "q": 300, "u": "gr", "t": ""}], "notes": "", "sort": 3, "id": "choco-almond"}, {"name": "Coklat Stick", "pc400": 0, "pc600": 65000, "pc1000": 100000, "pr400": 0, "pr600": 65000, "pr1000": 100000, "y400": 5, "y600": 3, "y1000": 1.5, "ing": [{"n": "Blueband", "q": 175, "u": "gr", "t": ""}, {"n": "Wyshman", "q": 10, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 15, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 100, "u": "gr", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": "di catatan asli tertulis 2 kali, dihitung 1"}, {"n": "Garam", "q": 0.25, "u": "sdt", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Terigu Segitiga", "q": 350, "u": "gr", "t": "disangrai"}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": ""}, {"n": "Coklat Stick Chollata", "q": 250, "u": "gr", "t": "di catatan asli tertulis \"1/4 gr\", diasumsikan 1/4 kg"}], "notes": "Olesan: putih telur (jumlah belum dicatat, tidak dihitung).", "sort": 11, "id": "coklat-stick"}, {"name": "Forero Rocher", "pc400": 0, "pc600": 60000, "pc1000": 95000, "pr400": 0, "pr600": 60000, "pr1000": 95000, "y400": 6, "y600": 4, "y1000": 2, "ing": [{"n": "Royal Krone", "q": 100, "u": "gr", "t": "di catatan asli tanpa satuan"}, {"n": "Blueband", "q": 100, "u": "gr", "t": "di catatan asli tanpa satuan"}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Choco Chips", "q": 20, "u": "gr", "t": ""}, {"n": "Kacang Mede", "q": 40, "u": "gr", "t": ""}, {"n": "Terigu", "q": 220, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 40, "u": "gr", "t": ""}, {"n": "Maizena", "q": 30, "u": "gr", "t": ""}, {"n": "Chollata Milk", "q": 200, "u": "gr", "t": ""}, {"n": "Kacang Morin", "q": 200, "u": "gr", "t": ""}], "notes": "", "sort": 13, "id": "forero-rocher"}, {"name": "Green Tea Almond", "pc400": 0, "pc600": 75000, "pc1000": 125000, "pr400": 0, "pr600": 75000, "pr1000": 125000, "y400": 3.5, "y600": 2, "y1000": 1, "ing": [{"n": "Blueband", "q": 100, "u": "gr", "t": ""}, {"n": "Wyshman", "q": 30, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 70, "u": "gr", "t": ""}, {"n": "Garam", "q": 2, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Gula Halus", "q": 120, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 20, "u": "gr", "t": ""}, {"n": "Maizena", "q": 20, "u": "gr", "t": "di catatan asli tanpa satuan, diasumsikan gr"}, {"n": "Terigu Segitiga", "q": 350, "u": "gr", "t": "sisakan, jangan dimasukkan semua"}, {"n": "Almond Slice", "q": 150, "u": "gr", "t": "balutan pinggiran, asli 140-150 gr"}, {"n": "Green Tea Spread", "q": 150, "u": "gr", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}], "notes": "", "sort": 4, "id": "green-tea-almond"}, {"name": "Kaastengel", "pc400": 0, "pc600": 70000, "pc1000": 110000, "pr400": 0, "pr600": 70000, "pr1000": 110000, "y400": 5, "y600": 3.5, "y1000": 2, "ing": [{"n": "Blueband", "q": 325, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 15, "u": "gr", "t": ""}, {"n": "Wyshman", "q": 10, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Terigu Segitiga", "q": 400, "u": "gr", "t": "disangrai, masuk semua"}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": ""}, {"n": "Keju Edam Parut", "q": 80, "u": "gr", "t": ""}, {"n": "Garam", "q": 1, "u": "sejumput", "t": ""}, {"n": "Baking Powder", "q": 0.5, "u": "sdt", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Keju Cheddar", "q": 80, "u": "gr", "t": "topping"}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": "olesan"}, {"n": "Minyak Goreng", "q": 1, "u": "sdm", "t": "olesan"}], "notes": "", "sort": 9, "id": "kaastengel"}, {"name": "Nastar Klasik", "pc400": 0, "pc600": 70000, "pc1000": 120000, "pr400": 0, "pr600": 70000, "pr1000": 120000, "y400": 5, "y600": 3, "y1000": 1.5, "ing": [{"n": "Blueband", "q": 275, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 15, "u": "gr", "t": ""}, {"n": "Wyshman", "q": 10, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 40, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Terigu Segitiga", "q": 325, "u": "gr", "t": "disangrai, sisakan sedikit"}, {"n": "Maizena", "q": 25, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": "olesan"}, {"n": "SKM", "q": 0.5, "u": "sdm", "t": "olesan"}, {"n": "Minyak Goreng", "q": 2, "u": "sdm", "t": "olesan"}], "notes": "Berat adonan per 1 resep: 450 gr. Selai nanas belum dimasukkan ke resep.", "sort": 6, "id": "nastar-klasik"}, {"name": "Nutella Flakes", "pc400": 0, "pc600": 85000, "pc1000": 135000, "pr400": 0, "pr600": 85000, "pr1000": 135000, "y400": 5, "y600": 2.5, "y1000": 1.5, "ing": [{"n": "Royal Krone", "q": 100, "u": "gr", "t": ""}, {"n": "Mother's Choice", "q": 50, "u": "gr", "t": ""}, {"n": "Blueband", "q": 50, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 50, "u": "gr", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Coklat Bubuk Van Houten", "q": 10, "u": "gr", "t": ""}, {"n": "Coklat Bubuk Hitam Elmer", "q": 5, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 25, "u": "gr", "t": ""}, {"n": "Maizena", "q": 15, "u": "gr", "t": ""}, {"n": "Terigu Kunci Biru", "q": 235, "u": "gr", "t": ""}, {"n": "Corn Flakes", "q": 100, "u": "gr", "t": "dicacah kasar"}, {"n": "Nutella Spready", "q": 300, "u": "gr", "t": ""}], "notes": "", "sort": 2, "id": "nutella-flakes"}, {"name": "Palm Cheese", "pc400": 0, "pc600": 70000, "pc1000": 110000, "pr400": 0, "pr600": 70000, "pr1000": 110000, "y400": 3.5, "y600": 2, "y1000": 1, "ing": [{"n": "Blueband", "q": 150, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 50, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Keju Parmesan", "q": 50, "u": "gr", "t": ""}, {"n": "Keju Edam Parut", "q": 20, "u": "gr", "t": ""}, {"n": "Terigu Segitiga", "q": 225, "u": "gr", "t": "disangrai, sisakan sedikit"}, {"n": "Susu Bubuk", "q": 30, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 1, "u": "sdm", "t": ""}, {"n": "Gula Palem", "q": 250, "u": "gr", "t": "balutan, 1/4 kg"}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}], "notes": "", "sort": 8, "id": "palm-cheese"}, {"name": "Sagu Keju Lumer", "pc400": 0, "pc600": 80000, "pc1000": 130000, "pr400": 0, "pr600": 80000, "pr1000": 130000, "y400": 3, "y600": 1.5, "y1000": 1, "ing": [{"n": "Sagu Tani", "q": 200, "u": "gr", "t": "disangrai"}, {"n": "Anchor Butter", "q": 70, "u": "gr", "t": ""}, {"n": "Mother's Choice", "q": 30, "u": "gr", "t": ""}, {"n": "Santan Kara", "q": 30, "u": "ml", "t": ""}, {"n": "Keju Kraft", "q": 75, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 70, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Keju Kraft", "q": 100, "u": "gr", "t": "topping, 1 ons"}], "notes": "Berat adonan per 1 resep: 295 gr.", "sort": 5, "id": "sagu-keju-lumer"}, {"name": "Salju Mede", "pc400": 0, "pc600": 65000, "pc1000": 100000, "pr400": 0, "pr600": 65000, "pr1000": 100000, "y400": 5, "y600": 3.5, "y1000": 2, "ing": [{"n": "Blueband", "q": 325, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 15, "u": "gr", "t": ""}, {"n": "Wyshman", "q": 10, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 100, "u": "gr", "t": "1 ons"}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Kacang Mede", "q": 100, "u": "gr", "t": "disangrai di oven suhu 120-100 derajat"}, {"n": "Baking Powder", "q": 1, "u": "sdt", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": "balutan salju"}, {"n": "Gula Donat", "q": 50, "u": "gr", "t": "balutan salju"}, {"n": "Gula Halus", "q": 25, "u": "gr", "t": "balutan salju"}], "notes": "Balutan salju perbandingan 2:2:1 (susu bubuk, gula donat, gula halus).", "sort": 12, "id": "salju-mede"}], "hampers": [{"name": "Paket Adiba (parcel)", "mode": "tetap", "price": 175000, "slots": 2, "desc": "1 toples 600 ml mini choux chocolate\n1 toples 600 ml crunchy cheese stick\n2 toples 400 ml cookies Sticho", "sort": 4, "id": "adiba", "ps": 2, "size": 400, "cnt": false}, {"name": "Paket Sabiya", "mode": "tetap", "price": 105000, "slots": 2, "desc": "2 toples kuker 400 ml\nTas hampers + pita + hangtag", "sort": 2, "id": "sabiya", "ps": 2, "size": 400, "cnt": false}, {"name": "Paket Yasmine", "mode": "tetap", "price": 275000, "slots": 3, "desc": "3 toples 350 gr\nBox hampers eksklusif + hangtag + card", "sort": 3, "id": "yasmine", "ps": 3, "size": 0, "cnt": false}, {"name": "Paket Zahra", "mode": "pilih", "price": 15000, "slots": 2, "desc": "2 toples 600 ml kue favorit\nBox hampers window + hangtag Idul Fitri", "sort": 1, "id": "zahra", "ps": 2, "size": 600, "cnt": true}]};
 const DEF={bizName:'Sticho Cake',address:'',phone:'',extra:'',footer:'Terima kasih sudah memesan!',dpPct:30,roundMode:'exact',notaSize:'80'};
 const S={db:null,menus:[],hampers:[],orders:[],settings:Object.assign({},DEF),loaded:{},fresh:{},
-  tab:'pesanan',otype:'customer',ofilter:'all',oq:'',bahan:{from:'',to:'',picked:false,by:'od'},detailId:null,sheet:null,notaSize:null,dbOk:true};
+  tab:'pesanan',ak:{preset:'month',from:'',to:''},akOk:false,expenses:[],otype:'customer',ofilter:'all',oq:'',bahan:{from:'',to:'',picked:false,by:'od'},detailId:null,sheet:null,notaSize:null,dbOk:true};
 let D=null,D2=null,DH=null,busy=false;
 const UNITS=['gr','ml','butir','sachet','pack','sdt','sdm','sejumput','buah'];
 
@@ -381,6 +393,15 @@ function menusSorted(){return S.menus.slice().sort((a,b)=>(a.sort||999)-(b.sort|
 function hampersSorted(){return S.hampers.slice().sort((a,b)=>(a.sort||999)-(b.sort||999)||String(a.name).localeCompare(b.name,'id'));}
 function menuById(id){return S.menus.find(m=>m.id===id);}
 function hamperById(id){return S.hampers.find(h=>h.id===id);}
+const HDEF={sabiya:[2,400,false],yasmine:[3,0,false],adiba:[2,400,false],zahra:[2,600,true]};
+function hCfg(p){
+  if(!p)return {slots:0,size:600,cnt:false};
+  if(p.ps!=null)return {slots:Number(p.ps)||0,size:p.size!=null?Number(p.size):600,cnt:!!p.cnt};
+  if(p.mode==='pilih')return {slots:Number(p.slots)||0,size:600,cnt:true};
+  const d=HDEF[p.id];
+  return d?{slots:d[0],size:d[1],cnt:d[2]}:{slots:0,size:600,cnt:false};
+}
+function lineCfg(l){const c=hCfg(hamperById(l.hid));return {slots:c.slots,size:l.hs!=null?l.hs:c.size,cnt:l.cnt!=null?l.cnt:c.cnt};}
 function orderById(id){return S.orders.find(o=>o.id===id);}
 function priceOf(m,size,type){
   const c=Number(m['pc'+size])||0,r=Number(m['pr'+size])||0;
@@ -511,7 +532,7 @@ function bahanHTML(res,withItems){
 function orderEntries(o){
   const e=[],rc=o.recipes||{};
   (o.items||[]).forEach(it=>{
-    if(it.k==='h')(it.picks||[]).forEach(m=>e.push({menuId:m,size:600,qty:it.q,rec:rc[m],name:m}));
+    if(it.k==='h'){if(it.cnt!==false)(it.picks||[]).forEach(m=>e.push({menuId:m,size:it.hs||600,qty:it.q,rec:rc[m],name:m}));}
     else e.push({menuId:it.m,size:it.s,qty:it.q,rec:rc[it.m],name:it.n});
   });
   return e;
@@ -525,11 +546,12 @@ function setTab(t){
   S.tab=t;
   $$('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t?'page':'false'));
   const v=$('#view');
-  if(t==='pesanan')buildPesanan(v);else if(t==='bahan')buildBahan(v);else if(t==='menu')buildMenu(v);else buildSettings(v);
+  if(t!=='akuntansi')S.akOk=false;
+  if(t==='pesanan')buildPesanan(v);else if(t==='bahan')buildBahan(v);else if(t==='menu')buildMenu(v);else if(t==='akuntansi')buildAkun(v);else buildSettings(v);
   window.scrollTo(0,0);
 }
 function refreshDyn(){
-  if(S.tab==='pesanan')renderOrders();else if(S.tab==='bahan')renderBahan();else if(S.tab==='menu')renderMenu();
+  if(S.tab==='pesanan')renderOrders();else if(S.tab==='bahan')renderBahan();else if(S.tab==='menu')renderMenu();else if(S.tab==='akuntansi')renderAkun();
   if(S.sheet==='detail'&&S.detailId)renderDetail();
 }
 
@@ -579,8 +601,7 @@ function renderOrders(){
     if(pa!==pb)return pa-pb;
     return pa?String(b.pd).localeCompare(String(a.pd)):String(a.pd).localeCompare(String(b.pd));
   });
-  const owed=list.reduce((t,o)=>t+orderStatus(o).sisa,0);
-  $('#osum').textContent=list.length+' pesanan ditampilkan dari '+all+' · sisa bayar '+rp(owed);
+  $('#osum').textContent=list.length+' pesanan ditampilkan dari '+all;
   const box=$('#olist');
   if(!S.loaded.orders){box.innerHTML='<div class="empty">Memuat pesanan…</div>';return;}
   if(!list.length){
@@ -607,19 +628,15 @@ function renderOrders(){
 
 function renderStats(){
   const box=$('#stats');if(!box)return;
-  const t=todayISO(),mon=t.slice(0,7);
+  const t=todayISO();
   const open=S.orders.filter(o=>!o.picked);
   const today=open.filter(o=>o.pd===t).length,late=open.filter(o=>o.pd&&o.pd<t).length;
-  const owed=S.orders.reduce((a,o)=>a+Math.max(0,(o.total||0)-(o.paid||0)),0);
   const unpaid=S.orders.filter(o=>(o.paid||0)<(o.total||0)).length;
-  const mo=S.orders.filter(o=>String(o.od||'').slice(0,7)===mon);
-  const rev=mo.reduce((a,o)=>a+(o.total||0),0);
   const cu=open.filter(o=>(o.type||'customer')==='customer').length;
   const card=(k,v,sub,cls)=>'<div class="stat'+(cls?' '+cls:'')+'"><span class="k">'+esc(k)+'</span><span class="v">'+esc(v)+'</span><span class="s">'+esc(sub)+'</span></div>';
   box.innerHTML=card('Diambil hari ini',String(today),late?late+' terlambat belum diambil':'Tidak ada yang terlambat','hero')
    +card('Pesanan aktif',String(open.length),cu+' customer · '+(open.length-cu)+' reseller')
-   +card('Sisa bayar',rp(owed),unpaid+' pesanan belum lunas')
-   +card('Omzet bulan ini',rp(rev),mo.length+' pesanan dibuat');
+   +card('Belum lunas',String(unpaid),unpaid?'pesanan menunggu pelunasan':'Semua sudah lunas');
 }
 /* ----- Pengingat tanggal ambil ----- */
 function addDays(iso,n){const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
@@ -706,10 +723,79 @@ function renderBahan(){
   $('#bout').innerHTML=h;
 }
 
+/* ----- Akunting ----- */
+async function sha(t){
+  if(!window.crypto||!crypto.subtle)return 'x'+t;
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('sticho|'+t));
+  return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function akRange(){
+  const a=S.ak,mon=todayISO().slice(0,7);
+  if(a.preset==='month')return {from:mon+'-01',to:mon+'-31'};
+  if(a.preset==='last'){const p=addDays(mon+'-01',-1).slice(0,7);return {from:p+'-01',to:p+'-31'};}
+  if(a.preset==='all')return {from:'',to:''};
+  return {from:a.from||'',to:a.to||''};
+}
+function inRange(d,r){d=String(d||'');return (!r.from||d>=r.from)&&(!r.to||d<=r.to);}
+const EXCATS=['Bahan baku','Kemasan','Transport','Gaji atau upah','Lain-lain'];
+function buildAkun(v){
+  if(S.settings.pinHash&&!S.akOk){
+    v.innerHTML='<div class="pagehead"><h2>Akunting</h2><p>Masukkan PIN untuk membuka data keuangan.</p></div>'
+     +'<form id="akForm" class="grp" style="max-width:360px"><div class="fld"><label for="akPin">PIN</label><input id="akPin" type="password" inputmode="numeric" autocomplete="off"></div>'
+     +'<div class="err" id="akErr" role="alert"></div><button class="btn primary" type="submit">Buka</button></form>';
+    return;
+  }
+  const chips=[['month','Bulan ini'],['last','Bulan lalu'],['all','Semua'],['custom','Atur tanggal']].map(c=>'<button class="chip" data-act="ak-p" data-v="'+c[0]+'">'+c[1]+'</button>').join('');
+  v.innerHTML='<div class="section-h"><div><h2>Akunting</h2><p class="hint">Omzet dihitung dari tanggal order. Diterima adalah uang yang sudah dibayar pembeli.</p></div>'
+   +(S.settings.pinHash?'<button class="btn small" data-act="ak-lock">Kunci</button>':'')+'</div>'
+   +'<div class="akbar"><div class="chips" id="akChips">'+chips+'</div>'
+   +'<div class="fld"><label for="akFrom">Dari tanggal</label><input type="date" id="akFrom"></div><div class="fld"><label for="akTo">Sampai tanggal</label><input type="date" id="akTo"></div></div>'
+   +'<div class="stats wide" id="akStats"></div>'
+   +'<div class="akcols"><div class="akbox" id="akBreak"></div><div class="akbox" id="akTop"></div></div>'
+   +'<div class="akbox" id="akDue" style="margin-bottom:18px"></div>'
+   +'<div class="akbox"><h3>Pengeluaran</h3><div class="two"><div class="fld"><label for="exD">Tanggal</label><input type="date" id="exD" value="'+esc(todayISO())+'"></div>'
+   +'<div class="fld"><label for="exC">Jenis</label><select id="exC">'+EXCATS.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select></div></div>'
+   +'<div class="two"><div class="fld"><label for="exN">Keterangan</label><input id="exN" autocomplete="off" placeholder="Misalnya beli mentega"></div>'
+   +'<div class="fld"><label for="exA">Jumlah (Rp)</label><input id="exA" inputmode="numeric" autocomplete="off"></div></div>'
+   +'<div><button class="btn primary" data-act="ex-add">Catat pengeluaran</button></div><div id="akExp"></div></div>';
+  paintAkChips();renderAkun();
+}
+function paintAkChips(){
+  $$('#akChips .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.ak.preset)));
+  const r=akRange(),f=$('#akFrom'),t=$('#akTo');
+  if(f&&document.activeElement!==f)f.value=S.ak.preset==='custom'?S.ak.from:(r.from||'');
+  if(t&&document.activeElement!==t)t.value=S.ak.preset==='custom'?S.ak.to:(r.to&&r.to.slice(8)==='31'?'':r.to);
+}
+function renderAkun(){
+  if(!$('#akStats'))return;
+  if(!S.loaded.orders){$('#akStats').innerHTML='<div class="empty">Memuat data…</div>';return;}
+  const r=akRange(),sum=(l,f)=>l.reduce((t,x)=>t+(f(x)||0),0);
+  const os=S.orders.filter(o=>inRange(o.od,r)),ex=S.expenses.filter(e=>inRange(e.d,r));
+  const omz=sum(os,o=>o.total),got=sum(os,o=>o.paid),due=sum(os,o=>orderStatus(o).sisa),spend=sum(ex,e=>e.amt),net=got-spend;
+  const card=(k,v,sub,cls)=>'<div class="stat'+(cls?' '+cls:'')+'"><span class="k">'+esc(k)+'</span><span class="v">'+esc(v)+'</span><span class="s">'+esc(sub)+'</span></div>';
+  $('#akStats').innerHTML=card('Omzet',rp(omz),os.length+' pesanan','hero')+card('Diterima',rp(got),'uang yang sudah masuk')+card('Sisa bayar',rp(due),os.filter(o=>!orderStatus(o).lunas).length+' pesanan belum lunas')
+   +card('Pengeluaran',rp(spend),ex.length+' catatan')+card('Selisih kas',rp(net),'diterima dikurangi pengeluaran',net<0?'neg':'');
+  const grp=(label,f)=>{const l=os.filter(f);return '<tr><td>'+esc(label)+'</td><td class="num">'+l.length+'</td><td class="num">'+esc(rp(sum(l,o=>o.total)))+'</td><td class="num">'+esc(rp(sum(l,o=>o.paid)))+'</td></tr>';};
+  $('#akBreak').innerHTML='<h3>Per jenis pemesan dan cara bayar</h3><div class="tw"><table class="mini"><thead><tr><th></th><th class="num">Pesanan</th><th class="num">Omzet</th><th class="num">Diterima</th></tr></thead><tbody>'
+   +grp('Customer',o=>(o.type||'customer')==='customer')+grp('Reseller',o=>o.type==='reseller')+grp('PO',o=>o.pay==='PO')+grp('Cash',o=>o.pay==='Cash')+'</tbody></table></div>';
+  const agg={};
+  os.forEach(o=>(o.items||[]).forEach(it=>{const k=it.k==='h'?'Hampers: '+it.n:it.n;const a=agg[k]||(agg[k]={n:k,q:0,t:0});a.q+=it.q||0;a.t+=(it.q||0)*(it.p||0);}));
+  const top=Object.keys(agg).map(k=>agg[k]).sort((a,b)=>b.t-a.t).slice(0,8);
+  $('#akTop').innerHTML='<h3>Paling laku</h3>'+(top.length?'<div class="tw"><table class="mini"><thead><tr><th></th><th class="num">Terjual</th><th class="num">Omzet</th></tr></thead><tbody>'+top.map(a=>'<tr><td>'+esc(a.n)+'</td><td class="num">'+a.q+'</td><td class="num">'+esc(rp(a.t))+'</td></tr>').join('')+'</tbody></table></div>':'<p class="hint">Belum ada pesanan pada periode ini.</p>');
+  const dl=S.orders.filter(o=>orderStatus(o).sisa>0).sort((a,b)=>String(a.pd).localeCompare(String(b.pd)));
+  $('#akDue').innerHTML='<h3>Belum lunas (semua periode)</h3>'+(dl.length?'<div class="tw"><table class="mini"><thead><tr><th>Nama</th><th>Tgl ambil</th><th class="num">Sisa</th><th></th></tr></thead><tbody>'
+   +dl.map(o=>'<tr><td><button class="link" data-act="open" data-id="'+esc(o.id)+'">'+esc(o.name)+'</button><span class="sub">'+(o.type==='reseller'?'Reseller':'Customer')+' · '+esc(o.pay||'')+'</span></td><td>'+esc(fmtDate(o.pd))+'</td><td class="num"><b>'+esc(rp(orderStatus(o).sisa))+'</b></td><td><button class="btn small" data-act="ak-paid" data-id="'+esc(o.id)+'">Tandai lunas</button></td></tr>').join('')
+   +'</tbody></table></div>':'<p class="hint">Semua pesanan sudah lunas.</p>');
+  const el=ex.slice().sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+  $('#akExp').innerHTML=el.length?'<div class="tw"><table class="mini"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Keterangan</th><th class="num">Jumlah</th><th></th></tr></thead><tbody>'
+   +el.map(e=>'<tr><td>'+esc(fmtDate(e.d))+'</td><td>'+esc(e.c||'')+'</td><td>'+esc(e.n||'')+'</td><td class="num">'+esc(rp(e.amt))+'</td><td><button class="btn small danger" data-act="ex-del" data-id="'+esc(e.id)+'">Hapus</button></td></tr>').join('')+'</tbody></table></div>'
+   :'<p class="hint">Belum ada pengeluaran pada periode ini.</p>';
+}
+
 /* ----- Menu dan resep ----- */
 function buildMenu(v){
   v.innerHTML='<div class="section-h"><div><h2>Menu kue</h2><p class="hint">Harga dan resep. Perubahan resep hanya berlaku untuk pesanan baru.</p></div><button class="btn primary" data-act="new-menu">+ Menu baru</button></div><div id="mlist"></div>'
-   +'<div class="section-h"><div><h2>Paket hampers</h2><p class="hint">Bahan hampers tidak dihitung, kecuali kue pilihan pembeli (misalnya Paket Zahra).</p></div><button class="btn" data-act="new-hamper">+ Paket baru</button></div><div id="hlist"></div>';
+   +'<div class="section-h"><div><h2>Paket hampers</h2><p class="hint">Atur per paket: jumlah kue pilihan, ukuran toples, dan apakah bahan kue pilihan dihitung di rekap bahan baku.</p></div><button class="btn" data-act="new-hamper">+ Paket baru</button></div><div id="hlist"></div>';
   renderMenu();
 }
 function renderMenu(){
@@ -733,7 +819,8 @@ function renderMenu(){
   if(!S.hampers.length){$('#hlist').innerHTML='<div class="empty">Belum ada paket hampers.</div>';return;}
   let h='<div class="cards">';
   hampersSorted().forEach(p=>{
-    h+='<div class="card"><h3>'+esc(p.name)+'</h3><div class="kv"><b>'+(p.mode==='pilih'?'Harga':'Harga paket')+'</b> '+(p.mode==='pilih'?esc(p.slots||0)+' toples 600 ml pilihan + '+esc(rp(p.price)):esc(rp(p.price)))+'</div>'
+    h+='<div class="card"><h3>'+esc(p.name)+'</h3><div class="kv"><b>'+(p.mode==='pilih'?'Harga':'Harga paket')+'</b> '+(p.mode==='pilih'?esc(hCfg(p).slots)+' kue pilihan + '+esc(rp(p.price)):esc(rp(p.price)))+'</div>'
+     +(hCfg(p).slots?'<div class="kv"><b>Pilihan kue</b> '+hCfg(p).slots+(hCfg(p).size?' toples '+hCfg(p).size+' ml':' toples')+' · bahan '+(hCfg(p).cnt?'dihitung':'tidak dihitung')+'</div>':'')
      +(p.desc?'<div class="kv" style="white-space:pre-line">'+esc(p.desc)+'</div>':'')
      +'<div class="row"><button class="btn small" data-act="edit-hamper" data-id="'+esc(p.id)+'">Ubah</button><button class="btn small danger" data-act="del-hamper" data-id="'+esc(p.id)+'">Hapus</button></div></div>';
   });
@@ -752,6 +839,8 @@ function buildSettings(v){
    +'<div class="two"><div class="fld"><label for="sDp">DP minimal untuk PO (%)</label><input id="sDp" inputmode="numeric" value="'+esc(s.dpPct)+'"></div>'
    +'<div class="fld"><label for="sNota">Ukuran nota awal</label><select id="sNota">'+[['58','Struk 58 mm'],['80','Struk 80 mm'],['A6','A6'],['A5','A5']].map(o=>'<option value="'+o[0]+'"'+(String(s.notaSize)===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div></div>'
    +'<div class="fld"><label for="sRound">Pembulatan jumlah resep</label><select id="sRound">'+[['exact','Proporsional (misalnya 1,857 resep)'],['half','Naik ke kelipatan 0,5'],['up','Naik ke bilangan bulat']].map(o=>'<option value="'+o[0]+'"'+(s.roundMode===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'
+   +'<div class="fld"><label for="sPin">PIN menu Akunting, 4 sampai 8 angka'+(s.pinHash?' (PIN aktif)':'')+'</label><input id="sPin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="'+(s.pinHash?'Kosongkan jika PIN tidak diubah':'Kosongkan jika tidak memakai PIN')+'"><p class="hint">PIN menyembunyikan menu Akunting di layar ini. Data tetap hanya bisa dibuka oleh akun yang sudah masuk.</p></div>'
+   +(s.pinHash?'<div><button class="btn small" data-act="pin-clear">Hapus PIN</button></div>':'')
    +'<div><button class="btn primary" data-act="s-save">Simpan pengaturan</button></div>'
    +'<div style="border-top:1px solid var(--line);padding-top:14px"><p class="hint">Masuk sebagai '+esc(S.user?S.user.email:'')+'</p><button class="btn" data-act="logout" style="margin-top:8px">Keluar</button></div></div>';
 }
@@ -783,7 +872,7 @@ function draftFromOrder(o){
   d.recipes=Object.assign({},o.recipes||{});
   (o.items||[]).forEach(it=>{
     if(it.k==='h'){
-      if(hamperById(it.h))d.h.push({hid:it.h,q:it.q,picks:(it.picks||[]).slice(),lp:it.p});
+      if(hamperById(it.h))d.h.push({hid:it.h,q:it.q,picks:(it.picks||[]).slice(),lp:it.p,cnt:it.cnt,hs:it.hs});
       else d.legacy.push(it);
     }else if(menuById(it.m)){
       const key=it.m+'|'+it.s;d.qty[key]=(d.qty[key]||0)+it.q;d.locked[key]=it.p;
@@ -800,7 +889,7 @@ function hUnit(line){
   const p=hamperById(line.hid);if(!p)return 0;
   if(p.mode==='pilih'){
     let t=Number(p.price)||0;
-    line.picks.forEach(mid=>{const m=menuById(mid);if(m)t+=priceOf(m,600,D.type);});
+    const sz=lineCfg(line).size||600;line.picks.forEach(mid=>{const m=menuById(mid);if(m)t+=priceOf(m,sz,D.type);});
     return t;
   }
   return Number(p.price)||0;
@@ -815,7 +904,8 @@ function draftItems(){
   });
   D.h.forEach(l=>{
     const p=hamperById(l.hid);if(!p||!(l.q>0))return;
-    items.push({k:'h',h:l.hid,n:p.name,q:l.q,p:hUnit(l),picks:l.picks.filter(Boolean),pn:l.picks.filter(Boolean).map(id=>(menuById(id)||{}).name||id)});
+    const c=lineCfg(l);
+    items.push({k:'h',h:l.hid,n:p.name,q:l.q,p:hUnit(l),picks:l.picks.filter(Boolean),pn:l.picks.filter(Boolean).map(id=>(menuById(id)||{}).name||id),cnt:c.cnt,hs:c.size||600});
   });
   D.legacy.forEach(it=>items.push(it));
   return items;
@@ -885,10 +975,11 @@ function paintHampers(){
     h+='<div class="mrow on" data-hl="'+i+'"><div class="mn">'+esc(p.name)+'<span class="sub" data-hp="'+i+'">'+esc(rp(hUnit(l)))+' per paket</span>'+(p.desc?'<span class="sub" style="white-space:pre-line">'+esc(p.desc)+'</span>':'')+'</div>';
     h+='<div class="steppers"><div class="step"><span class="sz">Jumlah paket</span><div class="ctl"><button data-act="h-dec" data-i="'+i+'" aria-label="Kurangi paket">−</button><input type="text" inputmode="numeric" data-hq="'+i+'" value="'+l.q+'" aria-label="Jumlah paket"><button data-act="h-inc" data-i="'+i+'" aria-label="Tambah paket">+</button></div></div>'
      +'<button class="btn small danger" data-act="h-del" data-i="'+i+'">Hapus</button></div>';
-    if(p.mode==='pilih'){
+    const c=lineCfg(l);
+    if(c.slots>0){
       h+='<div style="flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">';
-      for(let k=0;k<(Number(p.slots)||0);k++)h+='<select data-hs="'+i+':'+k+'" aria-label="Kue pilihan '+(k+1)+'">'+menuOptions(l.picks[k])+'</select>';
-      h+='</div><div class="hint" style="flex-basis:100%">Kue pilihan (toples 600 ml) ikut dihitung bahannya. Pilihan sama untuk semua paket di baris ini.</div>';
+      for(let k=0;k<c.slots;k++)h+='<select data-hs="'+i+':'+k+'" aria-label="Kue pilihan '+(k+1)+' untuk '+esc(p.name)+'">'+menuOptions(l.picks[k])+'</select>';
+      h+='</div><div class="hint" style="flex-basis:100%">Pilih '+c.slots+' kue'+(c.size?' (toples '+c.size+' ml)':'')+'. '+(c.cnt?'Bahannya ikut dihitung di rekap bahan baku.':'Bahannya tidak dihitung di rekap bahan baku.')+' Pilihan sama untuk semua paket di baris ini.</div>';
     }
     h+='</div>';
   });
@@ -916,7 +1007,7 @@ function refreshEditor(){
   const entries=[];
   const rc=draftRecipes(items);
   items.forEach(it=>{
-    if(it.k==='h')(it.picks||[]).forEach(m=>entries.push({menuId:m,size:600,qty:it.q,rec:rc[m],name:m}));
+    if(it.k==='h'){if(it.cnt)(it.picks||[]).forEach(m=>entries.push({menuId:m,size:it.hs||600,qty:it.q,rec:rc[m],name:m}));}
     else if(it.m)entries.push({menuId:it.m,size:it.s,qty:it.q,rec:rc[it.m]||D.recipes[it.m],name:it.n});
   });
   $('#eBahanOut').innerHTML=bahanHTML(computeBahan(entries,S.settings.roundMode),true);
@@ -939,7 +1030,7 @@ async function saveOrder(){
   if(!D.pd)return err('Isi tanggal diambil.');
   if(!items.length)return err('Pilih minimal satu kue atau paket hampers.');
   if(!D.pay)return err('Pilih cara bayar: PO atau Cash.');
-  for(const it of items){if(it.k==='h'){const p=hamperById(it.h);if(p&&p.mode==='pilih'&&it.picks.length<(Number(p.slots)||0))return err('Pilih kue untuk '+it.n+'.');}}
+  for(const it of items){if(it.k==='h'){const p=hamperById(it.h);if(p&&p.mode==='pilih'&&it.picks.length<hCfg(p).slots)return err('Pilih kue untuk '+it.n+'.');}}
   const total=items.reduce((t,i)=>t+i.q*i.p,0);
   let paid=D.pay==='Cash'?total:D.paid;
   if(D.pay==='PO'){
@@ -1060,26 +1151,28 @@ async function saveMenu(){
 
 /* ---------- hamper editor ---------- */
 function openHamperEditor(p){
-  DH={id:p?p.id:null,name:p?p.name:'',mode:p?p.mode:'tetap',price:p?String(p.price||''):'',slots:p?String(p.slots||''):'2',desc:p?(p.desc||''):'',sort:p?p.sort:null};
+  const hc=p?hCfg(p):{slots:2,size:600,cnt:false};
+  DH={id:p?p.id:null,name:p?p.name:'',mode:p?p.mode:'tetap',price:p?String(p.price||''):'',ps:String(hc.slots),size:String(hc.size),cnt:hc.cnt?'1':'0',desc:p?(p.desc||''):'',sort:p?p.sort:null};
   const body='<section class="grp"><div class="fld"><label for="hName">Nama paket</label><input id="hName" data-hf="name" value="'+esc(DH.name)+'"></div>'
    +'<div class="fld"><label for="hMode">Jenis harga</label><select id="hMode" data-hf="mode"><option value="tetap"'+(DH.mode==='tetap'?' selected':'')+'>Harga tetap</option><option value="pilih"'+(DH.mode==='pilih'?' selected':'')+'>Pembeli memilih kue (harga kue + biaya tambahan)</option></select></div>'
    +'<div class="two"><div class="fld"><label for="hPrice" id="hPriceL">Harga paket</label><input id="hPrice" inputmode="numeric" data-hf="price" value="'+esc(DH.price)+'"></div>'
-   +'<div class="fld" id="hSlotBox"><label for="hSlots">Jumlah toples 600 ml pilihan</label><input id="hSlots" inputmode="numeric" data-hf="slots" value="'+esc(DH.slots)+'"></div></div>'
+   +'<div class="fld"><label for="hPs">Jumlah kue yang dipilih pembeli (0 jika tidak ada)</label><input id="hPs" inputmode="numeric" data-hf="ps" value="'+esc(DH.ps)+'"></div></div>'
+   +'<div class="two"><div class="fld"><label for="hSize">Ukuran toples kue pilihan</label><select id="hSize" data-hf="size">'+[['400','400 ml'],['600','600 ml'],['1000','1000 ml'],['0','Tidak ditentukan']].map(o=>'<option value="'+o[0]+'"'+(DH.size===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'
+   +'<div class="fld"><label for="hCnt">Bahan kue pilihan dihitung?</label><select id="hCnt" data-hf="cnt"><option value="1"'+(DH.cnt==='1'?' selected':'')+'>Ya, masuk rekap bahan baku</option><option value="0"'+(DH.cnt==='0'?' selected':'')+'>Tidak dihitung</option></select></div></div>'
    +'<div class="fld"><label for="hDesc">Isi paket dan kemasan (tampil di pesanan)</label><textarea id="hDesc" data-hf="desc">'+esc(DH.desc)+'</textarea></div></section>';
   openSheet('hamper',sheetFrame(p?'Ubah paket hampers':'Paket hampers baru',body,'<div class="err" id="hErr" role="alert"></div><button class="btn" data-act="close">Batal</button><button class="btn primary" data-act="hm-save">Simpan paket</button>'));
   paintHamperMode();
 }
 function paintHamperMode(){
-  $('#hSlotBox').hidden=DH.mode!=='pilih';
   $('#hPriceL').textContent=DH.mode==='pilih'?'Biaya tambahan (box, hangtag, dll.)':'Harga paket';
 }
 async function saveHamper(){
   const err=m=>{$('#hErr').textContent=m;};err('');
   if(!DH.name.trim())return err('Isi nama paket.');
-  const price=parseMoney(DH.price),slots=parseInt(DH.slots,10)||0;
-  if(DH.mode==='pilih'&&slots<1)return err('Isi jumlah toples pilihan.');
+  const price=parseMoney(DH.price),slots=Math.max(0,Math.min(20,parseInt(DH.ps,10)||0));
+  if(DH.mode==='pilih'&&slots<1)return err('Isi jumlah kue pilihan.');
   if(DH.mode==='tetap'&&price<1)return err('Isi harga paket.');
-  const doc={name:DH.name.trim(),mode:DH.mode,price:price,slots:DH.mode==='pilih'?slots:0,desc:DH.desc.trim(),sort:DH.sort||(S.hampers.reduce((t,m)=>Math.max(t,m.sort||0),0)+1)};
+  const doc={name:DH.name.trim(),mode:DH.mode,price:price,slots:slots,ps:slots,size:parseInt(DH.size,10)||0,cnt:DH.cnt==='1',desc:DH.desc.trim(),sort:DH.sort||(S.hampers.reduce((t,m)=>Math.max(t,m.sort||0),0)+1)};
   const id=DH.id||S.db.collection('hampers').doc().id;
   const ok=await write(()=>S.db.doc('hampers/'+id).set(doc));
   if(!ok)return err('Paket belum tersimpan. Coba lagi.');
@@ -1106,7 +1199,11 @@ const H={
   'e-pay':b=>{D.pay=b.dataset.v;if(D.pay==='PO'){D.paidAuto=true;}paintEditor();},
   inc:b=>setQty(b.dataset.k,(D.qty[b.dataset.k]||0)+1),
   dec:b=>setQty(b.dataset.k,(D.qty[b.dataset.k]||0)-1),
-  'h-add':b=>{D.h.push({hid:b.dataset.id,q:1,picks:[]});paintHampers();refreshEditor();},
+  'h-add':b=>{
+    D.h.push({hid:b.dataset.id,q:1,picks:[]});paintHampers();refreshEditor();
+    const sel=$('[data-hs="'+(D.h.length-1)+':0"]');
+    if(sel){sel.scrollIntoView({block:'center',behavior:'smooth'});sel.focus();try{if(sel.showPicker)sel.showPicker();}catch(e){}}
+  },
   'h-del':b=>{D.h.splice(+b.dataset.i,1);paintHampers();refreshEditor();},
   'h-inc':b=>{const l=D.h[+b.dataset.i];l.q=Math.min(999,l.q+1);paintHampers();refreshEditor();},
   'h-dec':b=>{const l=D.h[+b.dataset.i];l.q=Math.max(1,l.q-1);paintHampers();refreshEditor();},
@@ -1143,6 +1240,27 @@ const H={
   },
   logout:()=>{if(AUTH)AUTH.signOut().then(()=>location.reload());},
   fs:()=>{const cur=getFs();const i=FS_STEPS.findIndex(x=>x[0]===cur);const n=FS_STEPS[(i+1)%FS_STEPS.length];try{localStorage.setItem('sticho_fs',n[0]);}catch(e){}applyFs(n[0]);toast('Ukuran huruf: '+n[1]);},
+  'ak-p':b=>{S.ak.preset=b.dataset.v;if(S.ak.preset==='custom'){const r=akRange();S.ak.from=$('#akFrom').value;S.ak.to=$('#akTo').value;}paintAkChips();renderAkun();},
+  'ak-lock':()=>{S.akOk=false;buildAkun($('#view'));},
+  'ak-paid':async b=>{const o=orderById(b.dataset.id);if(!o)return;const ok=await write(()=>S.db.doc('orders/'+o.id).update({paid:o.total,updated:new Date().toISOString()}));if(ok){o.paid=o.total;toast('Ditandai lunas.');refreshDyn();}},
+  'ex-add':async()=>{
+    const d=$('#exD').value,n=$('#exN').value.trim(),c=$('#exC').value,a=parseMoney($('#exA').value);
+    if(!d||a<1){toast('Isi tanggal dan jumlah pengeluaran.');return;}
+    const id=S.db.collection('expenses').doc().id;
+    const doc={d:d,n:n,c:c,amt:a,created:new Date().toISOString()};
+    const ok=await write(()=>S.db.doc('expenses/'+id).set(doc));
+    if(ok){if(!S.expenses.some(x=>x.id===id))S.expenses.push(Object.assign({id:id},doc));$('#exN').value='';$('#exA').value='';toast('Pengeluaran dicatat.');renderAkun();}
+  },
+  'ex-del':async b=>{
+    if(!armed(b,'Klik lagi untuk menghapus'))return;
+    const ok=await write(()=>S.db.doc('expenses/'+b.dataset.id).delete());
+    if(ok){S.expenses=S.expenses.filter(x=>x.id!==b.dataset.id);toast('Pengeluaran dihapus.');renderAkun();}
+  },
+  'pin-clear':async b=>{
+    if(!armed(b,'Klik lagi untuk menghapus PIN'))return;
+    const ok=await write(()=>S.db.doc('settings/main').update({pinHash:''}));
+    if(ok){S.settings.pinHash='';toast('PIN dihapus.');buildSettings($('#view'));}
+  },
   'new-menu':()=>openMenuEditor(null),
   'edit-menu':b=>openMenuEditor(menuById(b.dataset.id)),
   'dup-menu':b=>openMenuEditor(menuById(b.dataset.id),true),
@@ -1163,10 +1281,13 @@ const H={
   },
   'hm-save':()=>saveHamper(),
   's-save':async()=>{
+    const pin=$('#sPin')?$('#sPin').value.trim():'';
+    if(pin&&!/^\d{4,8}$/.test(pin)){toast('PIN harus 4 sampai 8 angka.');return;}
     const d={bizName:$('#sBiz').value.trim()||DEF.bizName,address:$('#sAddr').value.trim(),phone:$('#sPhone').value.trim(),extra:$('#sExtra').value.trim(),footer:$('#sFoot').value.trim(),
       dpPct:Math.max(0,Math.min(100,parseInt($('#sDp').value,10)||0)),notaSize:$('#sNota').value,roundMode:$('#sRound').value};
+    if(pin)d.pinHash=await sha(pin);else if(S.settings.pinHash)d.pinHash=S.settings.pinHash;
     const ok=await write(()=>S.db.doc('settings/main').set(d));
-    if(ok){S.settings=Object.assign({},DEF,d);setBrand();toast('Pengaturan tersimpan.');}
+    if(ok){S.settings=Object.assign({},DEF,d);setBrand();toast('Pengaturan tersimpan.');buildSettings($('#view'));}
   },
   'b-all':()=>{S.bahan.from='';S.bahan.to='';$('#bFrom').value='';$('#bTo').value='';renderBahan();},
   'b-by':b=>{S.bahan.by=b.dataset.v;paintBahanBy();renderBahan();},
@@ -1224,8 +1345,20 @@ $('#sheet').addEventListener('change',e=>{
     if(t.id==='ePaid'){t.value=D.paid?String(D.paid):'';return;}
   }
   if(S.sheet==='menu'&&D2&&t.dataset.ing){const a=t.dataset.ing.split(':');D2.ing[+a[0]][a[1]]=t.value;return;}
-  if(S.sheet==='hamper'&&DH&&t.id==='hMode'){DH.mode=t.value;paintHamperMode();return;}
+  if(S.sheet==='hamper'&&DH&&t.id==='hMode'){DH.mode=t.value;DH.cnt=DH.mode==='pilih'?'1':'0';$('#hCnt').value=DH.cnt;if(DH.mode==='pilih'&&!(parseInt(DH.ps,10)>0)){DH.ps='2';$('#hPs').value='2';}paintHamperMode();return;}
   if(S.sheet==='detail'&&t.dataset.nota){S.notaSize=t.value;renderDetail();}
+});
+
+document.addEventListener('submit',async e=>{
+  if(e.target.id!=='akForm')return;
+  e.preventDefault();
+  const h=await sha($('#akPin').value.trim());
+  if(h===S.settings.pinHash){S.akOk=true;buildAkun($('#view'));}
+  else{$('#akErr').textContent='PIN salah.';$('#akPin').value='';$('#akPin').focus();}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='akFrom'||t.id==='akTo'){S.ak.preset='custom';S.ak.from=$('#akFrom').value;S.ak.to=$('#akTo').value;paintAkChips();renderAkun();}
 });
 
 /* ---------- data ---------- */
@@ -1263,6 +1396,7 @@ function startData(fs){
   sub('menu',fs.collection('menu'),snap=>{S.menus=snap.docs.map(wrap);});
   sub('hampers',fs.collection('hampers'),snap=>{S.hampers=snap.docs.map(wrap);});
   sub('orders',fs.collection('orders'),snap=>{S.orders=snap.docs.map(wrap);});
+  sub('expenses',fs.collection('expenses'),snap=>{S.expenses=snap.docs.map(wrap);});
   sub('settings',fs.collection('settings'),snap=>{
     const d=snap.docs.find(x=>x.id==='main');
     S.settings=Object.assign({},DEF,d?d.data():{});
