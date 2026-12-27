@@ -59,7 +59,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;backgroun
 .mark{width:calc(40px*var(--fs));height:calc(40px*var(--fs));flex:none;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:var(--gold);font:700 calc(20px*var(--fs)) var(--font-head)}
 .brand h1{font-size:calc(18px*var(--fs));line-height:1.15;overflow-wrap:anywhere}
 .brand small{display:block;color:var(--muted);font-size:max(14px,calc(12px*var(--fs)))}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(14,43,36,.08);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(14,43,36,.08);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
 nav.tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:transparent;color:var(--muted);font-weight:600;font-size:max(14px,calc(11px*var(--fs)));min-height:calc(52px*var(--fs));padding:6px 4px;border-radius:12px;cursor:pointer}
 nav.tabs svg{width:calc(22px*var(--fs));height:calc(22px*var(--fs));fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
@@ -207,7 +207,7 @@ header.top{display:flex;align-items:center;gap:12px}
 .stat.neg .v{color:var(--bad)}
 .stats.wide{grid-template-columns:repeat(auto-fit,minmax(calc(210px*var(--fs)),1fr))}
 @media (max-width:899px){
-  nav.tabs button{padding-inline:2px;line-height:1.1;text-align:center}
+  nav.tabs button{padding-inline:1px;line-height:1.1;text-align:center;font-size:max(11px,calc(9px*var(--fs)))}
   nav.tabs button span{overflow-wrap:anywhere}
 }
 .rangebox{background:var(--accent-soft);color:var(--ok-ink);border-radius:12px;padding:10px 14px;font-weight:700;font-size:max(14px,calc(14px*var(--fs)))}
@@ -242,6 +242,29 @@ header.top{display:flex;align-items:center;gap:12px}
 .ing .iq small{font:600 max(14px,calc(12px*var(--fs)))/1 var(--font-body);color:var(--muted);margin-left:3px}
 .ing.done{opacity:.55}.ing.done .in{text-decoration:line-through}
 .bday.total>summary{background:linear-gradient(135deg,#6b4b00,#3d2a00)}
+.pdh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;background:var(--accent-soft);color:var(--ok-ink);font-size:calc(16px*var(--fs))}
+.subtabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.subtabs button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:calc(16px*var(--fs));padding:12px 14px;margin-bottom:-1px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;min-height:44px}
+.subtabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.pgbar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.pgbar input{flex:1 1 140px;max-width:340px;margin:0}
+.pgbar .btn{margin-left:auto}
+.pgt td,.pgt th{padding-block:14px}.pgt td,.pgt th{white-space:nowrap}.pgt td,.pgt th{padding-inline:7px}.pgt td:last-child,.pgt th:last-child{position:sticky;right:0;background:var(--surface);box-shadow:-6px 0 8px -6px rgba(0,0,0,.12)}
+.pgset{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pgset label{margin:0;font-weight:600}.pgset input{width:90px;margin:0}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;min-width:0}
+.pcard h3{font-size:calc(17px*var(--fs));display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pnum{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(66px*var(--fs)),1fr));gap:8px}
+.pnum div{background:var(--bg);border-radius:10px;padding:8px;text-align:center;min-width:0}
+.pnum b{display:block;font:700 calc(20px*var(--fs))/1.1 var(--font-head);font-variant-numeric:tabular-nums}
+.pnum span{font-size:max(13px,calc(11px*var(--fs)));color:var(--muted);font-weight:600}
+.pnum .stok b{color:var(--ok-ink)}
+.prow{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.prow:first-of-type{border-top:0;padding-top:0}
+.prow .ph{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700;font-size:calc(16px*var(--fs))}
+.prr{cursor:pointer}.prr:hover td{background:var(--bg)}.pnum .sisa b{color:var(--bad)}.pnum .sisa.ok b{color:var(--ok-ink)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(340px*var(--fs))),1fr));gap:14px}
+.padd{display:flex;gap:8px;flex-wrap:wrap}.padd input{flex:1 1 90px;min-width:0}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(135px*var(--fs)),1fr));gap:10px;margin-bottom:18px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;min-width:0}
 .stat .k{font-size:max(14px,calc(11px*var(--fs)));font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
@@ -301,6 +324,10 @@ th{background:var(--surface);font-size:max(14px,calc(11px*var(--fs)));padding:12
   #toast{bottom:24px}
 }
 
+#absen{position:fixed;inset:0;z-index:110;background:var(--bg);display:grid;place-items:center;padding:16px;overflow:auto}
+.abcard{width:min(100%,420px);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.abbig{display:grid;grid-template-columns:1fr 1fr;gap:10px}.abbig .btn{min-height:64px;font-size:calc(18px*var(--fs));justify-content:center}
+.abmsg{padding:12px;border-radius:12px;font-weight:600}.abmsg.ok{background:var(--accent-soft);color:var(--ok-ink)}.abmsg.bad{background:var(--warn-bg);color:var(--warn-ink)}
 #login{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:16px}
 .lgcard{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .lgcard form{display:flex;flex-direction:column;gap:12px;width:100%}
@@ -314,9 +341,11 @@ th{background:var(--surface);font-size:max(14px,calc(11px*var(--fs)));padding:12
     <button class="aa" data-act="fs" aria-label="Ubah ukuran huruf"><b>Aa</b><span class="aat">Ukuran huruf</span></button>
     <nav class="tabs" aria-label="Menu utama">
       <button data-act="tab" data-t="pesanan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="M9 12h6M9 16h4"/></svg><span>Pesanan</span></button>
-      <button data-act="tab" data-t="bahan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-1.6 9.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg><span>Bahan baku</span></button>
-      <button data-act="tab" data-t="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c2-1 5-1 9 1 4-2 7-2 9-1V19c-2-1-5-1-9 1-4-2-7-2-9-1V5.5z"/><path d="M12 6.5V20"/></svg><span>Menu dan resep</span></button>
+      <button data-act="tab" data-t="bahan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-1.6 9.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8L3 9z"/><path d="M8 9l3-5M16 9l-3-5"/></svg><span>Bahan</span></button>
+      <button data-act="tab" data-t="produksi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V9l6-4 6 4v11"/><path d="M10 20v-5h4v5"/></svg><span>Produksi</span></button>
+      <button data-act="tab" data-t="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5c2-1 5-1 9 1 4-2 7-2 9-1V19c-2-1-5-1-9 1-4-2-7-2-9-1V5.5z"/><path d="M12 6.5V20"/></svg><span>Menu</span></button>
       <button data-act="tab" data-t="akuntansi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Akunting</span></button>
+      <button data-act="tab" data-t="pegawai"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.4c1.8.8 3 2.6 3 5.6"/></svg><span>Pegawai</span></button>
       <button data-act="tab" data-t="pengaturan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Setelan</span></button>
     </nav>
   </header>
@@ -328,6 +357,7 @@ th{background:var(--surface);font-size:max(14px,calc(11px*var(--fs)));padding:12
 <div id="login" hidden><div class="lgcard"><div class="mark" aria-hidden="true">S</div><h2>Masuk ke Sticho Cake</h2><p class="hint">Pesanan, menu, dan resep hanya bisa dibuka setelah masuk.</p>
 <form id="lgForm"><div class="fld"><label for="lgEmail">Email</label><input id="lgEmail" type="email" autocomplete="username" required></div><div class="fld"><label for="lgPass">Kata sandi</label><input id="lgPass" type="password" autocomplete="current-password" required></div><button class="btn primary" id="lgBtn" type="submit">Masuk</button></form>
 <p class="err" id="lgErr" role="alert"></p></div></div>
+<div id="absen" hidden></div>
 <style id="notaCss"></style>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -417,7 +447,7 @@ function computeBahan(entries,mode){
 const SEED={"menus": [{"name": "Bawang Regal", "pc400": 0, "pc600": 55000, "pc1000": 80000, "pr400": 0, "pr600": 55000, "pr1000": 80000, "y400": 4, "y600": 2, "y1000": 1, "ing": [{"n": "Bawang", "q": 30, "u": "gr", "t": ""}, {"n": "Abon", "q": 50, "u": "gr", "t": ""}, {"n": "Terigu Segitiga", "q": 250, "u": "gr", "t": ""}, {"n": "Minyak Goreng", "q": 150, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 50, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 25, "u": "gr", "t": ""}, {"n": "Marie Regal", "q": 1, "u": "pack", "t": ""}], "notes": "", "sort": 14, "id": "bawang-regal"}, {"name": "Cheese Bomb", "pc400": 0, "pc600": 70000, "pc1000": 110000, "pr400": 0, "pr600": 70000, "pr1000": 110000, "y400": 6, "y600": 4, "y1000": 2, "ing": [{"n": "Royal Krone", "q": 100, "u": "gr", "t": ""}, {"n": "Blueband", "q": 100, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 80, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Keju Edam Parut", "q": 50, "u": "gr", "t": ""}, {"n": "Maizena", "q": 30, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 20, "u": "gr", "t": ""}, {"n": "Terigu Segitiga", "q": 260, "u": "gr", "t": ""}, {"n": "Elmer White", "q": 300, "u": "gr", "t": ""}, {"n": "Keju Cheddar Kering", "q": 500, "u": "gr", "t": ""}], "notes": "", "sort": 10, "id": "cheese-bomb"}, {"name": "Cheesy Nutella", "pc400": 0, "pc600": 85000, "pc1000": 135000, "pr400": 0, "pr600": 85000, "pr1000": 135000, "y400": 4, "y600": 2.5, "y1000": 1.5, "ing": [{"n": "Blueband", "q": 100, "u": "gr", "t": ""}, {"n": "Mother's Choice", "q": 50, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 50, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 50, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Maizena", "q": 25, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 25, "u": "gr", "t": ""}, {"n": "Terigu Segitiga", "q": 300, "u": "gr", "t": "sisakan, jangan dimasukkan semua"}, {"n": "Nutella Spready", "q": 270, "u": "gr", "t": "topping"}], "notes": "Olesan: putih telur (jumlah belum dicatat, tidak dihitung).\nOven 150 derajat api atas bawah: 15 menit setengah matang, lalu 15 menit lagi sampai matang.", "sort": 1, "id": "cheesy-nutella"}, {"name": "Chessy Almond Cookie", "pc400": 0, "pc600": 80000, "pc1000": 130000, "pr400": 0, "pr600": 80000, "pr1000": 130000, "y400": 6, "y600": 4, "y1000": 2, "ing": [{"n": "Anchor Butter", "q": 150, "u": "gr", "t": ""}, {"n": "Blueband", "q": 150, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Keju Parmesan", "q": 50, "u": "gr", "t": ""}, {"n": "Keju Cheddar Premium", "q": 100, "u": "gr", "t": ""}, {"n": "Terigu", "q": 420, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 50, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": ""}, {"n": "Corn Flakes", "q": 150, "u": "gr", "t": ""}, {"n": "Coklat Putih", "q": 200, "u": "gr", "t": ""}, {"n": "Almond Slice", "q": 100, "u": "gr", "t": "di catatan asli tertulis \"100 1.000 ml\", diasumsikan 100 gr"}], "notes": "", "sort": 7, "id": "chessy-almond"}, {"name": "Choco Almond", "pc400": 0, "pc600": 80000, "pc1000": 130000, "pr400": 0, "pr600": 80000, "pr1000": 130000, "y400": 4, "y600": 2, "y1000": 1, "ing": [{"n": "Margarin Marmilla", "q": 87.5, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 87.5, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 70, "u": "gr", "t": ""}, {"n": "Gula Palm Suiker", "q": 20, "u": "gr", "t": ""}, {"n": "Terigu Segitiga", "q": 165, "u": "gr", "t": ""}, {"n": "Maizena", "q": 15, "u": "gr", "t": ""}, {"n": "Coklat Bubuk Van Houten", "q": 20, "u": "gr", "t": ""}, {"n": "Baking Powder", "q": 0.5, "u": "sdt", "t": ""}, {"n": "Corn Flakes", "q": 65, "u": "gr", "t": ""}, {"n": "Garam", "q": 1, "u": "gr", "t": ""}, {"n": "Kacang Almond Utuh", "q": 110, "u": "gr", "t": ""}, {"n": "Chollata Milk", "q": 300, "u": "gr", "t": ""}], "notes": "", "sort": 3, "id": "choco-almond"}, {"name": "Coklat Stick", "pc400": 0, "pc600": 65000, "pc1000": 100000, "pr400": 0, "pr600": 65000, "pr1000": 100000, "y400": 5, "y600": 3, "y1000": 1.5, "ing": [{"n": "Blueband", "q": 175, "u": "gr", "t": ""}, {"n": "Wyshman", "q": 10, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 15, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 100, "u": "gr", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": "di catatan asli tertulis 2 kali, dihitung 1"}, {"n": "Garam", "q": 0.25, "u": "sdt", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Terigu Segitiga", "q": 350, "u": "gr", "t": "disangrai"}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": ""}, {"n": "Coklat Stick Chollata", "q": 250, "u": "gr", "t": "di catatan asli tertulis \"1/4 gr\", diasumsikan 1/4 kg"}], "notes": "Olesan: putih telur (jumlah belum dicatat, tidak dihitung).", "sort": 11, "id": "coklat-stick"}, {"name": "Forero Rocher", "pc400": 0, "pc600": 60000, "pc1000": 95000, "pr400": 0, "pr600": 60000, "pr1000": 95000, "y400": 6, "y600": 4, "y1000": 2, "ing": [{"n": "Royal Krone", "q": 100, "u": "gr", "t": "di catatan asli tanpa satuan"}, {"n": "Blueband", "q": 100, "u": "gr", "t": "di catatan asli tanpa satuan"}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Choco Chips", "q": 20, "u": "gr", "t": ""}, {"n": "Kacang Mede", "q": 40, "u": "gr", "t": ""}, {"n": "Terigu", "q": 220, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 40, "u": "gr", "t": ""}, {"n": "Maizena", "q": 30, "u": "gr", "t": ""}, {"n": "Chollata Milk", "q": 200, "u": "gr", "t": ""}, {"n": "Kacang Morin", "q": 200, "u": "gr", "t": ""}], "notes": "", "sort": 13, "id": "forero-rocher"}, {"name": "Green Tea Almond", "pc400": 0, "pc600": 75000, "pc1000": 125000, "pr400": 0, "pr600": 75000, "pr1000": 125000, "y400": 3.5, "y600": 2, "y1000": 1, "ing": [{"n": "Blueband", "q": 100, "u": "gr", "t": ""}, {"n": "Wyshman", "q": 30, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 70, "u": "gr", "t": ""}, {"n": "Garam", "q": 2, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Gula Halus", "q": 120, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 20, "u": "gr", "t": ""}, {"n": "Maizena", "q": 20, "u": "gr", "t": "di catatan asli tanpa satuan, diasumsikan gr"}, {"n": "Terigu Segitiga", "q": 350, "u": "gr", "t": "sisakan, jangan dimasukkan semua"}, {"n": "Almond Slice", "q": 150, "u": "gr", "t": "balutan pinggiran, asli 140-150 gr"}, {"n": "Green Tea Spread", "q": 150, "u": "gr", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}], "notes": "", "sort": 4, "id": "green-tea-almond"}, {"name": "Kaastengel", "pc400": 0, "pc600": 70000, "pc1000": 110000, "pr400": 0, "pr600": 70000, "pr1000": 110000, "y400": 5, "y600": 3.5, "y1000": 2, "ing": [{"n": "Blueband", "q": 325, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 15, "u": "gr", "t": ""}, {"n": "Wyshman", "q": 10, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Terigu Segitiga", "q": 400, "u": "gr", "t": "disangrai, masuk semua"}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": ""}, {"n": "Keju Edam Parut", "q": 80, "u": "gr", "t": ""}, {"n": "Garam", "q": 1, "u": "sejumput", "t": ""}, {"n": "Baking Powder", "q": 0.5, "u": "sdt", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Keju Cheddar", "q": 80, "u": "gr", "t": "topping"}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": "olesan"}, {"n": "Minyak Goreng", "q": 1, "u": "sdm", "t": "olesan"}], "notes": "", "sort": 9, "id": "kaastengel"}, {"name": "Nastar Klasik", "pc400": 0, "pc600": 70000, "pc1000": 120000, "pr400": 0, "pr600": 70000, "pr1000": 120000, "y400": 5, "y600": 3, "y1000": 1.5, "ing": [{"n": "Blueband", "q": 275, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 15, "u": "gr", "t": ""}, {"n": "Wyshman", "q": 10, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 40, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Terigu Segitiga", "q": 325, "u": "gr", "t": "disangrai, sisakan sedikit"}, {"n": "Maizena", "q": 25, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": "olesan"}, {"n": "SKM", "q": 0.5, "u": "sdm", "t": "olesan"}, {"n": "Minyak Goreng", "q": 2, "u": "sdm", "t": "olesan"}], "notes": "Berat adonan per 1 resep: 450 gr. Selai nanas belum dimasukkan ke resep.", "sort": 6, "id": "nastar-klasik"}, {"name": "Nutella Flakes", "pc400": 0, "pc600": 85000, "pc1000": 135000, "pr400": 0, "pr600": 85000, "pr1000": 135000, "y400": 5, "y600": 2.5, "y1000": 1.5, "ing": [{"n": "Royal Krone", "q": 100, "u": "gr", "t": ""}, {"n": "Mother's Choice", "q": 50, "u": "gr", "t": ""}, {"n": "Blueband", "q": 50, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 50, "u": "gr", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Coklat Bubuk Van Houten", "q": 10, "u": "gr", "t": ""}, {"n": "Coklat Bubuk Hitam Elmer", "q": 5, "u": "gr", "t": ""}, {"n": "Susu Bubuk", "q": 25, "u": "gr", "t": ""}, {"n": "Maizena", "q": 15, "u": "gr", "t": ""}, {"n": "Terigu Kunci Biru", "q": 235, "u": "gr", "t": ""}, {"n": "Corn Flakes", "q": 100, "u": "gr", "t": "dicacah kasar"}, {"n": "Nutella Spready", "q": 300, "u": "gr", "t": ""}], "notes": "", "sort": 2, "id": "nutella-flakes"}, {"name": "Palm Cheese", "pc400": 0, "pc600": 70000, "pc1000": 110000, "pr400": 0, "pr600": 70000, "pr1000": 110000, "y400": 3.5, "y600": 2, "y1000": 1, "ing": [{"n": "Blueband", "q": 150, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 50, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Keju Parmesan", "q": 50, "u": "gr", "t": ""}, {"n": "Keju Edam Parut", "q": 20, "u": "gr", "t": ""}, {"n": "Terigu Segitiga", "q": 225, "u": "gr", "t": "disangrai, sisakan sedikit"}, {"n": "Susu Bubuk", "q": 30, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 1, "u": "sdm", "t": ""}, {"n": "Gula Palem", "q": 250, "u": "gr", "t": "balutan, 1/4 kg"}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}], "notes": "", "sort": 8, "id": "palm-cheese"}, {"name": "Sagu Keju Lumer", "pc400": 0, "pc600": 80000, "pc1000": 130000, "pr400": 0, "pr600": 80000, "pr1000": 130000, "y400": 3, "y600": 1.5, "y1000": 1, "ing": [{"n": "Sagu Tani", "q": 200, "u": "gr", "t": "disangrai"}, {"n": "Anchor Butter", "q": 70, "u": "gr", "t": ""}, {"n": "Mother's Choice", "q": 30, "u": "gr", "t": ""}, {"n": "Santan Kara", "q": 30, "u": "ml", "t": ""}, {"n": "Keju Kraft", "q": 75, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 70, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 1, "u": "butir", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Keju Kraft", "q": 100, "u": "gr", "t": "topping, 1 ons"}], "notes": "Berat adonan per 1 resep: 295 gr.", "sort": 5, "id": "sagu-keju-lumer"}, {"name": "Salju Mede", "pc400": 0, "pc600": 65000, "pc1000": 100000, "pr400": 0, "pr600": 65000, "pr1000": 100000, "y400": 5, "y600": 3.5, "y1000": 2, "ing": [{"n": "Blueband", "q": 325, "u": "gr", "t": ""}, {"n": "Royal Krone", "q": 15, "u": "gr", "t": ""}, {"n": "Wyshman", "q": 10, "u": "gr", "t": ""}, {"n": "Gula Halus", "q": 100, "u": "gr", "t": "1 ons"}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": ""}, {"n": "Kuning Telur", "q": 2, "u": "butir", "t": ""}, {"n": "Kacang Mede", "q": 100, "u": "gr", "t": "disangrai di oven suhu 120-100 derajat"}, {"n": "Baking Powder", "q": 1, "u": "sdt", "t": ""}, {"n": "Vanili Garuda", "q": 1, "u": "sachet", "t": ""}, {"n": "Susu Bubuk", "q": 50, "u": "gr", "t": "balutan salju"}, {"n": "Gula Donat", "q": 50, "u": "gr", "t": "balutan salju"}, {"n": "Gula Halus", "q": 25, "u": "gr", "t": "balutan salju"}], "notes": "Balutan salju perbandingan 2:2:1 (susu bubuk, gula donat, gula halus).", "sort": 12, "id": "salju-mede"}], "hampers": [{"name": "Paket Adiba (parcel)", "mode": "tetap", "price": 175000, "slots": 2, "desc": "1 toples 600 ml mini choux chocolate\n1 toples 600 ml crunchy cheese stick\n2 toples 400 ml cookies Sticho", "sort": 4, "id": "adiba", "ps": 2, "size": 400, "cnt": false}, {"name": "Paket Sabiya", "mode": "tetap", "price": 105000, "slots": 2, "desc": "2 toples kuker 400 ml\nTas hampers + pita + hangtag", "sort": 2, "id": "sabiya", "ps": 2, "size": 400, "cnt": false}, {"name": "Paket Yasmine", "mode": "tetap", "price": 275000, "slots": 3, "desc": "3 toples 350 gr\nBox hampers eksklusif + hangtag + card", "sort": 3, "id": "yasmine", "ps": 3, "size": 0, "cnt": false}, {"name": "Paket Zahra", "mode": "pilih", "price": 15000, "slots": 2, "desc": "2 toples 600 ml kue favorit\nBox hampers window + hangtag Idul Fitri", "sort": 1, "id": "zahra", "ps": 2, "size": 600, "cnt": true}]};
 const DEF={bizName:'Sticho Cake',address:'',phone:'',extra:'',footer:'Terima kasih sudah memesan!',dpPct:30,roundMode:'exact',notaSize:'80'};
 const S={db:null,menus:[],hampers:[],orders:[],settings:Object.assign({},DEF),loaded:{},fresh:{},
-  tab:'pesanan',ak:{preset:'month',from:'',to:''},akOk:false,expenses:[],otype:'customer',ofilter:'all',oq:'',pf:{preset:'all',from:'',to:'',by:'od'},bahan:{preset:'today',from:'',to:'',picked:false,by:'od'},detailId:null,sheet:null,notaSize:null,dbOk:true};
+  tab:'pesanan',ak:{preset:'month',from:'',to:''},akOk:false,expenses:[],production:[],staff:[],att:[],pins:{},peg:{sub:'staff',q:'',month:''},prod:{pp:{preset:'d7',from:'',to:''},tab:'all',preset:'all',from:'',to:'',by:'pd',done:true,hide:false,date:''},otype:'customer',ofilter:'all',oq:'',pf:{preset:'all',from:'',to:'',by:'od'},bahan:{preset:'today',from:'',to:'',picked:false,by:'od'},detailId:null,sheet:null,notaSize:null,dbOk:true};
 let D=null,D2=null,DH=null,busy=false;
 const UNITS=['gr','ml','butir','sachet','pack','sdt','sdm','sejumput','buah'];
 
@@ -425,15 +455,15 @@ function menusSorted(){return S.menus.slice().sort((a,b)=>(a.sort||999)-(b.sort|
 function hampersSorted(){return S.hampers.slice().sort((a,b)=>(a.sort||999)-(b.sort||999)||String(a.name).localeCompare(b.name,'id'));}
 function menuById(id){return S.menus.find(m=>m.id===id);}
 function hamperById(id){return S.hampers.find(h=>h.id===id);}
-const HDEF={sabiya:[2,400,false],yasmine:[3,0,false],adiba:[2,400,false],zahra:[2,600,true]};
+const HDEF={sabiya:[2,400,true],yasmine:[3,400,true],adiba:[2,400,true],zahra:[2,600,true]};
 function hCfg(p){
-  if(!p)return {slots:0,size:600,cnt:false};
-  if(p.ps!=null)return {slots:Number(p.ps)||0,size:p.size!=null?Number(p.size):600,cnt:!!p.cnt};
+  if(!p)return {slots:0,size:600,cnt:true};
+  if(p.ps!=null)return {slots:Number(p.ps)||0,size:(p.size!=null?Number(p.size):600)||400,cnt:true};
   if(p.mode==='pilih')return {slots:Number(p.slots)||0,size:600,cnt:true};
   const d=HDEF[p.id];
-  return d?{slots:d[0],size:d[1],cnt:d[2]}:{slots:0,size:600,cnt:false};
+  return d?{slots:d[0],size:d[1]||400,cnt:true}:{slots:0,size:600,cnt:true};
 }
-function lineCfg(l){const c=hCfg(hamperById(l.hid));return {slots:c.slots,size:l.hs!=null?l.hs:c.size,cnt:l.cnt!=null?l.cnt:c.cnt};}
+function lineCfg(l){const c=hCfg(hamperById(l.hid));return {slots:c.slots,size:l.hs?l.hs:c.size,cnt:true};}
 function orderById(id){return S.orders.find(o=>o.id===id);}
 function priceOf(m,size,type){
   const c=Number(m['pc'+size])||0,r=Number(m['pr'+size])||0;
@@ -564,7 +594,7 @@ function bahanHTML(res,withItems){
 function orderEntries(o){
   const e=[],rc=o.recipes||{};
   (o.items||[]).forEach(it=>{
-    if(it.k==='h'){if(it.cnt!==false)(it.picks||[]).forEach(m=>e.push({menuId:m,size:it.hs||600,qty:it.q,rec:rc[m],name:m}));}
+    if(it.k==='h'){(it.picks||[]).forEach(m=>e.push({menuId:m,size:it.hs||400,qty:it.q,rec:rc[m],name:m}));}
     else e.push({menuId:it.m,size:it.s,qty:it.q,rec:rc[it.m],name:it.n});
   });
   return e;
@@ -579,11 +609,11 @@ function setTab(t){
   $$('nav.tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t?'page':'false'));
   const v=$('#view');
   if(t!=='akuntansi')S.akOk=false;
-  if(t==='pesanan')buildPesanan(v);else if(t==='bahan')buildBahan(v);else if(t==='menu')buildMenu(v);else if(t==='akuntansi')buildAkun(v);else buildSettings(v);
+  if(t==='pesanan')buildPesanan(v);else if(t==='bahan')buildBahan(v);else if(t==='menu')buildMenu(v);else if(t==='akuntansi')buildAkun(v);else if(t==='produksi')buildProduksi(v);else if(t==='pegawai')buildPegawai(v);else buildSettings(v);
   window.scrollTo(0,0);
 }
 function refreshDyn(){
-  if(S.tab==='pesanan')renderOrders();else if(S.tab==='bahan')renderBahan();else if(S.tab==='menu')renderMenu();else if(S.tab==='akuntansi')renderAkun();
+  if(S.tab==='pesanan')renderOrders();else if(S.tab==='bahan')renderBahan();else if(S.tab==='menu')renderMenu();else if(S.tab==='akuntansi')renderAkun();else if(S.tab==='produksi')renderProduksi();else if(S.tab==='pegawai')renderPegawai();
   if(S.sheet==='detail'&&S.detailId)renderDetail();
 }
 
@@ -825,6 +855,201 @@ document.addEventListener('change',e=>{
   t.closest('.ing').classList.toggle('done',t.checked);bchkSave();
 });
 
+/* ----- Produksi dan stok kue ----- */
+const PTABS=[['all','Semua ukuran'],['400','400 ml'],['600','600 ml'],['1000','1000 ml']];
+function buildProduksi(v){
+  if(!S.prod.date)S.prod.date=todayISO();
+  v.innerHTML='<div class="grp"><div><h2>Produksi dan stok</h2><p class="hint">Catat kue yang sudah jadi. Tabel di bawah otomatis menghitung pesanan, yang sudah dibuat, sisa, dan kelebihannya.</p></div>'
+   +'<div class="akbox" id="prForm"><h3>Catat kue jadi</h3><div class="two"><div class="fld"><label for="prK">Kue</label><select id="prK">'+menusSorted().map(m=>'<option value="'+esc(m.id)+'">'+esc(m.name)+'</option>').join('')+'</select></div>'
+   +'<div class="fld"><label for="prS">Ukuran</label><select id="prS"><option value="400">400 ml</option><option value="600" selected>600 ml</option><option value="1000">1000 ml</option></select></div></div>'
+   +'<div class="two"><div class="fld"><label for="prQ">Jumlah toples jadi</label><input id="prQ" inputmode="numeric" placeholder="Jumlah"></div>'
+   +'<div class="fld"><label for="prDate">Tanggal produksi</label><input type="date" id="prDate" value="'+esc(S.prod.date)+'"></div></div>'
+   +'<button class="btn primary" id="prGo" data-act="pr-add">Catat jadi</button><p class="hint" id="prInfo" role="status"></p></div>'
+   +'<div class="ptabs" id="pTabs">'+PTABS.map(t=>'<button class="chip" data-act="pr-t" data-v="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>'
+   +'<div class="stats" id="prSum"></div>'
+   +'<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px;margin:0"><input type="checkbox" id="prAll" style="width:20px;min-height:20px" '+(S.prod.all?'checked':'')+'> Tampilkan semua kue</label>'
+   +'<div class="akbox"><p class="hint">Ketuk satu baris untuk mengisi formulir di atas.</p><div id="prOut"></div></div>'
+   +'<div class="akbox" id="prDays"></div><div id="prLog"></div></div>';
+  $('#prAll').addEventListener('change',e=>{S.prod.all=e.target.checked;renderProduksi();});
+  $('#prDate').addEventListener('change',e=>{S.prod.date=e.target.value||todayISO();});
+  ['prK','prS','prQ'].forEach(id=>$('#'+id).addEventListener('input',prInfo));
+  const pcust=()=>{S.prod.pp.preset='custom';S.prod.pp.from=$('#ppFrom').value;S.prod.pp.to=$('#ppTo').value;renderProdDays();};
+  $('#prDays').innerHTML=prDaysShell();
+  $('#ppFrom').addEventListener('change',pcust);$('#ppTo').addEventListener('change',pcust);
+  renderProduksi();
+}
+function prInfo(){
+  const b=$('#prGo');if(b&&b.dataset.armed==='1'){b.dataset.armed='';b.textContent='Catat jadi';}
+  const el=$('#prInfo');if(!el)return;
+  const x=prodAgg()[$('#prK').value+'|'+$('#prS').value];
+  if(!x||(!x.ord&&!x.inn)){el.textContent='Belum ada pesanan untuk kue dan ukuran ini.';return;}
+  const c=prodCalc(x);
+  el.textContent='Dipesan '+x.ord+', sudah dibuat '+(x.inn-x.out)+', '+(c.sisa?'sisa '+c.sisa:c.stok?'lebih '+c.stok:'pas, tidak ada sisa')+'.';
+}
+function prDaysShell(){
+  return '<h3>Hasil produksi per tanggal produksi</h3><p class="hint">Isinya jumlah toples yang jadi pada tanggal produksi. Tulisan kecil &quot;sisa&quot; menunjukkan berapa pesanan yang masih harus dibuat setelah hari itu.</p>'
+   +'<div class="chips" id="ppChips">'+BPRE.map(c=>'<button class="chip" data-act="pp-p" data-v="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>'
+   +'<div class="two"><div class="fld"><label for="ppFrom">Dari tanggal</label><input type="date" id="ppFrom"></div><div class="fld"><label for="ppTo">Sampai tanggal</label><input type="date" id="ppTo"></div></div>'
+   +'<div class="rangebox" id="ppRange" role="status"></div><div id="ppOut"></div>';
+}
+function fixEnd(d){if(!d||d.slice(8)!=='31')return d;const x=new Date(d.slice(0,7)+'-01T00:00:00');x.setMonth(x.getMonth()+1);x.setDate(0);return x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate());}
+function renderProdDays(){
+  if(!$('#ppOut'))return;
+  const PP=S.prod.pp,r=rangeOf(PP);
+  $$('#ppChips .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===PP.preset)));
+  if(PP.preset!=='custom'){const f=$('#ppFrom'),t=$('#ppTo');if(f&&document.activeElement!==f)f.value=r.from||'';if(t&&document.activeElement!==t)t.value=(r.to&&r.to.slice(8)==='31')?'':(r.to||'');}
+  $('#ppRange').textContent=(!r.from&&!r.to)?'Menampilkan semua tanggal produksi.':'Tanggal produksi: '+(r.from?fmtDate(r.from,true):'awal')+(r.from&&r.from===r.to?'':' sampai '+(r.to?fmtDate(fixEnd(r.to),true):'seterusnya'))+'.';
+  const sizes=S.prod.tab==='all'?[400,600,1000]:[Number(S.prod.tab)];
+  const AGG=prodAgg();
+  const sisaAt=(m,z,d)=>{const x=AGG[m+'|'+z];if(!x||!x.ordAll)return null;let a=0;S.production.forEach(l=>{if(l.k==='h'||l.m!==m||(Number(l.s)||600)!==z||String(l.d)>d)return;a+=(l.t==='out'?-1:1)*(l.q||0);});return Math.max(0,x.ordAll-Math.max(0,a));};
+  const logs=S.production.filter(l=>l.k!=='h'&&sizes.indexOf(Number(l.s)||600)>=0&&(!r.from||String(l.d)>=r.from)&&(!r.to||String(l.d)<=r.to));
+  const days={};
+  logs.forEach(l=>{const d=days[l.d]||(days[l.d]={cakes:{},out:0});if(l.t==='out'){d.out+=l.q||0;return;}const c=d.cakes[l.m]||(d.cakes[l.m]={});const sz=Number(l.s)||600;c[sz]=(c[sz]||0)+(l.q||0);});
+  const ds=Object.keys(days).sort().reverse();
+  if(!ds.length){$('#ppOut').innerHTML='<p class="hint">Belum ada catatan produksi pada tanggal ini.</p>';return;}
+  $('#ppOut').innerHTML=ds.map(d=>{
+    const x=days[d],ids=Object.keys(x.cakes);
+    const tot=ids.reduce((t,m)=>t+sizes.reduce((u,z)=>u+(x.cakes[m][z]||0),0),0);
+    const rows=menusSorted().filter(m=>x.cakes[m.id]).concat(ids.filter(m=>!menuById(m)).map(m=>({id:m,name:m})));
+    return '<div class="bday" style="margin-top:10px"><div class="pdh"><b>'+esc(fmtDate(d,true))+'</b><span class="pill ok">'+tot+' toples jadi</span>'+(x.out?'<span class="pill off">'+x.out+' keluar</span>':'')+'</div>'
+     +'<div class="tw" style="border:0;border-radius:0"><table class="mini"><thead><tr><th>Kue</th>'+sizes.map(z=>'<th class="num">'+z+' ml</th>').join('')+'</tr></thead><tbody>'
+     +rows.map(m=>'<tr><td>'+esc(m.name)+'</td>'+sizes.map(z=>{const q=x.cakes[m.id][z]||0,sa=q?sisaAt(m.id,z,d):null;return '<td class="num">'+(q||'')+(sa!==null?'<small style="display:block;color:var(--muted);font-weight:500">sisa '+sa+'</small>':'')+'</td>';}).join('')+'</tr>').join('')
+     +'<tr><td><b>Total</b></td>'+sizes.map(z=>'<td class="num"><b>'+ids.reduce((t,m)=>t+(x.cakes[m][z]||0),0)+'</b></td>').join('')+'</tr></tbody></table></div></div>';
+  }).join('');
+}
+function prodAgg(){
+  const t=todayISO(),M={};
+  const get=(m,sz)=>{const key=m+'|'+sz;return M[key]||(M[key]={m:m,s:sz,key:key,ord:0,ordAll:0,inn:0,out:0,today:0});};
+  S.orders.forEach(o=>(o.items||[]).forEach(it=>{
+    if(it.k==='h'){(it.picks||[]).forEach(m=>{const z=it.hs||400;if([400,600,1000].indexOf(z)<0)return;const x=get(m,z);x.ordAll+=it.q||0;x.ord+=it.q||0;});return;}
+    if([400,600,1000].indexOf(it.s)<0)return;
+    const x=get(it.m,it.s);x.ordAll+=it.q||0;x.ord+=it.q||0;
+  }));
+  S.production.forEach(l=>{
+    if(l.k==='h')return;
+    const x=get(l.m,Number(l.s)||600);
+    if(l.t==='out')x.out+=l.q||0;else{x.inn+=l.q||0;if(l.d===t)x.today+=l.q||0;}
+  });
+  return M;
+}
+function prodCalc(x){const avail=x.inn-x.out;return {sisa:Math.max(0,x.ord-Math.max(0,avail)),stok:Math.max(0,avail-x.ordAll)};}
+function renderProduksi(){
+  if(!$('#prOut'))return;
+  const P=S.prod;
+  $$('#pTabs .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===P.tab)));
+  if(!S.loaded.orders){$('#prOut').innerHTML='<div class="empty">Memuat pesanan…</div>';return;}
+  const M=prodAgg(),sizes=P.tab==='all'?[400,600,1000]:[Number(P.tab)];
+  const blank=(m,sz)=>({m:m,s:sz,key:m+'|'+sz,ord:0,ordAll:0,inn:0,out:0,today:0});
+  let tot={ord:0,inn:0,sisa:0,lebih:0},rows='';
+  menusSorted().forEach(mn=>sizes.forEach(sz=>{
+    const x=M[mn.id+'|'+sz]||blank(mn.id,sz);
+    const c=prodCalc(x),done=x.inn-x.out;
+    tot.ord+=x.ord;tot.inn+=Math.max(0,done);tot.sisa+=c.sisa;tot.lebih+=c.stok;
+    if(!P.all&&!x.ord&&!x.inn&&!x.out)return;
+    rows+='<tr class="prr" tabindex="0" role="button" data-act="pr-row" data-m="'+esc(mn.id)+'" data-s="'+sz+'"><td>'+esc(mn.name)+' <span class="pill off">'+sz+'</span></td><td class="num">'+x.ord+'</td><td class="num" style="color:var(--ok-ink)">'+done+'</td><td class="num" style="color:var(--bad);font-weight:700">'+(c.sisa||'')+'</td><td class="num" style="color:var(--warn-ink,var(--muted));font-weight:700">'+(c.stok||'')+'</td></tr>';
+  }));
+  const card=(a,b,c,cls)=>'<div class="stat'+(cls?' '+cls:'')+'"><span class="k">'+esc(a)+'</span><span class="v">'+esc(b)+'</span><span class="s">'+esc(c)+'</span></div>';
+  $('#prSum').innerHTML=card('Dipesan',String(tot.ord),'toples','hero')+card('Sudah diproduksi',String(tot.inn),'toples')+card('Sisa dibuat',String(tot.sisa),'toples')+card('Lebih',String(tot.lebih),'toples');
+  $('#prOut').innerHTML=rows?'<div class="tw"><table class="mini"><thead><tr><th>Kue</th><th class="num">Dipesan</th><th class="num">Sudah diproduksi</th><th class="num">Sisa</th><th class="num">Lebih</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="empty">Belum ada pesanan atau produksi. Centang &quot;Tampilkan semua kue&quot; untuk melihat semua.</div>';
+  prInfo();
+  renderProdDays();
+  const nm=l=>{const m=menuById(l.m);return m?m.name:l.m;};
+  const logs=S.production.filter(l=>l.k!=='h'&&(P.tab==='all'||String(l.s)===P.tab)).sort((a,b)=>String(b.d).localeCompare(String(a.d))||String(b.created||'').localeCompare(String(a.created||''))).slice(0,40);
+  $('#prLog').innerHTML='<div class="akbox"><h3>Riwayat catatan</h3><p class="hint">Sisa = pesanan yang belum terpenuhi. Lebih = kue jadi yang melebihi pesanan.</p>'+(logs.length?'<div class="tw"><table class="mini"><thead><tr><th>Tanggal</th><th>Kue</th><th>Ukuran</th><th>Jenis</th><th class="num">Jumlah</th><th></th></tr></thead><tbody>'
+   +logs.map(l=>'<tr><td>'+esc(fmtDate(l.d))+'</td><td>'+esc(nm(l))+'</td><td>'+esc(l.s)+' ml</td><td>'+(l.t==='out'?'Keluar':'Jadi')+'</td><td class="num">'+esc(l.q)+'</td><td><button class="btn small danger" data-act="pr-del" data-id="'+esc(l.id)+'">Hapus</button></td></tr>').join('')+'</tbody></table></div><p class="hint">Salah catat? Hapus barisnya lalu catat ulang.</p>':'<p class="hint">Belum ada catatan.</p>')+'</div>';
+}
+
+/* ----- Pegawai ----- */
+const PST=[['hadir','Hadir'],['terlambat','Terlambat'],['izin','Izin'],['sakit','Sakit'],['libur','Libur']];
+const PSUB=[['staff','Pegawai'],['hadir','Kehadiran'],['rekap','Rekap bulanan']];
+function stLabel(k){const x=PST.find(s=>s[0]===k);return x?x[1]:k;}
+function workHrs(){return Number(S.settings.workHours)||8;}
+function hoursOf(a){
+  if(!a.in||!a.out)return 0;
+  const p=x=>{const q=String(x).split(':');return (parseInt(q[0],10)||0)*60+(parseInt(q[1],10)||0);};
+  let d=p(a.out)-p(a.in);if(d<0)d+=1440;return d/60;
+}
+function paidDay(a){return a.st==='hadir'||a.st==='terlambat';}
+function wageOf(a){return Number(a.w!=null?a.w:(staffById(a.sid)||{}).wage)||0;}
+function payOf(a){return paidDay(a)?Math.round(hoursOf(a)*wageOf(a)/workHrs()):0;}
+function fmtHrs(h){return String(Math.round(h*10)/10).replace('.',',')+' jam';}
+function staffById(id){return S.staff.find(x=>x.id===id);}
+function buildPegawai(v){
+  if(!S.peg.month)S.peg.month=todayISO().slice(0,7);
+  v.innerHTML='<div class="grp"><div id="pgHead"></div>'
+   +'<div class="subtabs" id="pgTabs" role="tablist">'+PSUB.map(t=>'<button role="tab" data-act="pg-t" data-v="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><div id="pgOut"></div></div>';
+  renderPegawai();
+}
+const PHEAD={staff:['Pegawai','Daftar pegawai dan upah per hari.'],hadir:['Kehadiran','Pegawai dan catatan masuk-pulang.'],rekap:['Rekap bulanan','Jam kerja, upah, dan bonus per pegawai.']};
+function renderPegawai(){
+  const out=$('#pgOut');if(!out)return;
+  const P=S.peg;
+  $('#pgHead').innerHTML='<h2>'+PHEAD[P.sub][0]+'</h2><p class="hint">'+PHEAD[P.sub][1]+'</p>';
+  $$('#pgTabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===P.sub)));
+  const mon='<input type="month" id="pgM" value="'+esc(P.month)+'" aria-label="Bulan">';
+  if(P.sub==='staff'){
+    const q=(P.q||'').trim().toLowerCase();
+    const list=S.staff.filter(x=>!q||String(x.name).toLowerCase().indexOf(q)>=0).sort((a,b)=>String(a.name).localeCompare(b.name,'id'));
+    out.innerHTML='<div class="pgbar"><input type="search" id="pgQ" value="'+esc(P.q||'')+'" placeholder="Cari" aria-label="Cari pegawai"><button class="btn primary" data-act="sf-new">+ Tambah</button></div>'
+     +(list.length?'<div class="tw"><table class="mini pgt"><thead><tr><th>Nama</th><th>Jabatan</th><th class="num">Upah per hari</th><th class="num">Upah per jam</th><th>Status</th><th></th></tr></thead><tbody>'
+      +list.map(x=>'<tr><td><b>'+esc(x.name)+'</b><small style="display:block;color:var(--muted)">PIN absen: '+(S.pins[x.id]?'sudah':'belum')+'</small></td><td>'+esc(x.role||'')+'</td><td class="num">'+esc(rp(x.wage||0))+'</td><td class="num">'+esc(rp(Math.round((x.wage||0)/workHrs())))+'</td><td><span class="pill '+(x.active===false?'off':'ok')+'">'+(x.active===false?'Berhenti':'Aktif')+'</span></td><td class="num"><button class="btn small" data-act="sf-edit" data-id="'+esc(x.id)+'">Ubah</button> <button class="btn small danger" data-act="sf-del" data-id="'+esc(x.id)+'">Hapus</button></td></tr>').join('')
+      +'</tbody></table></div>':'<div class="empty">Belum ada pegawai. Klik &quot;+ Tambah&quot;.</div>')
+     +'<div class="pgset"><span class="hint">Link absen untuk pegawai:</span><b style="word-break:break-all">'+esc(absenLink())+'</b><button class="btn small" data-act="ab-copy">Salin link</button></div>'
+     +'<div class="pgset"><label for="pgH">Jam kerja standar per hari</label><input id="pgH" inputmode="decimal" value="'+esc(workHrs())+'"><span class="hint">Upah per jam = upah per hari dibagi jam kerja standar.</span></div>';
+    const h=$('#pgH');if(h)h.addEventListener('change',async()=>{
+      const n=parseFloat(String(h.value).replace(',','.'));
+      if(!(n>0&&n<=24)){toast('Isi jam kerja antara 1 sampai 24.');h.value=workHrs();return;}
+      const ok=await write(()=>S.db.doc('settings/main').set({workHours:n},{merge:true}));
+      if(ok){S.settings.workHours=n;toast('Jam kerja standar disimpan.');renderPegawai();}
+    });
+    return;
+  }
+  const recs=S.att.filter(a=>String(a.d).slice(0,7)===P.month);
+  if(P.sub==='hadir'){
+    const list=recs.slice().sort((a,b)=>String(b.d).localeCompare(String(a.d))||String(b.in||'').localeCompare(String(a.in||'')));
+    out.innerHTML='<div class="pgbar">'+mon+'<button class="btn primary" data-act="at-new">+ Catat kehadiran</button></div>'
+     +(list.length?'<div class="tw"><table class="mini pgt"><thead><tr><th>Tanggal</th><th>Pegawai</th><th>Masuk</th><th>Pulang</th><th>Status</th><th class="num">Upah</th><th class="num">Bonus</th><th></th></tr></thead><tbody>'
+      +list.map(a=>'<tr><td>'+esc(fmtDate(a.d))+'</td><td>'+esc(a.name||'')+'</td><td>'+esc(a.in||'-')+'</td><td>'+esc(a.out||'-')+'</td><td><span class="pill '+(a.st==='hadir'?'ok':a.st==='terlambat'?'warn':'off')+'">'+esc(stLabel(a.st))+'</span></td><td class="num">'+esc(rp(payOf(a)))+(paidDay(a)&&a.in&&a.out?'<small style="display:block;color:var(--muted)">'+esc(fmtHrs(hoursOf(a)))+'</small>':'')+'</td><td class="num">'+(a.bonus?esc(rp(a.bonus)):'-')+'</td><td class="num"><button class="btn small danger" data-act="at-del" data-id="'+esc(a.id)+'">Hapus</button></td></tr>').join('')
+      +'</tbody></table></div>':'<div class="empty">Belum ada catatan kehadiran di bulan ini.</div>');
+    return;
+  }
+  const by={};
+  recs.forEach(a=>{const r=by[a.sid]||(by[a.sid]={name:a.name,days:0,hrs:0,pay:0,bonus:0});if(paidDay(a)){r.days++;r.hrs+=hoursOf(a);}r.pay+=payOf(a);r.bonus+=Number(a.bonus)||0;});
+  const rows=Object.keys(by).map(k=>by[k]).sort((a,b)=>String(a.name).localeCompare(b.name,'id'));
+  const T=rows.reduce((t,r)=>({days:t.days+r.days,hrs:t.hrs+r.hrs,pay:t.pay+r.pay,bonus:t.bonus+r.bonus}),{days:0,hrs:0,pay:0,bonus:0});
+  out.innerHTML='<div class="pgbar">'+mon+'</div><p class="hint">Upah = jam kerja nyata dikalikan upah per jam (upah per hari dibagi '+esc(workHrs())+' jam). Izin, sakit, dan libur tidak dihitung.</p>'
+   +'<div class="stats wide"><div class="stat hero"><span class="k">Total upah + bonus</span><span class="v">'+esc(rp(T.pay+T.bonus))+'</span><span class="s">bulan ini</span></div><div class="stat"><span class="k">Upah</span><span class="v">'+esc(rp(T.pay))+'</span><span class="s">'+esc(fmtHrs(T.hrs))+'</span></div><div class="stat"><span class="k">Bonus</span><span class="v">'+esc(rp(T.bonus))+'</span><span class="s">&nbsp;</span></div></div>'
+   +(rows.length?'<div class="tw"><table class="mini pgt"><thead><tr><th>Pegawai</th><th class="num">Hari hadir</th><th class="num">Total jam</th><th class="num">Upah</th><th class="num">Bonus</th><th class="num">Total</th></tr></thead><tbody>'
+    +rows.map(r=>'<tr><td><b>'+esc(r.name)+'</b></td><td class="num">'+r.days+'</td><td class="num">'+esc(fmtHrs(r.hrs))+'</td><td class="num">'+esc(rp(r.pay))+'</td><td class="num">'+esc(rp(r.bonus))+'</td><td class="num"><b>'+esc(rp(r.pay+r.bonus))+'</b></td></tr>').join('')
+    +'<tr><td><b>Total</b></td><td class="num"><b>'+T.days+'</b></td><td class="num"><b>'+esc(fmtHrs(T.hrs))+'</b></td><td class="num"><b>'+esc(rp(T.pay))+'</b></td><td class="num"><b>'+esc(rp(T.bonus))+'</b></td><td class="num"><b>'+esc(rp(T.pay+T.bonus))+'</b></td></tr></tbody></table></div>':'<div class="empty">Belum ada kehadiran di bulan ini.</div>');
+}
+function absenLink(){return location.href.split('#')[0]+'#absen';}
+function openStaff(x){
+  const f='<div class="fld"><label for="sfN">Nama</label><input id="sfN" autocomplete="off" value="'+esc(x?x.name:'')+'"></div>'
+   +'<div class="two"><div class="fld"><label for="sfW">No. WA</label><input id="sfW" inputmode="tel" value="'+esc(x?x.wa||'':'')+'"></div><div class="fld"><label for="sfR">Jabatan</label><input id="sfR" value="'+esc(x?x.role||'':'')+'"></div></div>'
+   +'<div class="two"><div class="fld"><label for="sfU">Upah per hari (Rp)</label><input id="sfU" inputmode="numeric" value="'+(x&&x.wage?esc(x.wage):'')+'"></div><div class="fld"><label for="sfA">Status</label><select id="sfA"><option value="1"'+(!x||x.active!==false?' selected':'')+'>Aktif</option><option value="0"'+(x&&x.active===false?' selected':'')+'>Berhenti</option></select></div></div>'
+   +'<div class="fld"><label for="sfP">PIN absen (4 sampai 6 angka)</label><input id="sfP" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="'+(x&&S.pins[x.id]?'Kosongkan jika tidak diubah':'Contoh: 482915')+'"></div>'
+   +'<p class="hint" id="sfH"></p>';
+  openSheet('staff',sheetFrame(x?'Ubah pegawai':'Tambah pegawai','<section class="grp" data-sid="'+esc(x?x.id:'')+'">'+f+'</section>','<div class="err" id="sfErr" role="alert"></div><button class="btn" data-act="close">Batal</button><button class="btn primary" data-act="sf-save">Simpan</button>'));
+  sfHint();
+}
+function sfHint(){const el=$('#sfH');if(!el)return;const u=parseMoney($('#sfU').value);el.textContent=u?'Upah per jam: '+rp(Math.round(u/workHrs()))+' (dibagi '+workHrs()+' jam kerja).':'';}
+function openAtt(){
+  const act=S.staff.filter(x=>x.active!==false).sort((a,b)=>String(a.name).localeCompare(b.name,'id'));
+  if(!act.length){toast('Tambahkan pegawai dulu di tab Pegawai.');return;}
+  const f='<div class="fld"><label for="atS">Pegawai</label><select id="atS">'+act.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('')+'</select></div>'
+   +'<div class="two"><div class="fld"><label for="atD">Tanggal</label><input type="date" id="atD" value="'+todayISO()+'"></div><div class="fld"><label for="atT">Status</label><select id="atT">'+PST.map(s=>'<option value="'+s[0]+'">'+s[1]+'</option>').join('')+'</select></div></div>'
+   +'<div class="two"><div class="fld"><label for="atI">Jam masuk</label><input type="time" id="atI"></div><div class="fld"><label for="atO">Jam pulang</label><input type="time" id="atO"></div></div>'
+   +'<div class="fld"><label for="atB">Bonus (Rp, boleh kosong)</label><input id="atB" inputmode="numeric"></div><p class="hint" id="atH"></p>';
+  openSheet('att',sheetFrame('Catat kehadiran','<section class="grp">'+f+'</section>','<div class="err" id="atErr" role="alert"></div><button class="btn" data-act="close">Batal</button><button class="btn primary" data-act="at-save">Simpan</button>'));
+  atHint();
+}
+function atHint(){
+  const el=$('#atH');if(!el)return;
+  const x=staffById($('#atS').value),a={in:$('#atI').value,out:$('#atO').value,st:$('#atT').value,w:x?x.wage:0};
+  el.textContent=paidDay(a)&&a.in&&a.out?'Lama kerja '+fmtHrs(hoursOf(a))+', upah '+rp(payOf(a))+'.':'';
+}
+
 /* ----- Akunting ----- */
 async function sha(t){
   if(!window.crypto||!crypto.subtle)return 'x'+t;
@@ -922,7 +1147,7 @@ function renderMenu(){
   let h='<div class="cards">';
   hampersSorted().forEach(p=>{
     h+='<div class="card"><h3>'+esc(p.name)+'</h3><div class="kv"><b>'+(p.mode==='pilih'?'Harga':'Harga paket')+'</b> '+(p.mode==='pilih'?esc(hCfg(p).slots)+' kue pilihan + '+esc(rp(p.price)):esc(rp(p.price)))+'</div>'
-     +(hCfg(p).slots?'<div class="kv"><b>Pilihan kue</b> '+hCfg(p).slots+(hCfg(p).size?' toples '+hCfg(p).size+' ml':' toples')+' · bahan '+(hCfg(p).cnt?'dihitung':'tidak dihitung')+'</div>':'')
+     +(hCfg(p).slots?'<div class="kv"><b>Pilihan kue</b> '+hCfg(p).slots+(hCfg(p).size?' toples '+hCfg(p).size+' ml':' toples')+' · bahan dan toples dihitung'+'</div>':'')
      +(p.desc?'<div class="kv" style="white-space:pre-line">'+esc(p.desc)+'</div>':'')
      +'<div class="row"><button class="btn small" data-act="edit-hamper" data-id="'+esc(p.id)+'">Ubah</button><button class="btn small danger" data-act="del-hamper" data-id="'+esc(p.id)+'">Hapus</button></div></div>';
   });
@@ -1033,7 +1258,7 @@ function openOrderEditor(o,type){
    +'</div><div class="fld"><label>Cara bayar (wajib dipilih)</label><div class="payopts" id="ePay"><button data-act="e-pay" data-v="PO"><b>PO</b><span>Bayar DP minimal '+esc(S.settings.dpPct)+'% sekarang, sisanya saat diambil</span></button><button data-act="e-pay" data-v="Cash"><b>Cash</b><span>Bayar lunas sekarang</span></button></div></div>'
    +'<div class="two"><div class="fld"><label for="f-od">Tgl order</label><input type="date" id="f-od" data-f="od" value="'+esc(D.od)+'"></div><div class="fld"><label for="f-pd">Tgl diambil</label><input type="date" id="f-pd" data-f="pd" value="'+esc(D.pd)+'"></div></div>'
    +'<div class="two"><div class="fld"><label for="f-name">Nama</label><input id="f-name" data-f="name" autocomplete="off" value="'+esc(D.name)+'"></div><div class="fld"><label for="f-wa">No. WA</label><input id="f-wa" data-f="wa" inputmode="tel" value="'+esc(D.wa)+'"></div></div></section>'
-   +'<section class="grp"><h3>Kue</h3><input type="search" id="eFind" placeholder="Cari kue" aria-label="Cari kue"><div class="mlist" id="mgrid"></div></section>'
+   +'<section class="grp"><h3>Kue</h3><div id="mgrid"></div></section>'
    +'<section class="grp"><h3>Hampers</h3><div class="notabtns" id="hBtns"></div><div class="mlist" id="hLines"></div></section>'
    +'<section class="grp"><label for="f-note" style="margin:0">Catatan (permintaan khusus, ucapan di kartu)</label><textarea id="f-note" data-f="note">'+esc(D.note)+'</textarea></section>'
    +'<section class="paybox"><div class="line"><span class="muted">Total yang harus dibayar</span><span class="big" id="eTotal">Rp0</span></div>'
@@ -1053,20 +1278,27 @@ function paintEditor(){
   paintGrid();paintHampers();refreshEditor();
 }
 function paintGrid(){
-  const q=(D.find||'').trim().toLowerCase();
-  let h='';
-  menusSorted().filter(m=>!q||m.name.toLowerCase().indexOf(q)>=0).forEach(m=>{
-    const sold=SIZES.filter(s=>dPrice(m,s)>0||D.qty[m.id+'|'+s]>0);
-    const on=sold.some(s=>D.qty[m.id+'|'+s]>0);
-    h+='<div class="mrow'+(on?' on':'')+'" data-m="'+esc(m.id)+'"><div class="mn">'+esc(m.name)+'</div><div class="steppers">';
-    sold.forEach(s=>{
-      const key=m.id+'|'+s;
-      h+='<div class="step"><span class="sz">'+esc(sizeLabel(s))+' · '+esc(rp(dPrice(m,s)))+'</span><div class="ctl"><button data-act="dec" data-k="'+esc(key)+'" aria-label="Kurangi '+esc(m.name)+' '+s+' ml">−</button><input type="text" inputmode="numeric" data-q="'+esc(key)+'" value="'+(D.qty[key]||0)+'" aria-label="Jumlah '+esc(m.name)+' '+s+' ml"><button data-act="inc" data-k="'+esc(key)+'" aria-label="Tambah '+esc(m.name)+' '+s+' ml">+</button></div></div>';
-    });
-    h+='</div></div>';
-  });
-  if(!h)h='<div class="empty">Tidak ada kue yang cocok. Tambahkan menu di tab “Menu dan resep”.</div>';
+  const ms=menusSorted();
+  if(!D.pk||!menuById(D.pk))D.pk=ms.length?ms[0].id:'';
+  if(!D.ps)D.ps=600;
+  let h='<div class="akbox" style="margin:0"><div class="two"><div class="fld"><label for="eK">Kue</label><select id="eK">'+ms.map(m=>'<option value="'+esc(m.id)+'"'+(m.id===D.pk?' selected':'')+'>'+esc(m.name)+'</option>').join('')+'</select></div>'
+   +'<div class="fld"><label for="eS">Ukuran</label><select id="eS">'+[600,1000].map(s=>'<option value="'+s+'"'+(Number(D.ps)===s?' selected':'')+'>'+s+' ml</option>').join('')+'</select></div></div>'
+   +'<div class="two"><div class="fld"><label for="eQ">Jumlah toples</label><input id="eQ" inputmode="numeric" value="'+esc(D.pq||'1')+'"></div><div class="fld"><label>Harga per toples</label><div id="eP" style="padding:10px 0;font-weight:700"></div></div></div>'
+   +'<button class="btn primary" data-act="e-addcake">Tambah kue</button></div>';
+  let lines='';
+  ms.forEach(m=>SIZES.forEach(s=>{
+    const key=m.id+'|'+s,q=D.qty[key]||0;
+    if(!(q>0))return;
+    lines+='<div class="mrow on" data-m="'+esc(m.id)+'"><div class="mn">'+esc(m.name)+'<span class="sub">'+esc(sizeLabel(s))+' · '+esc(rp(dPrice(m,s)))+' per toples</span></div><div class="steppers"><div class="step"><div class="ctl"><button data-act="dec" data-k="'+esc(key)+'" aria-label="Kurangi '+esc(m.name)+' '+s+' ml">−</button><input type="text" inputmode="numeric" data-q="'+esc(key)+'" value="'+q+'" aria-label="Jumlah '+esc(m.name)+' '+s+' ml"><button data-act="inc" data-k="'+esc(key)+'" aria-label="Tambah '+esc(m.name)+' '+s+' ml">+</button></div></div><button class="btn small danger" data-act="e-delcake" data-k="'+esc(key)+'">Hapus</button></div></div>';
+  }));
+  h+='<div class="mlist" style="margin-top:10px">'+(lines||'<div class="hint">Belum ada kue dipilih. Pilih kue dan ukuran di atas, lalu klik Tambah kue.</div>')+'</div>';
   $('#mgrid').innerHTML=h;
+  paintPick();
+}
+function paintPick(){
+  const m=menuById(D.pk),el=$('#eP');if(!el||!m)return;
+  const p=dPrice(m,Number(D.ps));
+  el.textContent=p>0?rp(p):'Harga belum diisi';
 }
 function menuOptions(sel){
   return '<option value="">Pilih kue…</option>'+menusSorted().map(m=>'<option value="'+esc(m.id)+'"'+(m.id===sel?' selected':'')+'>'+esc(m.name)+'</option>').join('');
@@ -1083,7 +1315,7 @@ function paintHampers(){
     if(c.slots>0){
       h+='<div style="flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px">';
       for(let k=0;k<c.slots;k++)h+='<select data-hs="'+i+':'+k+'" aria-label="Kue pilihan '+(k+1)+' untuk '+esc(p.name)+'">'+menuOptions(l.picks[k])+'</select>';
-      h+='</div><div class="hint" style="flex-basis:100%">Pilih '+c.slots+' kue'+(c.size?' (toples '+c.size+' ml)':'')+'. '+(c.cnt?'Bahannya ikut dihitung di rekap bahan baku.':'Bahannya tidak dihitung di rekap bahan baku.')+' Pilihan sama untuk semua paket di baris ini.</div>';
+      h+='</div><div class="hint" style="flex-basis:100%">Pilih '+c.slots+' kue'+(c.size?' (toples '+c.size+' ml)':'')+'. '+(c.cnt?'Bahan dan toplesnya ikut dihitung di rekap bahan baku.':'')+' Pilihan sama untuk semua paket di baris ini.</div>';
     }
     h+='</div>';
   });
@@ -1111,7 +1343,7 @@ function refreshEditor(){
   const entries=[];
   const rc=draftRecipes(items);
   items.forEach(it=>{
-    if(it.k==='h'){if(it.cnt)(it.picks||[]).forEach(m=>entries.push({menuId:m,size:it.hs||600,qty:it.q,rec:rc[m],name:m}));}
+    if(it.k==='h'){(it.picks||[]).forEach(m=>entries.push({menuId:m,size:it.hs||400,qty:it.q,rec:rc[m],name:m}));}
     else if(it.m)entries.push({menuId:it.m,size:it.s,qty:it.q,rec:rc[it.m]||D.recipes[it.m],name:it.n});
   });
   $('#eBahanOut').innerHTML=bahanHTML(computeBahan(entries,S.settings.roundMode),true);
@@ -1256,13 +1488,13 @@ async function saveMenu(){
 /* ---------- hamper editor ---------- */
 function openHamperEditor(p){
   const hc=p?hCfg(p):{slots:2,size:600,cnt:false};
-  DH={id:p?p.id:null,name:p?p.name:'',mode:p?p.mode:'tetap',price:p?String(p.price||''):'',ps:String(hc.slots),size:String(hc.size),cnt:hc.cnt?'1':'0',desc:p?(p.desc||''):'',sort:p?p.sort:null};
+  DH={id:p?p.id:null,name:p?p.name:'',mode:p?p.mode:'tetap',price:p?String(p.price||''):'',ps:String(hc.slots),size:String(hc.size),cnt:'1',desc:p?(p.desc||''):'',sort:p?p.sort:null};
   const body='<section class="grp"><div class="fld"><label for="hName">Nama paket</label><input id="hName" data-hf="name" value="'+esc(DH.name)+'"></div>'
    +'<div class="fld"><label for="hMode">Jenis harga</label><select id="hMode" data-hf="mode"><option value="tetap"'+(DH.mode==='tetap'?' selected':'')+'>Harga tetap</option><option value="pilih"'+(DH.mode==='pilih'?' selected':'')+'>Pembeli memilih kue (harga kue + biaya tambahan)</option></select></div>'
    +'<div class="two"><div class="fld"><label for="hPrice" id="hPriceL">Harga paket</label><input id="hPrice" inputmode="numeric" data-hf="price" value="'+esc(DH.price)+'"></div>'
    +'<div class="fld"><label for="hPs">Jumlah kue yang dipilih pembeli (0 jika tidak ada)</label><input id="hPs" inputmode="numeric" data-hf="ps" value="'+esc(DH.ps)+'"></div></div>'
-   +'<div class="two"><div class="fld"><label for="hSize">Ukuran toples kue pilihan</label><select id="hSize" data-hf="size">'+[['400','400 ml'],['600','600 ml'],['1000','1000 ml'],['0','Tidak ditentukan']].map(o=>'<option value="'+o[0]+'"'+(DH.size===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'
-   +'<div class="fld"><label for="hCnt">Bahan kue pilihan dihitung?</label><select id="hCnt" data-hf="cnt"><option value="1"'+(DH.cnt==='1'?' selected':'')+'>Ya, masuk rekap bahan baku</option><option value="0"'+(DH.cnt==='0'?' selected':'')+'>Tidak dihitung</option></select></div></div>'
+   +'<div class="two"><div class="fld"><label for="hSize">Ukuran toples kue pilihan</label><select id="hSize" data-hf="size">'+[['400','400 ml'],['600','600 ml'],['1000','1000 ml']].map(o=>'<option value="'+o[0]+'"'+(DH.size===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'
+   +'<div class="fld"><label for="hCnt">Bahan kue pilihan dihitung?</label><select id="hCnt" data-hf="cnt"><option value="1" selected>Ya, bahan dan toples masuk rekap</option></select></div></div>'
    +'<div class="fld"><label for="hDesc">Isi paket dan kemasan (tampil di pesanan)</label><textarea id="hDesc" data-hf="desc">'+esc(DH.desc)+'</textarea></div></section>';
   openSheet('hamper',sheetFrame(p?'Ubah paket hampers':'Paket hampers baru',body,'<div class="err" id="hErr" role="alert"></div><button class="btn" data-act="close">Batal</button><button class="btn primary" data-act="hm-save">Simpan paket</button>'));
   paintHamperMode();
@@ -1305,9 +1537,14 @@ function sheetPayload(){
   });
   const pen=[['Tanggal','Jenis','Keterangan','Jumlah']];
   S.expenses.slice().sort((a,b)=>String(a.d).localeCompare(String(b.d))).forEach(x=>pen.push([x.d||'',x.c||'',x.n||'',x.amt||0]));
+  const prd=[['Tanggal','Kue','Ukuran','Jenis','Jumlah']];
+  S.production.filter(l=>l.k!=='h').sort((a,b)=>String(a.d).localeCompare(String(b.d))).forEach(l=>prd.push([l.d||'',((menuById(l.m)||{}).name||l.m),sizeLabel(l.s),l.t==='out'?'Keluar':'Jadi',l.q||0]));
+  const stk=[['Kue','Ukuran','Total pesanan','Total jadi','Keluar','Stok siap']];
+  const AG=prodAgg();
+  menusSorted().forEach(mn=>[400,600,1000].forEach(sz=>{const x=AG[mn.id+'|'+sz];if(x&&(x.ordAll||x.inn||x.out))stk.push([mn.name,sizeLabel(sz),x.ordAll,x.inn,x.out,prodCalc(x).stok]);}));
   const now=new Date();
   const info=[['Terakhir diperbarui',now.toLocaleString('id-ID')],['Jumlah pesanan',os.length],['Catatan','Lembar ini ditulis ulang otomatis oleh aplikasi. Jangan mengetik di sini, salin ke lembar lain kalau mau diolah.']];
-  return {sheets:[{name:'Pesanan',rows:pes},{name:'Rincian item',rows:rin},{name:'Bahan baku',rows:bah},{name:'Pengeluaran',rows:pen},{name:'Info',rows:info}]};
+  return {sheets:[{name:'Pesanan',rows:pes},{name:'Rincian item',rows:rin},{name:'Bahan baku',rows:bah},{name:'Pengeluaran',rows:pen},{name:'Produksi',rows:prd},{name:'Pegawai',rows:[['Nama','No. WA','Jabatan','Upah per hari','Status']].concat(S.staff.map(x=>[x.name,x.wa||'',x.role||'',x.wage||0,x.active===false?'Berhenti':'Aktif']))},{name:'Kehadiran',rows:[['Tanggal','Pegawai','Masuk','Pulang','Jam','Upah','Bonus','Status']].concat(S.att.slice().sort((p,q)=>String(p.d).localeCompare(q.d)).map(x=>[x.d,x.name,x.in||'',x.out||'',Math.round(hoursOf(x)*10)/10,payOf(x),x.bonus||0,stLabel(x.st)]))},{name:'Stok kue',rows:stk},{name:'Info',rows:info}]};
 }
 async function sendSheet(manual){
   const url=S.settings.sheetUrl;
@@ -1342,8 +1579,17 @@ const H={
   close:()=>closeSheet(),
   'e-type':b=>{if(D.type===b.dataset.v)return;D.type=b.dataset.v;D.locked={};D.h.forEach(l=>{delete l.lp;});paintEditor();},
   'e-pay':b=>{D.pay=b.dataset.v;if(D.pay==='PO'){D.paidAuto=true;}paintEditor();},
+  'e-addcake':()=>{
+    const m=menuById($('#eK').value),s=Number($('#eS').value),q=parseInt(String($('#eQ').value).replace(/\D/g,''),10)||0;
+    if(!m)return;
+    if(q<1){toast('Isi jumlah toples dulu.');$('#eQ').focus();return;}
+    if(!(dPrice(m,s)>0)){toast('Harga '+m.name+' '+s+' ml belum diisi di menu.');return;}
+    const key=m.id+'|'+s;D.pk=m.id;D.ps=s;D.pq='1';
+    D.qty[key]=Math.min(9999,(D.qty[key]||0)+q);paintGrid();refreshEditor();
+  },
+  'e-delcake':b=>{D.qty[b.dataset.k]=0;paintGrid();refreshEditor();},
   inc:b=>setQty(b.dataset.k,(D.qty[b.dataset.k]||0)+1),
-  dec:b=>setQty(b.dataset.k,(D.qty[b.dataset.k]||0)-1),
+  dec:b=>{const n=(D.qty[b.dataset.k]||0)-1;setQty(b.dataset.k,n);if(n<1)paintGrid();},
   'h-add':b=>{
     D.h.push({hid:b.dataset.id,q:1,picks:[]});paintHampers();refreshEditor();
     const sel=$('[data-hs="'+(D.h.length-1)+':0"]');
@@ -1407,6 +1653,74 @@ const H={
     const ok=await write(()=>S.db.doc('settings/main').update({pinHash:''}));
     if(ok){S.settings.pinHash='';toast('PIN dihapus.');buildSettings($('#view'));}
   },
+  'pp-p':b=>{S.prod.pp.preset=b.dataset.v;if(S.prod.pp.preset==='custom'){S.prod.pp.from=$('#ppFrom').value;S.prod.pp.to=$('#ppTo').value;}renderProdDays();},
+  'pr-t':b=>{S.prod.tab=b.dataset.v;renderProduksi();},
+  'pr-row':b=>{$('#prK').value=b.dataset.m;$('#prS').value=b.dataset.s;prInfo();$('#prQ').focus();$('#prForm').scrollIntoView({behavior:'smooth',block:'center'});},
+  'pr-add':async b=>{
+    const m=$('#prK').value,s=Number($('#prS').value),i=$('#prQ'),q=parseInt(String(i.value).replace(/\D/g,''),10)||0;
+    if(q<1){toast('Isi jumlah kue dulu.');i.focus();return;}
+    const d=$('#prDate').value||todayISO(),sig=m+'|'+s+'|'+q;
+    if(b.dataset.armed==='1'&&b.dataset.aq!==sig){b.dataset.armed='';b.textContent=b.dataset.old;}
+    const x=prodAgg()[m+'|'+s],sisa=x?prodCalc(x).sisa:0;
+    if(q>sisa){
+      const msg=sisa>0?'Lebih '+(q-sisa)+' dari sisa ('+sisa+'). Klik lagi jika benar':'Tidak ada sisa pesanan, jadi lebih. Klik lagi jika benar';
+      if(!armed(b,msg)){b.dataset.aq=sig;return;}
+    }
+    const doc={d:d,k:'c',m:m,s:s,q:q,t:'in',created:new Date().toISOString()};
+    const id=S.db.collection('production').doc().id;
+    const ok=await write(()=>S.db.doc('production/'+id).set(doc));
+    b.dataset.armed='';b.textContent='Catat jadi';
+    if(ok){if(!S.production.some(z=>z.id===id))S.production.push(Object.assign({id:id},doc));i.value='';toast('Tercatat jadi: '+q);renderProduksi();}
+  },
+  'pr-del':async b=>{
+    if(!armed(b,'Klik lagi untuk menghapus'))return;
+    const ok=await write(()=>S.db.doc('production/'+b.dataset.id).delete());
+    if(ok){S.production=S.production.filter(x=>x.id!==b.dataset.id);toast('Catatan dihapus.');renderProduksi();}
+  },
+  'pg-t':b=>{S.peg.sub=b.dataset.v;renderPegawai();},
+  'sf-new':()=>openStaff(null),
+  'sf-edit':b=>openStaff(staffById(b.dataset.id)),
+  'sf-save':async()=>{
+    const err=m=>{$('#sfErr').textContent=m;},id0=$('#panel [data-sid]').dataset.sid;
+    const name=$('#sfN').value.trim();
+    if(!name)return err('Isi nama pegawai.');
+    const doc={name:name,wa:$('#sfW').value.trim(),role:$('#sfR').value.trim(),wage:parseMoney($('#sfU').value),active:$('#sfA').value==='1'};
+    const id=id0||S.db.collection('staff').doc().id;
+    if(!id0)doc.created=new Date().toISOString();
+    const pin=$('#sfP').value.trim();
+    if(pin&&!/^\d{4,6}$/.test(pin))return err('PIN absen harus 4 sampai 6 angka.');
+    const ok=await write(async()=>{
+      await S.db.doc('staff/'+id).set(doc,{merge:true});
+      await S.db.doc('roster/'+id).set({name:doc.name,active:doc.active});
+      if(pin)await S.db.doc('pins/'+id).set({pin:pin});
+    });
+    if(ok){if(pin)S.pins[id]=pin;const old=S.staff.find(z=>z.id===id);if(old)Object.assign(old,doc);else S.staff.push(Object.assign({id:id},doc));closeSheet();toast('Pegawai tersimpan.');renderPegawai();}
+  },
+  'sf-del':async b=>{
+    if(!armed(b,'Klik lagi untuk menghapus'))return;
+    const ok=await write(async()=>{const i=b.dataset.id;await S.db.doc('staff/'+i).delete();await S.db.doc('roster/'+i).delete();await S.db.doc('pins/'+i).delete();});
+    if(ok){S.staff=S.staff.filter(z=>z.id!==b.dataset.id);toast('Pegawai dihapus. Catatan kehadirannya tetap tersimpan.');renderPegawai();}
+  },
+  'ab-copy':()=>copyText(absenLink()),
+  'ab-in':()=>absenPunch('in'),
+  'ab-out':()=>absenPunch('out'),
+  'at-new':()=>openAtt(),
+  'at-save':async()=>{
+    const err=m=>{$('#atErr').textContent=m;};
+    const x=staffById($('#atS').value),d=$('#atD').value,st=$('#atT').value,i=$('#atI').value,o=$('#atO').value;
+    if(!x)return err('Pilih pegawai.');
+    if(!d)return err('Isi tanggal.');
+    if((st==='hadir'||st==='terlambat')&&(!i||!o))return err('Isi jam masuk dan jam pulang.');
+    const doc={d:d,sid:x.id,name:x.name,in:i,out:o,st:st,w:x.wage||0,bonus:parseMoney($('#atB').value),created:new Date().toISOString()};
+    const id=S.db.collection('attendance').doc().id;
+    const ok=await write(()=>S.db.doc('attendance/'+id).set(doc));
+    if(ok){S.att.push(Object.assign({id:id},doc));S.peg.sub='hadir';S.peg.month=d.slice(0,7);closeSheet();toast('Kehadiran dicatat.');renderPegawai();}
+  },
+  'at-del':async b=>{
+    if(!armed(b,'Klik lagi untuk menghapus'))return;
+    const ok=await write(()=>S.db.doc('attendance/'+b.dataset.id).delete());
+    if(ok){S.att=S.att.filter(z=>z.id!==b.dataset.id);toast('Catatan dihapus.');renderPegawai();}
+  },
   'new-menu':()=>openMenuEditor(null),
   'edit-menu':b=>openMenuEditor(menuById(b.dataset.id)),
   'dup-menu':b=>openMenuEditor(menuById(b.dataset.id),true),
@@ -1430,7 +1744,7 @@ const H={
     const pin=$('#sPin')?$('#sPin').value.trim():'';
     if(pin&&!/^\d{4,8}$/.test(pin)){toast('PIN harus 4 sampai 8 angka.');return;}
     const d={bizName:$('#sBiz').value.trim()||DEF.bizName,address:$('#sAddr').value.trim(),phone:$('#sPhone').value.trim(),extra:$('#sExtra').value.trim(),footer:$('#sFoot').value.trim(),
-      dpPct:Math.max(0,Math.min(100,parseInt($('#sDp').value,10)||0)),notaSize:$('#sNota').value,roundMode:$('#sRound').value};
+      workHours:S.settings.workHours||8,dpPct:Math.max(0,Math.min(100,parseInt($('#sDp').value,10)||0)),notaSize:$('#sNota').value,roundMode:$('#sRound').value};
     if(pin)d.pinHash=await sha(pin);else if(S.settings.pinHash)d.pinHash=S.settings.pinHash;
     const su=($('#sSheet')?$('#sSheet').value.trim():'');
     if(su&&su.indexOf('https://script.google.com/')!==0){toast('Alamat skrip harus diawali https://script.google.com/');return;}
@@ -1466,6 +1780,18 @@ document.addEventListener('click',e=>{
   if(f){e.preventDefault();f(b,e);}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sheet)closeSheet();});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='pgQ'){S.peg.q=t.value;const p=t.selectionStart;renderPegawai();const n=$('#pgQ');if(n){n.focus();try{n.setSelectionRange(p,p);}catch(_){}}}
+  else if(S.sheet==='staff'&&t.id==='sfU')sfHint();
+  else if(S.sheet==='att'&&/^at[SITO]$/.test(t.id))atHint();
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='pgM'&&t.value){S.peg.month=t.value;renderPegawai();}
+  else if(S.sheet==='att'&&/^at[SITO]$/.test(t.id))atHint();
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('prr')){e.preventDefault();e.target.click();}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDyn();});
 $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet();});
 
@@ -1473,7 +1799,8 @@ $('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet();}
 $('#sheet').addEventListener('input',e=>{
   const t=e.target;
   if(S.sheet==='order'&&D){
-    if(t.id==='eFind'){D.find=t.value;paintGrid();return;}
+    if(t.id==='eK'||t.id==='eS'){D.pk=$('#eK').value;D.ps=Number($('#eS').value);paintPick();return;}
+    if(t.id==='eQ'){D.pq=t.value;return;}
     if(t.dataset.f){D[t.dataset.f]=t.value;return;}
     if(t.dataset.q){const n=parseInt(t.value.replace(/\D/g,''),10)||0;D.qty[t.dataset.q]=Math.min(9999,n);const row=t.closest('.mrow');const m=menuById(t.dataset.q.split('|')[0]);if(row&&m)row.classList.toggle('on',SIZES.some(s=>D.qty[m.id+'|'+s]>0));refreshEditor();return;}
     if(t.dataset.hq){const l=D.h[+t.dataset.hq];l.q=Math.max(1,Math.min(999,parseInt(t.value.replace(/\D/g,''),10)||1));const sp=$('[data-hp="'+t.dataset.hq+'"]');if(sp)sp.textContent=rp(hUnit(l))+' per paket';refreshEditor();return;}
@@ -1496,7 +1823,7 @@ $('#sheet').addEventListener('change',e=>{
     if(t.id==='ePaid'){t.value=D.paid?String(D.paid):'';return;}
   }
   if(S.sheet==='menu'&&D2&&t.dataset.ing){const a=t.dataset.ing.split(':');D2.ing[+a[0]][a[1]]=t.value;return;}
-  if(S.sheet==='hamper'&&DH&&t.id==='hMode'){DH.mode=t.value;DH.cnt=DH.mode==='pilih'?'1':'0';$('#hCnt').value=DH.cnt;if(DH.mode==='pilih'&&!(parseInt(DH.ps,10)>0)){DH.ps='2';$('#hPs').value='2';}paintHamperMode();return;}
+  if(S.sheet==='hamper'&&DH&&t.id==='hMode'){DH.mode=t.value;DH.cnt='1';$('#hCnt').value=DH.cnt;if(DH.mode==='pilih'&&!(parseInt(DH.ps,10)>0)){DH.ps='2';$('#hPs').value='2';}paintHamperMode();return;}
   if(S.sheet==='detail'&&t.dataset.nota){S.notaSize=t.value;renderDetail();}
 });
 
@@ -1548,6 +1875,15 @@ function startData(fs){
   sub('hampers',fs.collection('hampers'),snap=>{S.hampers=snap.docs.map(wrap);});
   sub('orders',fs.collection('orders'),snap=>{S.orders=snap.docs.map(wrap);});
   sub('expenses',fs.collection('expenses'),snap=>{S.expenses=snap.docs.map(wrap);});
+  sub('production',fs.collection('production'),snap=>{S.production=snap.docs.map(wrap);});
+  sub('staff',fs.collection('staff'),snap=>{S.staff=snap.docs.map(wrap);});
+  sub('attendance',fs.collection('attendance'),snap=>{S.att=snap.docs.map(s=>{
+    const o=wrap(s),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+    if(o.inAt&&o.inAt.toDate){const d=o.inAt.toDate();o.d=ymd(d);o.in=hm(d);}
+    if(o.outAt&&o.outAt.toDate)o.out=hm(o.outAt.toDate());
+    if(!o.st)o.st='hadir';
+    return o;});});
+  sub('pins',fs.collection('pins'),snap=>{S.pins={};snap.docs.forEach(x=>{S.pins[x.id]=x.data().pin;});});
   sub('settings',fs.collection('settings'),snap=>{
     const d=snap.docs.find(x=>x.id==='main');
     S.settings=Object.assign({},DEF,d?d.data():{});
@@ -1572,7 +1908,54 @@ document.addEventListener('submit',e=>{
     .catch(err=>{$('#lgErr').textContent=lgMsg(err);})
     .then(()=>{btn.disabled=false;});
 });
+/* ----- Absen mandiri (halaman pegawai, #absen) ----- */
+let ABFS=null,ABROS=[];
+function abTime(){const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes());}
+function abPaint(msg,cls){
+  const el=$('#absen');if(!el)return;
+  const keepN=$('#abN')?$('#abN').value:'';
+  el.innerHTML='<div class="abcard"><div style="display:flex;gap:12px;align-items:center"><div class="mark" aria-hidden="true">S</div><div><h2 style="margin:0">Absen '+esc(S.settings.bizName||'Sticho Cake')+'</h2><div class="hint" id="abClock"></div></div></div>'
+   +(ABROS.length?'<div class="fld"><label for="abN">Nama</label><select id="abN">'+ABROS.map(r=>'<option value="'+esc(r.id)+'"'+(r.id===keepN?' selected':'')+'>'+esc(r.name)+'</option>').join('')+'</select></div>'
+   +'<div class="fld"><label for="abP">PIN absen</label><input id="abP" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div>'
+   +'<div class="abbig"><button class="btn primary" data-act="ab-in">Masuk</button><button class="btn" data-act="ab-out">Pulang</button></div>'
+   :'<div class="empty">Belum ada pegawai yang siap absen. Hubungi pemilik.</div>')
+   +(msg?'<div class="abmsg '+(cls||'ok')+'" role="status">'+esc(msg)+'</div>':'')+'</div>';
+  abClock();
+}
+function abClock(){const el=$('#abClock');if(el)el.textContent=fmtDate(todayISO(),true)+' · '+abTime();}
+async function absenPunch(kind){
+  const sid=$('#abN')&&$('#abN').value,pin=($('#abP')&&$('#abP').value||'').trim();
+  const r=ABROS.find(x=>x.id===sid);
+  if(!r)return;
+  if(!/^\d{4,6}$/.test(pin)){abPaint('Isi PIN absen 4 sampai 6 angka.','bad');$('#abN').value=sid;return;}
+  const d=todayISO(),id=d+'_'+sid,ref=ABFS.doc('attendance/'+id),ts=firebase.firestore.FieldValue.serverTimestamp();
+  try{
+    if(kind==='in')await ref.set({sid:sid,name:r.name,d:d,pin:pin,st:'hadir',inAt:ts,src:'absen'});
+    else await ref.update({outAt:ts,pin:pin});
+    abPaint(r.name+', '+(kind==='in'?'masuk':'pulang')+' tercatat pukul '+abTime()+'. '+(kind==='in'?'Selamat bekerja.':'Terima kasih, hati-hati di jalan.'),'ok');
+  }catch(e){
+    const c=e&&e.code;
+    abPaint(c==='not-found'?'Belum ada catatan masuk hari ini. Tekan Masuk dulu.':c==='permission-denied'?'Gagal. PIN salah, atau absen ini sudah tercatat hari ini.':'Tidak bisa terhubung. Periksa internet lalu coba lagi.','bad');
+  }
+  const n=$('#abN');if(n)n.value=sid;
+}
+async function bootAbsen(){
+  $('#absen').hidden=false;document.body.style.overflow='hidden';
+  window.addEventListener('hashchange',()=>location.reload());
+  if(String(FIREBASE_CONFIG.apiKey).indexOf('ISI')===0||!window.firebase){abPaint('Layanan absen belum siap. Muat ulang halaman.','bad');return;}
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const au=firebase.auth();ABFS=firebase.firestore();
+  abPaint('');
+  try{
+    if(!au.currentUser)await au.signInAnonymously();
+    const snap=await ABFS.collection('roster').get();
+    ABROS=snap.docs.map(s=>Object.assign({id:s.id},s.data())).filter(r=>r.active!==false).sort((a,b)=>String(a.name).localeCompare(b.name,'id'));
+    abPaint('');
+  }catch(e){abPaint('Tidak bisa membuka daftar pegawai. Periksa internet lalu muat ulang.','bad');}
+  setInterval(abClock,20000);
+}
 function boot(){
+  if(location.hash==='#absen'){bootAbsen();return;}
   setTab('pesanan');
   $('#notaCss').textContent=NOTA_CSS;
   if(String(FIREBASE_CONFIG.apiKey).indexOf('ISI')===0){showLogin('Aplikasi belum disambungkan ke Firebase. Isi FIREBASE_CONFIG di file index.html.',true);return;}
@@ -1581,6 +1964,7 @@ function boot(){
   AUTH=firebase.auth();
   const fs=firebase.firestore();
   AUTH.onAuthStateChanged(u=>{
+    if(u&&u.isAnonymous){AUTH.signOut();showLogin('');return;}
     if(u){S.user=u;hideLogin();startData(fs);}
     else showLogin('');
   });
