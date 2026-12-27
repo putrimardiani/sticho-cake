@@ -1008,8 +1008,8 @@ function renderPegawai(){
   if(P.sub==='hadir'){
     const list=recs.slice().sort((a,b)=>String(b.d).localeCompare(String(a.d))||String(b.in||'').localeCompare(String(a.in||'')));
     out.innerHTML='<div class="pgbar">'+mon+'<button class="btn primary" data-act="at-new">+ Catat kehadiran</button></div>'
-     +(list.length?'<div class="tw"><table class="mini pgt"><thead><tr><th>Tanggal</th><th>Pegawai</th><th>Masuk</th><th>Pulang</th><th>Status</th><th class="num">Upah</th><th class="num">Bonus</th><th></th></tr></thead><tbody>'
-      +list.map(a=>'<tr><td>'+esc(fmtDate(a.d))+'</td><td>'+esc(a.name||'')+'</td><td>'+esc(a.in||'-')+'</td><td>'+esc(a.out||'-')+'</td><td><span class="pill '+(a.st==='hadir'?'ok':a.st==='terlambat'?'warn':'off')+'">'+esc(stLabel(a.st))+'</span></td><td class="num">'+esc(rp(payOf(a)))+(paidDay(a)&&a.in&&a.out?'<small style="display:block;color:var(--muted)">'+esc(fmtHrs(hoursOf(a)))+'</small>':'')+'</td><td class="num">'+(a.bonus?esc(rp(a.bonus)):'-')+'</td><td class="num"><button class="btn small danger" data-act="at-del" data-id="'+esc(a.id)+'">Hapus</button></td></tr>').join('')
+     +(list.length?'<div class="tw"><table class="mini pgt"><thead><tr><th>Tanggal</th><th>Pegawai</th><th>Masuk</th><th>Pulang</th><th>Status</th><th class="num">Upah</th><th class="num">Bonus</th><th>Bukti</th><th></th></tr></thead><tbody>'
+      +list.map(a=>'<tr><td>'+esc(fmtDate(a.d))+'</td><td>'+esc(a.name||'')+'</td><td>'+esc(a.in||'-')+'</td><td>'+esc(a.out||'-')+'</td><td><span class="pill '+(a.st==='hadir'?'ok':a.st==='terlambat'?'warn':'off')+'">'+esc(stLabel(a.st))+'</span></td><td class="num">'+esc(rp(payOf(a)))+(paidDay(a)&&a.in&&a.out?'<small style="display:block;color:var(--muted)">'+esc(fmtHrs(hoursOf(a)))+'</small>':'')+'</td><td class="num">'+(a.bonus?esc(rp(a.bonus)):'-')+'</td><td>'+buktiHTML(a)+'</td><td class="num"><button class="btn small danger" data-act="at-del" data-id="'+esc(a.id)+'">Hapus</button></td></tr>').join('')
       +'</tbody></table></div>':'<div class="empty">Belum ada catatan kehadiran di bulan ini.</div>');
     return;
   }
@@ -1022,6 +1022,14 @@ function renderPegawai(){
    +(rows.length?'<div class="tw"><table class="mini pgt"><thead><tr><th>Pegawai</th><th class="num">Hari hadir</th><th class="num">Total jam</th><th class="num">Upah</th><th class="num">Bonus</th><th class="num">Total</th></tr></thead><tbody>'
     +rows.map(r=>'<tr><td><b>'+esc(r.name)+'</b></td><td class="num">'+r.days+'</td><td class="num">'+esc(fmtHrs(r.hrs))+'</td><td class="num">'+esc(rp(r.pay))+'</td><td class="num">'+esc(rp(r.bonus))+'</td><td class="num"><b>'+esc(rp(r.pay+r.bonus))+'</b></td></tr>').join('')
     +'<tr><td><b>Total</b></td><td class="num"><b>'+T.days+'</b></td><td class="num"><b>'+esc(fmtHrs(T.hrs))+'</b></td><td class="num"><b>'+esc(rp(T.pay))+'</b></td><td class="num"><b>'+esc(rp(T.bonus))+'</b></td><td class="num"><b>'+esc(rp(T.pay+T.bonus))+'</b></td></tr></tbody></table></div>':'<div class="empty">Belum ada kehadiran di bulan ini.</div>');
+}
+function mapsUrl(la,ln){return 'https://www.google.com/maps?q='+encodeURIComponent(la+','+ln);}
+function buktiHTML(a){
+  if(a.src!=='absen')return '-';
+  let h='<button class="btn small" data-act="at-photo" data-id="'+esc(a.id)+'">Foto</button>';
+  if(a.lat!=null)h+=' <a href="'+esc(mapsUrl(a.lat,a.lng))+'" target="_blank" rel="noopener">Maps masuk</a>';
+  if(a.outLat!=null)h+=' <a href="'+esc(mapsUrl(a.outLat,a.outLng))+'" target="_blank" rel="noopener">Maps pulang</a>';
+  return h;
 }
 function absenLink(){return location.href.split('#')[0]+'#absen';}
 function openStaff(x){
@@ -1704,6 +1712,15 @@ const H={
   'ab-copy':()=>copyText(absenLink()),
   'ab-in':()=>absenPunch('in'),
   'ab-out':()=>absenPunch('out'),
+  'ab-snap':()=>absenSnap(),
+  'ab-cancel':()=>abDone('Absen masuk dibatalkan.','bad'),
+  'at-photo':async b=>{
+    const id=b.dataset.id,a=S.att.find(z=>z.id===id)||{};
+    openSheet('photo',sheetFrame('Foto absen masuk','<div id="phBox" class="hint">Memuat foto…</div>','<button class="btn" data-act="close">Tutup</button>'));
+    try{const s=await S.db.doc('photos/'+id).get();if(S.sheet!=='photo')return;
+      $('#phBox').innerHTML=s.exists?'<img alt="Selfie absen" style="width:100%;border-radius:12px" src="'+esc(s.data().photo)+'"><p><b>'+esc(a.name||'')+'</b> · '+esc(fmtDate(a.d,true))+' · masuk '+esc(a.in||'-')+'</p>':'Foto tidak ditemukan.';}
+    catch(e){if($('#phBox'))$('#phBox').textContent='Foto tidak bisa dimuat.';}
+  },
   'at-new':()=>openAtt(),
   'at-save':async()=>{
     const err=m=>{$('#atErr').textContent=m;};
@@ -1909,7 +1926,7 @@ document.addEventListener('submit',e=>{
     .then(()=>{btn.disabled=false;});
 });
 /* ----- Absen mandiri (halaman pegawai, #absen) ----- */
-let ABFS=null,ABROS=[];
+let ABFS=null,ABROS=[],ABCAM=null,ABPEND=null;
 function abTime(){const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes());}
 function abPaint(msg,cls){
   const el=$('#absen');if(!el)return;
@@ -1917,27 +1934,64 @@ function abPaint(msg,cls){
   el.innerHTML='<div class="abcard"><div style="display:flex;gap:12px;align-items:center"><div class="mark" aria-hidden="true">S</div><div><h2 style="margin:0">Absen '+esc(S.settings.bizName||'Sticho Cake')+'</h2><div class="hint" id="abClock"></div></div></div>'
    +(ABROS.length?'<div class="fld"><label for="abN">Nama</label><select id="abN">'+ABROS.map(r=>'<option value="'+esc(r.id)+'"'+(r.id===keepN?' selected':'')+'>'+esc(r.name)+'</option>').join('')+'</select></div>'
    +'<div class="fld"><label for="abP">PIN absen</label><input id="abP" type="password" inputmode="numeric" maxlength="6" autocomplete="off"></div>'
-   +'<div class="abbig"><button class="btn primary" data-act="ab-in">Masuk</button><button class="btn" data-act="ab-out">Pulang</button></div>'
+   +'<div id="abAct"><div class="abbig"><button class="btn primary" data-act="ab-in">Masuk</button><button class="btn" data-act="ab-out">Pulang</button></div></div>'
+   +'<p class="hint">Absen memerlukan izin lokasi. Absen masuk juga memerlukan selfie dari kamera.</p>'
    :'<div class="empty">Belum ada pegawai yang siap absen. Hubungi pemilik.</div>')
-   +(msg?'<div class="abmsg '+(cls||'ok')+'" role="status">'+esc(msg)+'</div>':'')+'</div>';
-  abClock();
+   +'<div id="abMsg" role="status"></div></div>';
+  abSet(msg,cls);abClock();
 }
+function abSet(msg,cls){const el=$('#abMsg');if(el)el.innerHTML=msg?'<div class="abmsg '+(cls||'ok')+'">'+esc(msg)+'</div>':'';}
 function abClock(){const el=$('#abClock');if(el)el.textContent=fmtDate(todayISO(),true)+' · '+abTime();}
+function abGeo(){
+  return new Promise((res,rej)=>{
+    if(!navigator.geolocation)return rej({code:0});
+    navigator.geolocation.getCurrentPosition(p=>res({lat:Math.round(p.coords.latitude*1e6)/1e6,lng:Math.round(p.coords.longitude*1e6)/1e6,acc:Math.round(p.coords.accuracy)}),e=>rej(e),{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+  });
+}
+function abStopCam(){if(ABCAM){ABCAM.getTracks().forEach(x=>x.stop());ABCAM=null;}}
+function abDone(msg,cls){abStopCam();ABPEND=null;abPaint(msg,cls);}
+function abErr(e){
+  const c=e&&e.code;
+  return c==='not-found'?'Belum ada catatan masuk hari ini. Tekan Masuk dulu.':c==='permission-denied'?'Gagal. PIN salah, atau absen ini sudah tercatat hari ini.':'Tidak bisa terhubung. Periksa internet lalu coba lagi.';
+}
 async function absenPunch(kind){
   const sid=$('#abN')&&$('#abN').value,pin=($('#abP')&&$('#abP').value||'').trim();
   const r=ABROS.find(x=>x.id===sid);
   if(!r)return;
-  if(!/^\d{4,6}$/.test(pin)){abPaint('Isi PIN absen 4 sampai 6 angka.','bad');$('#abN').value=sid;return;}
+  if(!/^\d{4,6}$/.test(pin)){abSet('Isi PIN absen 4 sampai 6 angka.','bad');return;}
+  abSet('Mengambil lokasi… izinkan lokasi jika diminta.','ok');
+  let g;
+  try{g=await abGeo();}
+  catch(e){abSet(e&&e.code===1?'Absen ditolak: lokasi tidak diizinkan. Aktifkan izin lokasi untuk halaman ini di pengaturan HP, lalu coba lagi.':'Absen ditolak: lokasi tidak terbaca. Aktifkan GPS dan coba lagi.','bad');return;}
   const d=todayISO(),id=d+'_'+sid,ref=ABFS.doc('attendance/'+id),ts=firebase.firestore.FieldValue.serverTimestamp();
-  try{
-    if(kind==='in')await ref.set({sid:sid,name:r.name,d:d,pin:pin,st:'hadir',inAt:ts,src:'absen'});
-    else await ref.update({outAt:ts,pin:pin});
-    abPaint(r.name+', '+(kind==='in'?'masuk':'pulang')+' tercatat pukul '+abTime()+'. '+(kind==='in'?'Selamat bekerja.':'Terima kasih, hati-hati di jalan.'),'ok');
-  }catch(e){
-    const c=e&&e.code;
-    abPaint(c==='not-found'?'Belum ada catatan masuk hari ini. Tekan Masuk dulu.':c==='permission-denied'?'Gagal. PIN salah, atau absen ini sudah tercatat hari ini.':'Tidak bisa terhubung. Periksa internet lalu coba lagi.','bad');
+  if(kind==='out'){
+    try{
+      await ref.update({outAt:ts,pin:pin,outLat:g.lat,outLng:g.lng,outAcc:g.acc});
+      abDone(r.name+', pulang tercatat pukul '+abTime()+'. Terima kasih, hati-hati di jalan.','ok');
+    }catch(e){abSet(abErr(e),'bad');}
+    return;
   }
-  const n=$('#abN');if(n)n.value=sid;
+  ABPEND={sid:sid,name:r.name,pin:pin,g:g,d:d,id:id};
+  abSet('Lokasi didapat. Membuka kamera…','ok');
+  try{
+    ABCAM=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640}},audio:false});
+  }catch(e){ABPEND=null;abSet('Absen masuk ditolak: kamera tidak diizinkan. Izinkan kamera untuk halaman ini, lalu coba lagi.','bad');return;}
+  $('#abAct').innerHTML='<video id="abV" autoplay playsinline muted style="width:100%;border-radius:12px;background:#000"></video><div class="abbig" style="grid-template-columns:1fr;margin-top:10px"><button class="btn primary" data-act="ab-snap">Ambil foto dan catat masuk</button><button class="btn" data-act="ab-cancel">Batal</button></div>';
+  const v=$('#abV');v.srcObject=ABCAM;try{await v.play();}catch(_){}
+  abSet('Arahkan wajah ke kamera, lalu tekan Ambil foto.','ok');
+}
+async function absenSnap(){
+  const P=ABPEND,v=$('#abV');
+  if(!P||!v||!v.videoWidth){abSet('Kamera belum siap. Tunggu sebentar.','bad');return;}
+  const w=360,h=Math.round(v.videoHeight*w/v.videoWidth),c=document.createElement('canvas');
+  c.width=w;c.height=h;c.getContext('2d').drawImage(v,0,0,w,h);
+  const photo=c.toDataURL('image/jpeg',0.6);
+  const ts=firebase.firestore.FieldValue.serverTimestamp(),b=ABFS.batch();
+  b.set(ABFS.doc('attendance/'+P.id),{sid:P.sid,name:P.name,d:P.d,pin:P.pin,st:'hadir',inAt:ts,src:'absen',lat:P.g.lat,lng:P.g.lng,acc:P.g.acc});
+  b.set(ABFS.doc('photos/'+P.id),{sid:P.sid,pin:P.pin,photo:photo});
+  abSet('Menyimpan…','ok');
+  try{await b.commit();abDone(P.name+', masuk tercatat pukul '+abTime()+'. Selamat bekerja.','ok');}
+  catch(e){abSet(abErr(e),'bad');}
 }
 async function bootAbsen(){
   $('#absen').hidden=false;document.body.style.overflow='hidden';
