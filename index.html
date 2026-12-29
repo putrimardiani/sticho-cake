@@ -971,7 +971,10 @@ function hoursOf(a){
 }
 function paidDay(a){return a.st==='hadir'||a.st==='terlambat';}
 function wageOf(a){return Number(a.w!=null?a.w:(staffById(a.sid)||{}).wage)||0;}
-function payOf(a){return paidDay(a)?Math.round(hoursOf(a)*wageOf(a)/workHrs()):0;}
+function otRate(){const n=Number(S.settings.otRate);return n>=0&&S.settings.otRate!=null?n:5000;}
+function payOf(a){return paidDay(a)?Math.round(Math.min(hoursOf(a),workHrs())*wageOf(a)/workHrs()):0;}
+function otBlocks(a){return paidDay(a)?Math.floor(Math.max(0,hoursOf(a)-workHrs())*2+1e-9):0;}
+function otOf(a){return otBlocks(a)*otRate();}
 function fmtHrs(h){return String(Math.round(h*10)/10).replace('.',',')+' jam';}
 function staffById(id){return S.staff.find(x=>x.id===id);}
 function buildPegawai(v){
@@ -995,7 +998,13 @@ function renderPegawai(){
       +list.map(x=>'<tr><td><b>'+esc(x.name)+'</b><small style="display:block;color:var(--muted)">PIN absen: '+(S.pins[x.id]?'sudah':'belum')+'</small></td><td>'+esc(x.role||'')+'</td><td class="num">'+esc(rp(x.wage||0))+'</td><td class="num">'+esc(rp(Math.round((x.wage||0)/workHrs())))+'</td><td><span class="pill '+(x.active===false?'off':'ok')+'">'+(x.active===false?'Berhenti':'Aktif')+'</span></td><td class="num"><button class="btn small" data-act="sf-edit" data-id="'+esc(x.id)+'">Ubah</button> <button class="btn small danger" data-act="sf-del" data-id="'+esc(x.id)+'">Hapus</button></td></tr>').join('')
       +'</tbody></table></div>':'<div class="empty">Belum ada pegawai. Klik &quot;+ Tambah&quot;.</div>')
      +'<div class="pgset"><span class="hint">Link absen untuk pegawai:</span><b style="word-break:break-all">'+esc(absenLink())+'</b><button class="btn small" data-act="ab-copy">Salin link</button></div>'
-     +'<div class="pgset"><label for="pgH">Jam kerja standar per hari</label><input id="pgH" inputmode="decimal" value="'+esc(workHrs())+'"><span class="hint">Upah per jam = upah per hari dibagi jam kerja standar.</span></div>';
+     +'<div class="pgset"><label for="pgH">Jam kerja standar per hari</label><input id="pgH" inputmode="decimal" value="'+esc(workHrs())+'"><span class="hint">Upah per jam = upah per hari dibagi jam kerja standar.</span></div>'
+     +'<div class="pgset"><label for="pgO">Lembur per 30 menit (Rp)</label><input id="pgO" inputmode="numeric" value="'+esc(otRate())+'"><span class="hint">Dihitung untuk kelebihan jam kerja di atas jam standar, per 30 menit penuh.</span></div>';
+    const o=$('#pgO');if(o)o.addEventListener('change',async()=>{
+      const n=parseMoney(o.value);
+      const ok=await write(()=>S.db.doc('settings/main').set({otRate:n},{merge:true}));
+      if(ok){S.settings.otRate=n;toast('Tarif lembur disimpan.');renderPegawai();}
+    });
     const h=$('#pgH');if(h)h.addEventListener('change',async()=>{
       const n=parseFloat(String(h.value).replace(',','.'));
       if(!(n>0&&n<=24)){toast('Isi jam kerja antara 1 sampai 24.');h.value=workHrs();return;}
@@ -1008,20 +1017,20 @@ function renderPegawai(){
   if(P.sub==='hadir'){
     const list=recs.slice().sort((a,b)=>String(b.d).localeCompare(String(a.d))||String(b.in||'').localeCompare(String(a.in||'')));
     out.innerHTML='<div class="pgbar">'+mon+'<button class="btn primary" data-act="at-new">+ Catat kehadiran</button></div>'
-     +(list.length?'<div class="tw"><table class="mini pgt"><thead><tr><th>Tanggal</th><th>Pegawai</th><th>Masuk</th><th>Pulang</th><th>Status</th><th class="num">Upah</th><th class="num">Bonus</th><th>Bukti</th><th></th></tr></thead><tbody>'
-      +list.map(a=>'<tr><td>'+esc(fmtDate(a.d))+'</td><td>'+esc(a.name||'')+'</td><td>'+esc(a.in||'-')+'</td><td>'+esc(a.out||'-')+'</td><td><span class="pill '+(a.st==='hadir'?'ok':a.st==='terlambat'?'warn':'off')+'">'+esc(stLabel(a.st))+'</span></td><td class="num">'+esc(rp(payOf(a)))+(paidDay(a)&&a.in&&a.out?'<small style="display:block;color:var(--muted)">'+esc(fmtHrs(hoursOf(a)))+'</small>':'')+'</td><td class="num">'+(a.bonus?esc(rp(a.bonus)):'-')+'</td><td>'+buktiHTML(a)+'</td><td class="num"><button class="btn small danger" data-act="at-del" data-id="'+esc(a.id)+'">Hapus</button></td></tr>').join('')
+     +(list.length?'<div class="tw"><table class="mini pgt"><thead><tr><th>Tanggal</th><th>Pegawai</th><th>Masuk</th><th>Pulang</th><th>Status</th><th class="num">Upah</th><th class="num">Lembur</th><th class="num">Bonus</th><th>Bukti</th><th></th></tr></thead><tbody>'
+      +list.map(a=>'<tr><td>'+esc(fmtDate(a.d))+'</td><td>'+esc(a.name||'')+'</td><td>'+esc(a.in||'-')+'</td><td>'+esc(a.out||'-')+'</td><td><span class="pill '+(a.st==='hadir'?'ok':a.st==='terlambat'?'warn':'off')+'">'+esc(stLabel(a.st))+'</span></td><td class="num">'+esc(rp(payOf(a)))+(paidDay(a)&&a.in&&a.out?'<small style="display:block;color:var(--muted)">'+esc(fmtHrs(hoursOf(a)))+'</small>':'')+'</td><td class="num">'+(otBlocks(a)?esc(rp(otOf(a)))+'<small style="display:block;color:var(--muted)">'+otBlocks(a)+' x 30 menit</small>':'-')+'</td><td class="num">'+(a.bonus?esc(rp(a.bonus)):'-')+'</td><td>'+buktiHTML(a)+'</td><td class="num"><button class="btn small danger" data-act="at-del" data-id="'+esc(a.id)+'">Hapus</button></td></tr>').join('')
       +'</tbody></table></div>':'<div class="empty">Belum ada catatan kehadiran di bulan ini.</div>');
     return;
   }
   const by={};
-  recs.forEach(a=>{const r=by[a.sid]||(by[a.sid]={name:a.name,days:0,hrs:0,pay:0,bonus:0});if(paidDay(a)){r.days++;r.hrs+=hoursOf(a);}r.pay+=payOf(a);r.bonus+=Number(a.bonus)||0;});
+  recs.forEach(a=>{const r=by[a.sid]||(by[a.sid]={name:a.name,days:0,hrs:0,pay:0,ot:0,bonus:0});if(paidDay(a)){r.days++;r.hrs+=hoursOf(a);}r.pay+=payOf(a);r.ot+=otOf(a);r.bonus+=Number(a.bonus)||0;});
   const rows=Object.keys(by).map(k=>by[k]).sort((a,b)=>String(a.name).localeCompare(b.name,'id'));
-  const T=rows.reduce((t,r)=>({days:t.days+r.days,hrs:t.hrs+r.hrs,pay:t.pay+r.pay,bonus:t.bonus+r.bonus}),{days:0,hrs:0,pay:0,bonus:0});
-  out.innerHTML='<div class="pgbar">'+mon+'</div><p class="hint">Upah = jam kerja nyata dikalikan upah per jam (upah per hari dibagi '+esc(workHrs())+' jam). Izin, sakit, dan libur tidak dihitung.</p>'
-   +'<div class="stats wide"><div class="stat hero"><span class="k">Total upah + bonus</span><span class="v">'+esc(rp(T.pay+T.bonus))+'</span><span class="s">bulan ini</span></div><div class="stat"><span class="k">Upah</span><span class="v">'+esc(rp(T.pay))+'</span><span class="s">'+esc(fmtHrs(T.hrs))+'</span></div><div class="stat"><span class="k">Bonus</span><span class="v">'+esc(rp(T.bonus))+'</span><span class="s">&nbsp;</span></div></div>'
-   +(rows.length?'<div class="tw"><table class="mini pgt"><thead><tr><th>Pegawai</th><th class="num">Hari hadir</th><th class="num">Total jam</th><th class="num">Upah</th><th class="num">Bonus</th><th class="num">Total</th></tr></thead><tbody>'
-    +rows.map(r=>'<tr><td><b>'+esc(r.name)+'</b></td><td class="num">'+r.days+'</td><td class="num">'+esc(fmtHrs(r.hrs))+'</td><td class="num">'+esc(rp(r.pay))+'</td><td class="num">'+esc(rp(r.bonus))+'</td><td class="num"><b>'+esc(rp(r.pay+r.bonus))+'</b></td></tr>').join('')
-    +'<tr><td><b>Total</b></td><td class="num"><b>'+T.days+'</b></td><td class="num"><b>'+esc(fmtHrs(T.hrs))+'</b></td><td class="num"><b>'+esc(rp(T.pay))+'</b></td><td class="num"><b>'+esc(rp(T.bonus))+'</b></td><td class="num"><b>'+esc(rp(T.pay+T.bonus))+'</b></td></tr></tbody></table></div>':'<div class="empty">Belum ada kehadiran di bulan ini.</div>');
+  const T=rows.reduce((t,r)=>({days:t.days+r.days,hrs:t.hrs+r.hrs,pay:t.pay+r.pay,ot:t.ot+r.ot,bonus:t.bonus+r.bonus}),{days:0,hrs:0,pay:0,ot:0,bonus:0});
+  out.innerHTML='<div class="pgbar">'+mon+'</div><p class="hint">Upah = jam kerja nyata (paling banyak '+esc(workHrs())+' jam) dikalikan upah per jam. Kelebihan jam dihitung lembur '+esc(rp(otRate()))+' per 30 menit. Izin, sakit, dan libur tidak dihitung.</p>'
+   +'<div class="stats wide"><div class="stat hero"><span class="k">Total upah, lembur, bonus</span><span class="v">'+esc(rp(T.pay+T.ot+T.bonus))+'</span><span class="s">bulan ini</span></div><div class="stat"><span class="k">Upah</span><span class="v">'+esc(rp(T.pay))+'</span><span class="s">'+esc(fmtHrs(T.hrs))+'</span></div><div class="stat"><span class="k">Lembur</span><span class="v">'+esc(rp(T.ot))+'</span><span class="s">&nbsp;</span></div><div class="stat"><span class="k">Bonus</span><span class="v">'+esc(rp(T.bonus))+'</span><span class="s">&nbsp;</span></div></div>'
+   +(rows.length?'<div class="tw"><table class="mini pgt"><thead><tr><th>Pegawai</th><th class="num">Hari hadir</th><th class="num">Total jam</th><th class="num">Upah</th><th class="num">Lembur</th><th class="num">Bonus</th><th class="num">Total</th></tr></thead><tbody>'
+    +rows.map(r=>'<tr><td><b>'+esc(r.name)+'</b></td><td class="num">'+r.days+'</td><td class="num">'+esc(fmtHrs(r.hrs))+'</td><td class="num">'+esc(rp(r.pay))+'</td><td class="num">'+esc(rp(r.ot))+'</td><td class="num">'+esc(rp(r.bonus))+'</td><td class="num"><b>'+esc(rp(r.pay+r.ot+r.bonus))+'</b></td></tr>').join('')
+    +'<tr><td><b>Total</b></td><td class="num"><b>'+T.days+'</b></td><td class="num"><b>'+esc(fmtHrs(T.hrs))+'</b></td><td class="num"><b>'+esc(rp(T.pay))+'</b></td><td class="num"><b>'+esc(rp(T.ot))+'</b></td><td class="num"><b>'+esc(rp(T.bonus))+'</b></td><td class="num"><b>'+esc(rp(T.pay+T.ot+T.bonus))+'</b></td></tr></tbody></table></div>':'<div class="empty">Belum ada kehadiran di bulan ini.</div>');
 }
 function mapsUrl(la,ln){return 'https://www.google.com/maps?q='+encodeURIComponent(la+','+ln);}
 function buktiHTML(a){
@@ -1055,7 +1064,7 @@ function openAtt(){
 function atHint(){
   const el=$('#atH');if(!el)return;
   const x=staffById($('#atS').value),a={in:$('#atI').value,out:$('#atO').value,st:$('#atT').value,w:x?x.wage:0};
-  el.textContent=paidDay(a)&&a.in&&a.out?'Lama kerja '+fmtHrs(hoursOf(a))+', upah '+rp(payOf(a))+'.':'';
+  el.textContent=paidDay(a)&&a.in&&a.out?'Lama kerja '+fmtHrs(hoursOf(a))+', upah '+rp(payOf(a))+(otBlocks(a)?', lembur '+rp(otOf(a))+' ('+otBlocks(a)+' x 30 menit)':'')+'.':'';
 }
 
 /* ----- Akunting ----- */
@@ -1552,7 +1561,7 @@ function sheetPayload(){
   menusSorted().forEach(mn=>[400,600,1000].forEach(sz=>{const x=AG[mn.id+'|'+sz];if(x&&(x.ordAll||x.inn||x.out))stk.push([mn.name,sizeLabel(sz),x.ordAll,x.inn,x.out,prodCalc(x).stok]);}));
   const now=new Date();
   const info=[['Terakhir diperbarui',now.toLocaleString('id-ID')],['Jumlah pesanan',os.length],['Catatan','Lembar ini ditulis ulang otomatis oleh aplikasi. Jangan mengetik di sini, salin ke lembar lain kalau mau diolah.']];
-  return {sheets:[{name:'Pesanan',rows:pes},{name:'Rincian item',rows:rin},{name:'Bahan baku',rows:bah},{name:'Pengeluaran',rows:pen},{name:'Produksi',rows:prd},{name:'Pegawai',rows:[['Nama','No. WA','Jabatan','Upah per hari','Status']].concat(S.staff.map(x=>[x.name,x.wa||'',x.role||'',x.wage||0,x.active===false?'Berhenti':'Aktif']))},{name:'Kehadiran',rows:[['Tanggal','Pegawai','Masuk','Pulang','Jam','Upah','Bonus','Status']].concat(S.att.slice().sort((p,q)=>String(p.d).localeCompare(q.d)).map(x=>[x.d,x.name,x.in||'',x.out||'',Math.round(hoursOf(x)*10)/10,payOf(x),x.bonus||0,stLabel(x.st)]))},{name:'Stok kue',rows:stk},{name:'Info',rows:info}]};
+  return {sheets:[{name:'Pesanan',rows:pes},{name:'Rincian item',rows:rin},{name:'Bahan baku',rows:bah},{name:'Pengeluaran',rows:pen},{name:'Produksi',rows:prd},{name:'Pegawai',rows:[['Nama','No. WA','Jabatan','Upah per hari','Status']].concat(S.staff.map(x=>[x.name,x.wa||'',x.role||'',x.wage||0,x.active===false?'Berhenti':'Aktif']))},{name:'Kehadiran',rows:[['Tanggal','Pegawai','Masuk','Pulang','Jam','Upah','Lembur','Bonus','Status']].concat(S.att.slice().sort((p,q)=>String(p.d).localeCompare(q.d)).map(x=>[x.d,x.name,x.in||'',x.out||'',Math.round(hoursOf(x)*10)/10,payOf(x),otOf(x),x.bonus||0,stLabel(x.st)]))},{name:'Stok kue',rows:stk},{name:'Info',rows:info}]};
 }
 async function sendSheet(manual){
   const url=S.settings.sheetUrl;
@@ -1761,7 +1770,7 @@ const H={
     const pin=$('#sPin')?$('#sPin').value.trim():'';
     if(pin&&!/^\d{4,8}$/.test(pin)){toast('PIN harus 4 sampai 8 angka.');return;}
     const d={bizName:$('#sBiz').value.trim()||DEF.bizName,address:$('#sAddr').value.trim(),phone:$('#sPhone').value.trim(),extra:$('#sExtra').value.trim(),footer:$('#sFoot').value.trim(),
-      workHours:S.settings.workHours||8,dpPct:Math.max(0,Math.min(100,parseInt($('#sDp').value,10)||0)),notaSize:$('#sNota').value,roundMode:$('#sRound').value};
+      workHours:S.settings.workHours||8,otRate:otRate(),dpPct:Math.max(0,Math.min(100,parseInt($('#sDp').value,10)||0)),notaSize:$('#sNota').value,roundMode:$('#sRound').value};
     if(pin)d.pinHash=await sha(pin);else if(S.settings.pinHash)d.pinHash=S.settings.pinHash;
     const su=($('#sSheet')?$('#sSheet').value.trim():'');
     if(su&&su.indexOf('https://script.google.com/')!==0){toast('Alamat skrip harus diawali https://script.google.com/');return;}
