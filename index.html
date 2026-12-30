@@ -41,8 +41,8 @@
 body{
   background:var(--bg);color:var(--ink);font:calc(15px*var(--fs))/1.5 var(--font-body);
   padding-block:0 calc(92px + env(safe-area-inset-bottom,0px));
-  padding-left:max(16px,env(safe-area-inset-left,0px));
-  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-left:max(20px,env(safe-area-inset-left,0px));
+  padding-right:max(20px,env(safe-area-inset-right,0px));
 }
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .wrap{max-width:1120px;margin:0 auto}
@@ -132,14 +132,14 @@ th.num{text-align:right}
 .section-h:first-child{margin-top:0}
 
 #sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
-  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  padding:calc(14px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
 #sheet.open{display:block}
-.panel{background:var(--bg);max-width:840px;margin:0 auto;min-height:100%;display:block}
-@media (min-width:900px){.panel{min-height:calc(100% - 32px);margin-top:16px;margin-bottom:16px;border-radius:14px}}
-.sheet-h{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
-.sheet-b{overflow:visible;padding:16px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel{background:var(--bg);max-width:800px;margin:0 auto;min-height:100%;display:block;border-radius:18px}
+@media (min-width:900px){.panel{min-height:calc(100% - 8px);border-radius:18px}}
+.sheet-h{position:sticky;top:14px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--surface);border-radius:18px 18px 0 0}
+.sheet-b{overflow:visible;padding:20px;display:flex;flex-direction:column;gap:18px;min-width:0}
 .sheet-b>*{flex:0 0 auto}
-.sheet-f{position:sticky;bottom:0;z-index:3;display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
+.sheet-f{position:sticky;bottom:14px;z-index:3;display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--line);background:var(--surface);border-radius:0 0 18px 18px}
 .x{width:calc(40px*var(--fs));height:calc(40px*var(--fs));border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:calc(20px*var(--fs));cursor:pointer;line-height:1}
 .grp{display:flex;flex-direction:column;gap:12px}
 .grp>*{flex:0 0 auto}
@@ -1410,7 +1410,7 @@ function renderMenu(){
 /* ----- Pengaturan ----- */
 function buildSettings(v){
   const s=S.settings;
-  v.innerHTML='<div class="grp" style="max-width:640px"><div><h2>Pengaturan nota dan hitungan</h2><p class="hint">Nama usaha, alamat, dan baris tambahan tampil di bagian atas nota.</p><p class="hint">Versi web: 30 Des 2026, revisi scroll Pesanan baru.</p></div>'
+  v.innerHTML='<div class="grp" style="max-width:640px"><div><h2>Pengaturan nota dan hitungan</h2><p class="hint">Nama usaha, alamat, dan baris tambahan tampil di bagian atas nota.</p><p class="hint">Versi web: 30 Des 2026, revisi margin dan Google Sheet pesanan.</p></div>'
    +'<div class="fld"><label for="sBiz">Nama usaha</label><input id="sBiz" value="'+esc(s.bizName)+'"></div>'
    +'<div class="fld"><label for="sAddr">Alamat</label><textarea id="sAddr" rows="3">'+esc(s.address)+'</textarea></div>'
    +'<div class="fld"><label for="sPhone">No. WA usaha</label><input id="sPhone" inputmode="tel" value="'+esc(s.phone)+'"></div>'
@@ -1421,7 +1421,7 @@ function buildSettings(v){
    +'<div class="fld"><label for="sRound">Pembulatan jumlah resep</label><select id="sRound">'+[['exact','Proporsional (misalnya 1,857 resep)'],['half','Naik ke kelipatan 0,5'],['up','Naik ke bilangan bulat']].map(o=>'<option value="'+o[0]+'"'+(s.roundMode===o[0]?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'
    +'<div class="fld"><label for="sPin">PIN menu Akunting, 4 sampai 8 angka'+(s.pinHash?' (PIN aktif)':'')+'</label><input id="sPin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="'+(s.pinHash?'Kosongkan jika PIN tidak diubah':'Kosongkan jika tidak memakai PIN')+'"><p class="hint">PIN menyembunyikan menu Akunting di layar ini. Data tetap hanya bisa dibuka oleh akun yang sudah masuk.</p></div>'
    +(s.pinHash?'<div><button class="btn small" data-act="pin-clear">Hapus PIN</button></div>':'')
-   +'<div class="fld" style="border-top:1px solid var(--line);padding-top:14px"><label for="sSheet">Alamat skrip Google Sheets (cadangan otomatis)</label><input id="sSheet" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" value="'+esc(s.sheetUrl||'')+'"><p class="hint">Setiap ada pesanan baru atau perubahan, data pesanan, bahan baku, dan pengeluaran dikirim ke Google Sheet Anda. Jangan bagikan alamat ini ke orang lain. <span id="sheetLast"></span></p></div>'
+   +'<div class="fld" style="border-top:1px solid var(--line);padding-top:14px"><label for="sSheet">Alamat skrip Google Sheets (cadangan otomatis)</label><input id="sSheet" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec" value="'+esc(s.sheetUrl||'')+'"><p class="hint">Setiap ada pesanan baru atau perubahan pesanan, hanya data pesanan yang otomatis dikirim ke tab Pesanan di Google Sheet Anda. Alamat harus berakhiran /exec dari deployment Web App Apps Script. Jangan bagikan alamat ini ke orang lain. <span id="sheetLast"></span></p></div>'
    +(s.sheetUrl?'<div><button class="btn small" data-act="sh-test">Kirim ke Google Sheets sekarang</button></div>':'')
    +'<div><button class="btn primary" data-act="s-save">Simpan pengaturan</button></div>'
    +'<div style="border-top:1px solid var(--line);padding-top:14px"><p class="hint">Masuk sebagai '+esc(S.user?S.user.email:'')+'</p><button class="btn" data-act="logout" style="margin-top:8px">Keluar</button></div></div>';
@@ -1823,43 +1823,28 @@ async function saveHamper(){
 /* ---------- sinkron ke Google Sheets ---------- */
 let SHEET_T=null;
 function sheetPayload(){
-  const r1=n=>Math.round(n*10)/10;
   const os=S.orders.slice().sort((a,b)=>String(a.od).localeCompare(String(b.od))||String(a.no).localeCompare(String(b.no)));
-  const pes=[['No','Tgl order','Tgl ambil','Jenis','Nama','No. WA','Pembayaran','Total','Dibayar','Sisa','Status bayar','Status pesanan','Tgl selesai','Catatan']];
-  const payRows=[['No','Nama','Tanggal bayar','Keterangan','Catatan','Jumlah']];
-  const rin=[['No','Nama','Tgl order','Tgl ambil','Item','Ukuran','Jumlah','Harga satuan','Subtotal','Isi pilihan']];
+  const pes=[['No','Tgl order','Tgl ambil','Jenis','Nama','No. WA','Item pesanan','Pembayaran','Total','Dibayar','Sisa','Status bayar','Status pesanan','Tgl selesai','Catatan']];
   os.forEach(o=>{
     const st=orderStatus(o);
-    pes.push([o.no||'',o.od||'',o.pd||'',o.type==='reseller'?'Reseller':'Customer',o.name||'',o.wa?"'"+o.wa:'',payLabel(o),o.total||0,o.paid||0,st.sisa,st.lunas?'Lunas':'Belum lunas',st.picked?'Selesai':'Belum selesai',o.pickedAt||'',o.note||'']);
-    paymentsOf(o).forEach(x=>payRows.push([o.no||'',o.name||'',x.d||'',x.label||'',x.note||'',x.amount||0]));
-    (o.items||[]).forEach(it=>rin.push([o.no||'',o.name||'',o.od||'',o.pd||'',it.n||'',it.k==='h'?'Hampers':sizeLabel(it.s),it.q||0,it.p||0,(it.q||0)*(it.p||0),(it.pn||[]).join(', ')]));
+    const items=(o.items||[]).map(it=>{
+      const isi=(it.pn&&it.pn.length)?' ('+it.pn.join(', ')+')':'';
+      return it.n+' '+(it.k==='h'?'Hampers':sizeLabel(it.s))+' x'+(it.q||0)+isi;
+    }).join('; ');
+    pes.push([o.no||'',o.od||'',o.pd||'',o.type==='reseller'?'Reseller':'Customer',o.name||'',o.wa||'',items,payLabel(o),o.total||0,o.paid||0,st.sisa,st.lunas?'Lunas':'Belum lunas',st.picked?'Selesai':'Belum selesai',o.pickedAt||'',o.note||'']);
   });
-  const bah=[['Tgl order','Bahan','Jumlah','Satuan']];
-  const byDate={};os.forEach(o=>{(byDate[o.od||'']=byDate[o.od||'']||[]).push(o);});
-  Object.keys(byDate).sort().forEach(d=>{
-    let e=[];byDate[d].forEach(o=>{e=e.concat(orderEntries(o));});
-    computeBahan(e,S.settings.roundMode).items.forEach(i=>bah.push([d,i.n,r1(i.q),i.u]));
-  });
-  const pen=[['Tanggal','Jenis','Keterangan','Jumlah']];
-  S.expenses.slice().sort((a,b)=>String(a.d).localeCompare(String(b.d))).forEach(x=>pen.push([x.d||'',x.c||'',x.n||'',x.amt||0]));
-  const prd=[['Tanggal','Kue','Ukuran','Jenis','Jumlah']];
-  S.production.filter(l=>l.k!=='h').sort((a,b)=>String(a.d).localeCompare(String(b.d))).forEach(l=>prd.push([l.d||'',((menuById(l.m)||{}).name||l.m),sizeLabel(l.s),l.t==='out'?'Keluar':'Jadi',l.q||0]));
-  const stk=[['Kue','Ukuran','Total pesanan','Total jadi','Keluar','Stok siap']];
-  const AG=prodAgg();
-  menusSorted().forEach(mn=>[400,600,1000].forEach(sz=>{const x=AG[mn.id+'|'+sz];if(x&&(x.ordAll||x.inn||x.out))stk.push([mn.name,sizeLabel(sz),x.ordAll,x.inn,x.out,prodCalc(x).stok]);}));
-  const now=new Date();
-  const info=[['Terakhir diperbarui',now.toLocaleString('id-ID')],['Jumlah pesanan',os.length],['Catatan','Lembar ini ditulis ulang otomatis oleh aplikasi. Jangan mengetik di sini, salin ke lembar lain kalau mau diolah.']];
-  return {sheets:[{name:'Pesanan',rows:pes},{name:'Rincian item',rows:rin},{name:'Pembayaran',rows:payRows},{name:'Bahan baku',rows:bah},{name:'Pengeluaran',rows:pen},{name:'Produksi',rows:prd},{name:'Pegawai',rows:[['Nama','No. WA','Jabatan','Upah per hari','Status']].concat(S.staff.map(x=>[x.name,x.wa||'',x.role||'',x.wage||0,x.active===false?'Berhenti':'Aktif']))},{name:'Kehadiran',rows:[['Tanggal','Pegawai','Masuk','Pulang','Jam','Upah','Lembur','Bonus','Status']].concat(S.att.slice().sort((p,q)=>String(p.d).localeCompare(q.d)).map(x=>[x.d,x.name,x.in||'',x.out||'',Math.round(hoursOf(x)*10)/10,payOf(x),otOf(x),x.bonus||0,stLabel(x.st)]))},{name:'Stok kue',rows:stk},{name:'Info',rows:info}]};
+  return {sheets:[{name:'Pesanan',rows:pes}]};
 }
 async function sendSheet(manual){
-  const url=S.settings.sheetUrl;
+  const url=String(S.settings.sheetUrl||'').trim();
   if(!url){if(manual)toast('Isi alamat skrip Google Sheets di Pengaturan dulu.');return;}
-  if(!S.loaded.orders)return;
+  if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url)){if(manual)toast('Alamat Google Sheets belum benar. Pakai alamat deployment Web App yang berakhiran /exec, bukan alamat editor atau /dev.');return;}
+  if(!S.loaded.orders){if(manual)toast('Data pesanan belum selesai dimuat. Tunggu sebentar lalu coba lagi.');return;}
   try{
     await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(sheetPayload())});
     S.sheetLast=new Date();
     const el=$('#sheetLast');if(el)el.textContent='Terakhir dikirim: '+S.sheetLast.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
-    if(manual)toast('Terkirim. Buka Google Sheet Anda lalu muat ulang untuk melihatnya.');
+    if(manual)toast('Data pesanan dikirim. Buka tab Pesanan di Google Sheet Anda lalu muat ulang untuk mengeceknya.');
   }catch(e){if(manual)toast('Gagal mengirim ke Google Sheets. Periksa koneksi dan alamat skripnya.');}
 }
 function schedSheet(){
