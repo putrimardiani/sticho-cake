@@ -81,7 +81,7 @@ input,select,textarea{font:inherit;font-size:calc(16px*var(--fs));color:var(--in
 textarea{resize:vertical;min-height:calc(84px*var(--fs))}
 label{display:block;font-size:max(14px,calc(13px*var(--fs)));font-weight:600;color:var(--muted);margin-bottom:4px}
 .fld{min-width:0}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;min-width:0;max-width:100%}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px 18px;min-width:0;max-width:100%}
 
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface);max-width:100%}
 .seg button{border:0;background:transparent;padding:0 14px;min-height:calc(40px*var(--fs));font-weight:600;font-size:calc(14px*var(--fs));color:var(--muted);cursor:pointer}
@@ -132,14 +132,15 @@ th.num{text-align:right}
 .section-h:first-child{margin-top:0}
 
 #sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
-  padding:calc(18px + env(safe-area-inset-top,0px)) max(32px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(32px,env(safe-area-inset-left,0px))}
+  padding:calc(16px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
 #sheet.open{display:block}
-.panel{background:var(--bg);width:100%;max-width:680px;margin:0 auto;min-height:100%;display:block;border-radius:18px;min-width:0}
-.sheet-h{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 64px));z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 28px;border-bottom:1px solid var(--line);background:var(--surface);border-radius:18px 18px 0 0;box-shadow:0 8px 20px rgba(14,43,36,.10)}
-.sheet-b{overflow:visible;padding:92px 36px 104px;display:flex;flex-direction:column;gap:18px;min-width:0;max-width:100%}
+.panel{background:var(--bg);width:100%;max-width:640px;margin:0 auto;display:block;border-radius:18px;min-width:0;overflow:hidden}
+/* Header, isi form, dan footer satu panel: semuanya ikut ter-scroll bersama. */
+.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+.sheet-b{overflow:visible;padding:20px 24px;display:flex;flex-direction:column;gap:18px;min-width:0;max-width:100%}
 .sheet-b>*{flex:0 0 auto;min-width:0;max-width:100%}
-.sheet-f{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 64px));z-index:60;display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;padding:12px 28px;border-top:1px solid var(--line);background:var(--surface);border-radius:0 0 18px 18px;box-shadow:0 -8px 20px rgba(14,43,36,.10)}
-@media (max-width:520px){#sheet{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}.sheet-h,.sheet-f{width:calc(100% - 40px);padding-left:20px;padding-right:20px}.sheet-b{padding-left:24px;padding-right:24px}}
+.sheet-f{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;padding:14px 24px;border-top:1px solid var(--line);background:var(--surface)}
+@media (max-width:520px){#sheet{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}.sheet-h{padding:14px 18px}.sheet-b{padding:18px}.sheet-f{padding:12px 18px}.sheet-f .btn{flex:1 1 auto}}
 .x{width:calc(40px*var(--fs));height:calc(40px*var(--fs));border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:calc(20px*var(--fs));cursor:pointer;line-height:1}
 .grp{display:flex;flex-direction:column;gap:12px}
 .grp>*{flex:0 0 auto}
@@ -644,6 +645,73 @@ function notaText(o){
   if(o.note)wrap('Catatan: '+o.note).forEach(x=>L.push(x));
   if(st.footer)wrap(st.footer).forEach(x=>L.push(center(x.trim())));
   return '```\n'+L.join('\n')+'\n```';
+}
+
+/* Gambar nota (PNG) digambar persis seperti nota di layar, untuk dikirim lewat WhatsApp. */
+function notaImageBlob(o){
+  return new Promise(resolve=>{
+    const st=S.settings,sisa=Math.max(0,(Number(o.total)||0)-(Number(o.paid)||0)),lunas=sisa<=0;
+    const W=760,P=44,inner=W-P*2,LH=34;
+    const rows=[];
+    const meta=[['No. nota',o.no||'-'],['Tgl order',fmtDate(o.od)],['Tgl ambil',fmtDate(o.pd)],['Nama',o.name||'-']];
+    if(o.wa)meta.push(['No. WA',o.wa]);
+    meta.push(['Jenis',(o.type==='reseller'?'Reseller':'Customer')+' / '+payLabel(o)]);
+    const extra=String(st.extra||'').split('\n').map(x=>x.trim()).filter(Boolean);
+    const addr=[st.address||''].concat(st.phone?['WA '+st.phone]:[],extra).filter(Boolean);
+    let h=P+52+addr.length*30+16+44+meta.length*LH+18;
+    (o.items||[]).forEach(it=>{h+=LH*2+8;if(it.k==='h'&&it.pn&&it.pn.length)h+=30;});
+    h+=18+LH*3+18+52+(o.note?44:0)+(st.footer?44:0)+P;
+    const cv=document.createElement('canvas');cv.width=W;cv.height=h;
+    const x=cv.getContext('2d');
+    x.fillStyle='#ffffff';x.fillRect(0,0,W,h);
+    x.fillStyle='#111111';x.strokeStyle='#111111';x.textBaseline='middle';
+    const mono=(px,bold)=>{x.font=(bold?'700 ':'')+px+'px ui-monospace,Menlo,Consolas,"Courier New",monospace';};
+    const center=(t,y,px,bold)=>{mono(px||25,bold);x.textAlign='center';x.fillText(String(t||''),W/2,y);};
+    const pair=(a,b,y,px,bold)=>{mono(px||25,bold);x.textAlign='left';x.fillText(String(a),P,y);x.textAlign='right';x.fillText(String(b),W-P,y);};
+    const dash=y=>{x.save();x.setLineDash([7,6]);x.lineWidth=2;x.beginPath();x.moveTo(P,y);x.lineTo(W-P,y);x.stroke();x.restore();};
+    let y=P+24;
+    center(st.bizName||'Sticho Cake',y,38,false);y+=40;
+    addr.forEach(a=>{String(a).split('\n').forEach(line=>{center(line,y+12,23,false);y+=30;});});
+    y+=8;dash(y);y+=24;center('N O T A   P E S A N A N',y,25,false);y+=24;dash(y);y+=30;
+    meta.forEach(r=>{pair(r[0],r[1],y);y+=LH;});
+    y+=2;dash(y);y+=28;
+    (o.items||[]).forEach(it=>{
+      const nm=it.k==='h'?it.n:(it.n+' '+sizeLabel(it.s));
+      mono(25,true);x.textAlign='left';x.fillText(String(nm),P,y);y+=LH;
+      if(it.k==='h'&&it.pn&&it.pn.length){mono(22,false);x.fillText('Isi: '+it.pn.join(', '),P,y);y+=30;}
+      pair(it.q+' x '+rp(it.p),rp((Number(it.q)||0)*(Number(it.p)||0)),y);y+=LH+8;
+    });
+    dash(y-6);y+=24;
+    pair('TOTAL',rp(o.total),y,29,true);y+=LH;
+    pair(payStatusOf(o)==='dp'?'DP / dibayar':'Dibayar',rp(o.paid),y);y+=LH;
+    pair('Sisa bayar',rp(sisa),y);y+=LH+8;
+    x.lineWidth=2;x.strokeRect(P,y-24,inner,48);
+    center(lunas?'LUNAS':'BELUM LUNAS',y,26,false);y+=44;
+    if(o.note){mono(23,false);x.textAlign='left';x.fillText('Catatan: '+o.note,P,y);y+=40;}
+    if(st.footer)center(st.footer,y,23,false);
+    if(cv.toBlob)cv.toBlob(b=>resolve(b),'image/png');
+    else resolve(null);
+  });
+}
+async function sendNotaWhatsApp(o){
+  const wa=waNum(o.wa);
+  try{
+    const blob=await notaImageBlob(o);
+    if(!blob)throw new Error('gambar gagal dibuat');
+    const file=new File([blob],'Nota-'+(o.no||'pesanan')+'.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'Nota '+(o.no||'')});
+      toast('Pilih WhatsApp lalu kontak pembeli untuk mengirim gambar nota.');
+      return;
+    }
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    toast('Gambar nota tersimpan. Lampirkan gambar itu di chat WhatsApp pembeli.');
+    if(wa)window.open('https://wa.me/'+wa,'_blank','noopener');
+  }catch(e){
+    if(e&&e.name==='AbortError')return;
+    toast('Gambar nota belum bisa dibuat di browser ini. Coba buka web ini di Chrome.');
+  }
 }
 
 /* ---------- bahan html ---------- */
@@ -1410,7 +1478,7 @@ function renderMenu(){
 /* ----- Pengaturan ----- */
 function buildSettings(v){
   const s=S.settings;
-  v.innerHTML='<div class="grp" style="max-width:640px"><div><h2>Pengaturan nota dan hitungan</h2><p class="hint">Nama usaha, alamat, dan baris tambahan tampil di bagian atas nota.</p><p class="hint">Versi web: 30 Des 2026, revisi margin form dan header/footer tetap.</p></div>'
+  v.innerHTML='<div class="grp" style="max-width:640px"><div><h2>Pengaturan nota dan hitungan</h2><p class="hint">Nama usaha, alamat, dan baris tambahan tampil di bagian atas nota.</p><p class="hint">Versi web: 30 Des 2026, revisi kolom form, header/footer ikut scroll, nota gambar WhatsApp.</p></div>'
    +'<div class="fld"><label for="sBiz">Nama usaha</label><input id="sBiz" value="'+esc(s.bizName)+'"></div>'
    +'<div class="fld"><label for="sAddr">Alamat</label><textarea id="sAddr" rows="3">'+esc(s.address)+'</textarea></div>'
    +'<div class="fld"><label for="sPhone">No. WA usaha</label><input id="sPhone" inputmode="tel" value="'+esc(s.phone)+'"></div>'
@@ -1503,8 +1571,7 @@ function draftRecipes(items){
 function openOrderEditor(o,type){
   D=o?draftFromOrder(o):newDraft(type||S.otype);
   const body=''
-   +'<section class="grp"><div class="two"><div class="fld"><label>Jenis pemesan</label><div class="seg" id="eType"><button data-act="e-type" data-v="customer">Customer</button><button data-act="e-type" data-v="reseller">Reseller</button></div></div>'
-   +'</div></div>'
+   +'<section class="grp"><div class="two"><div class="fld"><label>Jenis pemesan</label><div class="seg" id="eType"><button data-act="e-type" data-v="customer">Customer</button><button data-act="e-type" data-v="reseller">Reseller</button></div></div></div>'
    +'<div class="two"><div class="fld"><label for="f-od">Tgl order</label><input type="date" id="f-od" data-f="od" value="'+esc(D.od)+'"></div><div class="fld"><label for="f-pd">Tgl diambil</label><input type="date" id="f-pd" data-f="pd" value="'+esc(D.pd)+'"></div></div>'
    +'<div class="two"><div class="fld"><label for="f-name">Nama</label><input id="f-name" data-f="name" autocomplete="off" value="'+esc(D.name)+'"></div><div class="fld"><label for="f-wa">No. WA</label><input id="f-wa" data-f="wa" inputmode="tel" value="'+esc(D.wa)+'"></div></div></section>'
    +'<section class="grp"><h3>Kue</h3><div id="mgrid"></div></section>'
@@ -1714,8 +1781,8 @@ function renderDetail(){
   b+='<section class="grp"><h3>Nota</h3><div class="two"><div class="fld"><label for="dSize">Ukuran nota</label><select id="dSize" data-nota="1">'+[['58','Struk 58 mm'],['80','Struk 80 mm'],['A6','A6'],['A5','A5']].map(x=>'<option value="'+x[0]+'"'+(size===x[0]?' selected':'')+'>'+x[1]+'</option>').join('')+'</select></div></div>'
    +'<div class="notawrap">'+notaMarkup(o,size)+'</div>'
    +'<div class="notabtns"><button class="btn primary" data-act="d-dl">Cetak nota</button><button class="btn" data-act="d-copy">Salin teks nota</button>'
-   +(wa?'<a class="btn" href="https://wa.me/'+esc(wa)+'?text='+encodeURIComponent(notaText(o))+'" target="_blank" rel="noopener">Kirim lewat WhatsApp</a>':'')+'</div>'
-   +'<p class="hint">Tombol cetak membuka halaman nota, lalu dialog cetak muncul sendiri. Pilih printer Anda. Jika tidak terbuka, izinkan pop-up untuk situs ini.</p></section>';
+   +'<button class="btn" data-act="d-waimg">Kirim gambar nota lewat WhatsApp</button></div>'
+   +'<p class="hint">Kirim gambar nota membuat gambar nota seperti tampilan di atas, lalu pilih WhatsApp dan kontak pembeli. Tombol cetak membuka halaman nota, lalu dialog cetak muncul sendiri.</p></section>';
   b+='<details class="bahan"><summary>Bahan yang dibutuhkan pesanan ini</summary><div>'+bahanHTML(res,true)+'</div></details>';
   const foot='<button class="btn danger" data-act="d-del">Hapus pesanan</button><button class="btn" data-act="d-resnap">Pakai resep terbaru</button><button class="btn primary" data-act="d-edit">Ubah pesanan</button>';
   const keepScroll=$('#sbody')?$('#sbody').scrollTop:0;
@@ -1911,6 +1978,7 @@ const H={
   },
   'd-dl':()=>{const o=orderById(S.detailId);if(!o)return;const size=S.notaSize||S.settings.notaSize||'80';const html=notaFile(o,size);const w=window.open('','_blank');if(w){w.document.open();w.document.write(html);w.document.close();}else saveFile('Nota-'+(o.no||'pesanan')+'.html',html);},
   'd-copy':()=>{const o=orderById(S.detailId);if(o)copyText(notaText(o));},
+  'd-waimg':()=>{const o=orderById(S.detailId);if(o)sendNotaWhatsApp(o);},
   'r-done':async b=>{const o=orderById(b.dataset.id);if(!o)return;const day=todayISO();const ok=await write(()=>S.db.doc('orders/'+o.id).update({picked:true,pickedAt:day,updated:new Date().toISOString()}));if(ok){o.picked=true;o.pickedAt=day;const sisa=Math.max(0,(o.total||0)-(o.paid||0));toast(sisa>0?'Pesanan selesai. Masih ada sisa bayar '+rp(sisa)+'.':'Pesanan selesai.');refreshDyn();}},
   seed:async()=>{
     if(S.menus.length){toast('Menu sudah ada.');return;}
