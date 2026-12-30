@@ -134,13 +134,15 @@ th.num{text-align:right}
 #sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:none;
   padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #sheet.open{display:block}
-.panel{background:var(--bg);max-width:840px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+.panel{background:var(--bg);max-width:840px;margin:0 auto;height:100%;max-height:100dvh;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 @media (min-width:900px){.panel{height:calc(100% - 32px);margin-top:16px;border-radius:14px;overflow:hidden}}
-.sheet-h{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
-.sheet-b{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:18px;min-width:0}
-.sheet-f{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}
+.sheet-h{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+.sheet-b{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.sheet-b>*{flex:0 0 auto}
+.sheet-f{flex:none;display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}
 .x{width:calc(40px*var(--fs));height:calc(40px*var(--fs));border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:calc(20px*var(--fs));cursor:pointer;line-height:1}
 .grp{display:flex;flex-direction:column;gap:12px}
+.grp>*{flex:0 0 auto}
 .grp > h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .err{color:var(--bad);font-size:calc(14px*var(--fs));font-weight:600;flex:1;min-width:160px}
 
@@ -707,7 +709,7 @@ function buildPesanan(v){
    +'<input type="search" id="osearch" placeholder="Cari nama atau no. WA" aria-label="Cari pesanan" value="'+esc(S.oq)+'"></div>'
    +'<div class="fld"><label>Periode dihitung dari</label><div class="seg" id="pBy"><button data-act="o-by" data-v="od">Tgl order</button><button data-act="o-by" data-v="pd">Tgl ambil</button></div></div>'
    +'<div class="chips" id="pChips">'+BPRE.map(c=>'<button class="chip" data-act="o-p" data-v="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>'
-   +'<div class="two"><div class="fld"><label for="pFrom">Dari tanggal</label><input type="date" id="pFrom"></div><div class="fld"><label for="pTo">Sampai tanggal</label><input type="date" id="pTo"></div></div>'
+   +'<div class="two" id="pDates" hidden><div class="fld"><label for="pFrom">Dari tanggal</label><input type="date" id="pFrom"></div><div class="fld"><label for="pTo">Sampai tanggal</label><input type="date" id="pTo"></div></div>'
    +'<div class="rangebox" id="pRange" role="status"></div>'
    +'<div class="sumline" id="osum"></div><div id="olist"></div>';
   const pcust=()=>{S.pf.preset='custom';S.pf.from=$('#pFrom').value;S.pf.to=$('#pTo').value;renderOrders();};
@@ -732,6 +734,7 @@ function renderOrders(){
   const pr=rangeOf(S.pf),pk=S.pf.by;
   $$('#pBy button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===pk)));
   $$('#pChips .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.pf.preset)));
+  const pd=$('#pDates');if(pd)pd.hidden=S.pf.preset!=='custom';
   if(S.pf.preset!=='custom'){const f=$('#pFrom'),t=$('#pTo');if(f)f.value=pr.from||'';if(t)t.value=(pr.to&&pr.to.slice(8)==='31')?'':(pr.to||'');}
   $('#pRange').textContent=rangeText(S.pf,pk,'Menampilkan');
   let list=S.orders.filter(o=>(o.type||'customer')===S.otype);
@@ -1240,12 +1243,12 @@ function renderAkun(){
 
 
 /* ----- Laporan keseluruhan ----- */
-const LPRE=[['today','Hari ini'],['yest','Kemarin'],['d7','7 hari terakhir'],['month','Bulan ini'],['custom','Tanggal custom']];
+const LPRE=[['today','Hari ini'],['yest','Kemarin'],['d7','7 hari terakhir'],['month','Bulan ini'],['custom','Atur tanggal']];
 function lapRange(){return rangeOf(S.lap);}
 function buildLaporan(v){
   v.innerHTML='<div class="grp"><div><h2>Laporan keseluruhan</h2><p class="hint">Pesanan dihitung dari tanggal order. Uang masuk dihitung dari tanggal pembayaran yang tercatat; pesanan lama tanpa riwayat pembayaran dihitung pada tanggal order.</p></div>'
    +'<div class="chips" id="lapChips">'+LPRE.map(c=>'<button class="chip" data-act="lap-p" data-v="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>'
-   +'<div class="two"><div class="fld"><label for="lapFrom">Dari tanggal</label><input type="date" id="lapFrom"></div><div class="fld"><label for="lapTo">Sampai tanggal</label><input type="date" id="lapTo"></div></div>'
+   +'<div class="two" id="lapDates" hidden><div class="fld"><label for="lapFrom">Dari tanggal</label><input type="date" id="lapFrom"></div><div class="fld"><label for="lapTo">Sampai tanggal</label><input type="date" id="lapTo"></div></div>'
    +'<div class="rangebox" id="lapRange" role="status"></div>'
    +'<div class="notabtns"><button class="btn small" data-act="lap-copy">Salin laporan</button><a class="btn small primary" id="lapWa" href="#" target="_blank" rel="noopener">Kirim laporan ke WA</a></div>'
    +'<div id="lapOut"></div></div>';
@@ -1332,6 +1335,7 @@ function reportText(){
 function renderLaporan(){
   const out=$('#lapOut');if(!out)return;
   $$('#lapChips .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.lap.preset)));
+  const ld=$('#lapDates');if(ld)ld.hidden=S.lap.preset!=='custom';
   const r=lapRange(),f=$('#lapFrom'),t=$('#lapTo');
   if(S.lap.preset!=='custom'){if(f)f.value=r.from||'';if(t)t.value=(r.to&&r.to.slice(8)==='31')?'':(r.to||'');}
   $('#lapRange').textContent='Periode laporan: '+lapRangeLabel()+'.';
@@ -1429,6 +1433,7 @@ function openSheet(kind,html){
   $('#panel').innerHTML=html;
   $('#sheet').classList.add('open');
   document.body.style.overflow='hidden';
+  const sb=$('#sbody');if(sb)sb.scrollTop=0;
 }
 function closeSheet(){
   S.sheet=null;S.detailId=null;D=null;D2=null;DH=null;
