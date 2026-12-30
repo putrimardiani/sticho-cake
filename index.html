@@ -41,8 +41,8 @@
 body{
   background:var(--bg);color:var(--ink);font:calc(15px*var(--fs))/1.5 var(--font-body);
   padding-block:0 calc(92px + env(safe-area-inset-bottom,0px));
-  padding-left:max(20px,env(safe-area-inset-left,0px));
-  padding-right:max(20px,env(safe-area-inset-right,0px));
+  padding-left:max(24px,env(safe-area-inset-left,0px));
+  padding-right:max(24px,env(safe-area-inset-right,0px));
 }
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .wrap{max-width:1120px;margin:0 auto}
@@ -81,7 +81,7 @@ input,select,textarea{font:inherit;font-size:calc(16px*var(--fs));color:var(--in
 textarea{resize:vertical;min-height:calc(84px*var(--fs))}
 label{display:block;font-size:max(14px,calc(13px*var(--fs)));font-weight:600;color:var(--muted);margin-bottom:4px}
 .fld{min-width:0}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;min-width:0;max-width:100%}
 
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--surface);max-width:100%}
 .seg button{border:0;background:transparent;padding:0 14px;min-height:calc(40px*var(--fs));font-weight:600;font-size:calc(14px*var(--fs));color:var(--muted);cursor:pointer}
@@ -131,15 +131,15 @@ th.num{text-align:right}
 .section-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 12px}
 .section-h:first-child{margin-top:0}
 
-#sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
-  padding:calc(14px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+#sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:none;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
+  padding:calc(18px + env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
 #sheet.open{display:block}
-.panel{background:var(--bg);max-width:800px;margin:0 auto;min-height:100%;display:block;border-radius:18px}
-@media (min-width:900px){.panel{min-height:calc(100% - 8px);border-radius:18px}}
-.sheet-h{position:sticky;top:14px;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--surface);border-radius:18px 18px 0 0}
-.sheet-b{overflow:visible;padding:20px;display:flex;flex-direction:column;gap:18px;min-width:0}
-.sheet-b>*{flex:0 0 auto}
-.sheet-f{position:sticky;bottom:14px;z-index:3;display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--line);background:var(--surface);border-radius:0 0 18px 18px}
+.panel{background:var(--bg);width:100%;max-width:720px;margin:0 auto;min-height:100%;display:block;border-radius:18px;min-width:0}
+.sheet-h{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 48px));z-index:60;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--surface);border-radius:18px 18px 0 0;box-shadow:0 8px 20px rgba(14,43,36,.10)}
+.sheet-b{overflow:visible;padding:92px 28px 104px;display:flex;flex-direction:column;gap:18px;min-width:0;max-width:100%}
+.sheet-b>*{flex:0 0 auto;min-width:0;max-width:100%}
+.sheet-f{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:min(720px,calc(100% - 48px));z-index:60;display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;padding:12px 24px;border-top:1px solid var(--line);background:var(--surface);border-radius:0 0 18px 18px;box-shadow:0 -8px 20px rgba(14,43,36,.10)}
+@media (max-width:520px){#sheet{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}.sheet-h,.sheet-f{width:calc(100% - 32px);padding-left:18px;padding-right:18px}.sheet-b{padding-left:20px;padding-right:20px}}
 .x{width:calc(40px*var(--fs));height:calc(40px*var(--fs));border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:calc(20px*var(--fs));cursor:pointer;line-height:1}
 .grp{display:flex;flex-direction:column;gap:12px}
 .grp>*{flex:0 0 auto}
@@ -175,7 +175,7 @@ details.bahan > div{padding-bottom:14px;display:flex;flex-direction:column;gap:1
 
 .notawrap{overflow-x:auto;background:var(--surface-2);border-radius:10px;padding:14px;display:flex;justify-content:center}
 .notabtns{display:flex;gap:8px;flex-wrap:wrap}
-.payopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+.payopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:8px;min-width:0;max-width:100%}
 .payopts button{text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:calc(64px*var(--fs))}
 .payopts button b{font-size:calc(16px*var(--fs))}
 .payopts button span{font-size:max(14px,calc(13px*var(--fs)));color:var(--muted)}
@@ -1410,7 +1410,7 @@ function renderMenu(){
 /* ----- Pengaturan ----- */
 function buildSettings(v){
   const s=S.settings;
-  v.innerHTML='<div class="grp" style="max-width:640px"><div><h2>Pengaturan nota dan hitungan</h2><p class="hint">Nama usaha, alamat, dan baris tambahan tampil di bagian atas nota.</p><p class="hint">Versi web: 30 Des 2026, revisi margin dan Google Sheet pesanan.</p></div>'
+  v.innerHTML='<div class="grp" style="max-width:640px"><div><h2>Pengaturan nota dan hitungan</h2><p class="hint">Nama usaha, alamat, dan baris tambahan tampil di bagian atas nota.</p><p class="hint">Versi web: 30 Des 2026, revisi margin form dan header/footer tetap.</p></div>'
    +'<div class="fld"><label for="sBiz">Nama usaha</label><input id="sBiz" value="'+esc(s.bizName)+'"></div>'
    +'<div class="fld"><label for="sAddr">Alamat</label><textarea id="sAddr" rows="3">'+esc(s.address)+'</textarea></div>'
    +'<div class="fld"><label for="sPhone">No. WA usaha</label><input id="sPhone" inputmode="tel" value="'+esc(s.phone)+'"></div>'
