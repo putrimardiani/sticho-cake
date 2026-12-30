@@ -698,7 +698,11 @@ async function sendNotaWhatsApp(o){
   try{
     const blob=await notaImageBlob(o);
     if(!blob)throw new Error('gambar gagal dibuat');
-    const file=new File([blob],'Nota-'+(o.no||'pesanan')+'.png',{type:'image/png'});
+    /* Nama file: Nama pemesan + tgl pesan + no. nota. No. nota selalu beda, jadi nama yang sama
+       pesan di hari yang sama tetap tidak tertukar. */
+    const slug=t=>String(t||'').trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'');
+    const fileName=[slug(o.name)||'Tanpa-nama',slug(fmtDate(o.od)),slug(o.no)].filter(Boolean).join('-')+'.png';
+    const file=new File([blob],fileName,{type:'image/png'});
     /* Di HP pakai menu berbagi (ada WhatsApp). Di komputer Windows menu itu sering kosong,
        jadi gambarnya diunduh lalu chat WhatsApp pembeli dibuka untuk melampirkan gambarnya. */
     const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'');
@@ -1481,7 +1485,7 @@ function renderMenu(){
 /* ----- Pengaturan ----- */
 function buildSettings(v){
   const s=S.settings;
-  v.innerHTML='<div class="grp" style="max-width:640px"><div><h2>Pengaturan nota dan hitungan</h2><p class="hint">Nama usaha, alamat, dan baris tambahan tampil di bagian atas nota.</p><p class="hint">Versi web: 30 Des 2026, nota gambar WhatsApp untuk HP dan komputer.</p></div>'
+  v.innerHTML='<div class="grp" style="max-width:640px"><div><h2>Pengaturan nota dan hitungan</h2><p class="hint">Nama usaha, alamat, dan baris tambahan tampil di bagian atas nota.</p><p class="hint">Versi web: 30 Des 2026, nama file nota pakai nama pemesan dan tgl pesan.</p></div>'
    +'<div class="fld"><label for="sBiz">Nama usaha</label><input id="sBiz" value="'+esc(s.bizName)+'"></div>'
    +'<div class="fld"><label for="sAddr">Alamat</label><textarea id="sAddr" rows="3">'+esc(s.address)+'</textarea></div>'
    +'<div class="fld"><label for="sPhone">No. WA usaha</label><input id="sPhone" inputmode="tel" value="'+esc(s.phone)+'"></div>'
