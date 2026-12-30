@@ -131,15 +131,15 @@ th.num{text-align:right}
 .section-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0 12px}
 .section-h:first-child{margin-top:0}
 
-#sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:none;
+#sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;
   padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #sheet.open{display:block}
-.panel{background:var(--bg);max-width:840px;margin:0 auto;height:100%;max-height:100dvh;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-@media (min-width:900px){.panel{height:calc(100% - 32px);margin-top:16px;border-radius:14px;overflow:hidden}}
-.sheet-h{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
-.sheet-b{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel{background:var(--bg);max-width:840px;margin:0 auto;min-height:100%;display:block}
+@media (min-width:900px){.panel{min-height:calc(100% - 32px);margin-top:16px;margin-bottom:16px;border-radius:14px}}
+.sheet-h{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+.sheet-b{overflow:visible;padding:16px;display:flex;flex-direction:column;gap:18px;min-width:0}
 .sheet-b>*{flex:0 0 auto}
-.sheet-f{flex:none;display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--line);background:var(--surface)}
+.sheet-f{position:sticky;bottom:0;z-index:3;display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
 .x{width:calc(40px*var(--fs));height:calc(40px*var(--fs));border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:calc(20px*var(--fs));cursor:pointer;line-height:1}
 .grp{display:flex;flex-direction:column;gap:12px}
 .grp>*{flex:0 0 auto}
@@ -1410,7 +1410,7 @@ function renderMenu(){
 /* ----- Pengaturan ----- */
 function buildSettings(v){
   const s=S.settings;
-  v.innerHTML='<div class="grp" style="max-width:640px"><div><h2>Pengaturan nota dan hitungan</h2><p class="hint">Nama usaha, alamat, dan baris tambahan tampil di bagian atas nota.</p></div>'
+  v.innerHTML='<div class="grp" style="max-width:640px"><div><h2>Pengaturan nota dan hitungan</h2><p class="hint">Nama usaha, alamat, dan baris tambahan tampil di bagian atas nota.</p><p class="hint">Versi web: 30 Des 2026, revisi scroll Pesanan baru.</p></div>'
    +'<div class="fld"><label for="sBiz">Nama usaha</label><input id="sBiz" value="'+esc(s.bizName)+'"></div>'
    +'<div class="fld"><label for="sAddr">Alamat</label><textarea id="sAddr" rows="3">'+esc(s.address)+'</textarea></div>'
    +'<div class="fld"><label for="sPhone">No. WA usaha</label><input id="sPhone" inputmode="tel" value="'+esc(s.phone)+'"></div>'
@@ -1433,7 +1433,7 @@ function openSheet(kind,html){
   $('#panel').innerHTML=html;
   $('#sheet').classList.add('open');
   document.body.style.overflow='hidden';
-  const sb=$('#sbody');if(sb)sb.scrollTop=0;
+  $('#sheet').scrollTop=0;
 }
 function closeSheet(){
   S.sheet=null;S.detailId=null;D=null;D2=null;DH=null;
@@ -1692,7 +1692,7 @@ async function addPaymentToOrder(o,amount,date,label,note){
   if(ok){Object.assign(o,upd);toast(st==='lunas'?'Pesanan lunas.':'Pembayaran tercatat. Sisa '+rp(Math.max(0,(Number(o.total)||0)-paid))+'.');}
   return ok;
 }
-function openDetail(id){S.detailId=id;S.sheet='detail';renderDetail();$('#sheet').classList.add('open');document.body.style.overflow='hidden';}
+function openDetail(id){S.detailId=id;S.sheet='detail';renderDetail();$('#sheet').classList.add('open');document.body.style.overflow='hidden';$('#sheet').scrollTop=0;}
 function renderDetail(){
   const o=orderById(S.detailId);
   if(!o){closeSheet();return;}
