@@ -523,7 +523,7 @@ function haversineM(lat1,lng1,lat2,lng2){
   return 2*R*Math.asin(Math.min(1,Math.sqrt(a)));
 }
 function orderTotal(o){return (o.items||[]).reduce((t,i)=>t+(Number(i.q)||0)*(Number(i.p)||0),0);}
-function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),3200);}
+function toast(msg,ms){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),ms||3200);}
 function dbErr(e){
   const c=e&&e.code;
   if(c==='permission-denied')return 'Akun ini belum diizinkan mengubah data. Hubungi pemilik aplikasi.';
@@ -699,14 +699,17 @@ async function sendNotaWhatsApp(o){
     const blob=await notaImageBlob(o);
     if(!blob)throw new Error('gambar gagal dibuat');
     const file=new File([blob],'Nota-'+(o.no||'pesanan')+'.png',{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
+    /* Di HP pakai menu berbagi (ada WhatsApp). Di komputer Windows menu itu sering kosong,
+       jadi gambarnya diunduh lalu chat WhatsApp pembeli dibuka untuk melampirkan gambarnya. */
+    const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'');
+    if(isMobile&&navigator.canShare&&navigator.canShare({files:[file]})){
       await navigator.share({files:[file],title:'Nota '+(o.no||'')});
       toast('Pilih WhatsApp lalu kontak pembeli untuk mengirim gambar nota.');
       return;
     }
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-    toast('Gambar nota tersimpan. Lampirkan gambar itu di chat WhatsApp pembeli.');
+    toast('Gambar nota '+file.name+' terunduh. Di chat WhatsApp yang terbuka, klik ikon lampiran (klip kertas), pilih gambar itu, lalu kirim.',9000);
     if(wa)window.open('https://wa.me/'+wa,'_blank','noopener');
   }catch(e){
     if(e&&e.name==='AbortError')return;
@@ -1478,7 +1481,7 @@ function renderMenu(){
 /* ----- Pengaturan ----- */
 function buildSettings(v){
   const s=S.settings;
-  v.innerHTML='<div class="grp" style="max-width:640px"><div><h2>Pengaturan nota dan hitungan</h2><p class="hint">Nama usaha, alamat, dan baris tambahan tampil di bagian atas nota.</p><p class="hint">Versi web: 30 Des 2026, revisi kolom form, header/footer ikut scroll, nota gambar WhatsApp.</p></div>'
+  v.innerHTML='<div class="grp" style="max-width:640px"><div><h2>Pengaturan nota dan hitungan</h2><p class="hint">Nama usaha, alamat, dan baris tambahan tampil di bagian atas nota.</p><p class="hint">Versi web: 30 Des 2026, nota gambar WhatsApp untuk HP dan komputer.</p></div>'
    +'<div class="fld"><label for="sBiz">Nama usaha</label><input id="sBiz" value="'+esc(s.bizName)+'"></div>'
    +'<div class="fld"><label for="sAddr">Alamat</label><textarea id="sAddr" rows="3">'+esc(s.address)+'</textarea></div>'
    +'<div class="fld"><label for="sPhone">No. WA usaha</label><input id="sPhone" inputmode="tel" value="'+esc(s.phone)+'"></div>'
@@ -1782,7 +1785,7 @@ function renderDetail(){
    +'<div class="notawrap">'+notaMarkup(o,size)+'</div>'
    +'<div class="notabtns"><button class="btn primary" data-act="d-dl">Cetak nota</button><button class="btn" data-act="d-copy">Salin teks nota</button>'
    +'<button class="btn" data-act="d-waimg">Kirim gambar nota lewat WhatsApp</button></div>'
-   +'<p class="hint">Kirim gambar nota membuat gambar nota seperti tampilan di atas, lalu pilih WhatsApp dan kontak pembeli. Tombol cetak membuka halaman nota, lalu dialog cetak muncul sendiri.</p></section>';
+   +'<p class="hint">Kirim gambar nota membuat gambar nota seperti tampilan di atas. Di HP pilih WhatsApp dan kontak pembeli; di komputer gambarnya terunduh dan chat WhatsApp pembeli terbuka, tinggal lampirkan gambar itu. Tombol cetak membuka halaman nota, lalu dialog cetak muncul sendiri.</p></section>';
   b+='<details class="bahan"><summary>Bahan yang dibutuhkan pesanan ini</summary><div>'+bahanHTML(res,true)+'</div></details>';
   const foot='<button class="btn danger" data-act="d-del">Hapus pesanan</button><button class="btn" data-act="d-resnap">Pakai resep terbaru</button><button class="btn primary" data-act="d-edit">Ubah pesanan</button>';
   const keepScroll=$('#sbody')?$('#sbody').scrollTop:0;
